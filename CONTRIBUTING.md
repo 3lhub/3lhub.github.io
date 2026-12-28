@@ -1,42 +1,46 @@
-# Розробка StreamHub
+# Developing StreamHub
+
+**English** · [Українська](CONTRIBUTING.uk.md)
 
 ```bash
 npm ci
 npm run build    # dist/streamhub.js
-npm test         # модульні тести
-npm run check    # збірка, тести, перевірка ES5, ключів і розміру
+npm test         # unit tests
+npm run check    # build, tests, ES5, key and size checks
 ```
 
-Сценарії в справжній Lampa (потрібен Google Chrome):
+Scenarios in the real Lampa (Google Chrome is required):
 
 ```bash
 git clone --depth 1 https://github.com/yumata/lampa tests/e2e/.lampa
-npm run e2e                                  # відповіді TMDB імітовано
-node tests/e2e/live.mjs netflix,disney       # жива мережа, перегляд результатів
+npm run e2e                                  # TMDB answers are mocked
+node tests/e2e/live.mjs netflix,disney       # real network, prints what is shown
 ```
 
-## Нова платформа
+## A new platform
 
-Додайте запис у `src/config/platforms.js`:
+Add an entry to `src/config/platforms.js`:
 
 ```js
 { id: 'example', title: 'Example', kind: 'service', badge: 'EX', providers: [123], names: ['example'], networks: [456], companies: [789] }
 ```
 
-- `providers`, `networks` і `companies` є різними сутностями TMDB, їхні ID не взаємозамінні.
-- ID мереж і студій звіряйте з щоденними експортами TMDB: `https://files.tmdb.org/p/exports/tv_network_ids_ММ_ДД_РРРР.json.gz` та `production_company_ids_…`.
-- ID сервісу видно в «Налаштування» → StreamHub → «Діагностика» після ввімкнення платформи.
-- Жодна назва не може бути частиною іншої: Lampa шукає пункти меню за входженням тексту. Це перевіряє тест.
-- Якщо даних обмаль, поставте `limited: true` і не вмикайте платформу за замовчуванням.
+- `providers`, `networks` and `companies` are different TMDB entities, and their ids are not interchangeable.
+- Check network and studio ids against the TMDB daily exports: `https://files.tmdb.org/p/exports/tv_network_ids_MM_DD_YYYY.json.gz` and `production_company_ids_…`.
+- The id of a service is shown in Settings → StreamHub → «Діагностика» once the platform is on.
+- No title may be a part of another one: Lampa finds menu items by containing text. A test checks this.
+- If there is little data, set `limited: true` and leave the platform off by default.
 
-## Нова добірка
+## A new collection
 
-Додайте запис у `src/config/collections.js`, а його `id` за потреби в `rows` платформи:
+Add an entry to `src/config/collections.js` and, if needed, its `id` to `rows` of a platform:
 
 ```js
 { id: 'westerns', title: 'Вестерни', group: 'genre', ttl: 'genre', specs: [movie({ with_genres: '37' })] }
 ```
 
-Кома в параметрах TMDB означає «і», вертикальна риска «або»; в одному параметрі їх не змішують. Для дітей обов’язкове поле `verify: 'age:…'`. Не використовуйте `certification.lte`: він пропускає фільми без рейтингу.
+In TMDB parameters a comma means "and", a vertical bar means "or"; one parameter cannot mix them. Kids collections need `verify: 'age:…'`. Do not use `certification.lte`: it lets unrated films through.
 
-Після зміни оновіть `docs/collections.md` і запустіть `npm run check`.
+Add the English name to `scripts/collections-doc.mjs`, then run `npm run docs` and `npm run check`.
+
+The documentation is kept in two languages: English is the main one, Ukrainian lives in `*.uk.md`. Change both.

@@ -69,6 +69,7 @@ export function register() {
     toggle('menu_icons', 's_icons', redraw)
     toggle('show_votes', 's_votes')
     toggle('hide_watched', 's_watched', null, 's_watched_d')
+    toggle('hide_russian', 's_russian', null, 's_russian_d')
     select('cards', 's_cards', { 10: '10', 15: '15', 20: '20' })
     select('first_rows', 's_first', { 3: '3', 4: '4', 5: '5' })
     select('min_votes', 's_votes_min', { 20: '20', 50: '50', 100: '100', 200: '200', 500: '500' })

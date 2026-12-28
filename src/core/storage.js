@@ -11,6 +11,7 @@ export const DEFAULTS = {
     menu_icons: true,
     show_votes: true,
     hide_watched: false,
+    hide_russian: true,
     cards: '20',
     first_rows: '4',
     min_votes: '200',

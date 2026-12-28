@@ -1,6 +1,6 @@
 # Lampa StreamHub
 
-Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no playback. UI and user docs are Ukrainian; code, comments and commits are English.
+Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no playback. The UI is Ukrainian. Docs are bilingual: English is the main one, Ukrainian lives in `*.uk.md` and `site/uk.html`; change both. Code, comments and commits are English.
 
 ## Commands
 - `npm run check`: build, unit tests, dist guard. Run before every commit.
@@ -26,6 +26,7 @@ Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no p
 - Project address lives only in `package.json` (`homepage`, `repository`).
 - Never switch the region silently, never show an API error as an empty list.
 - Kids: every title passes `verify: 'age:…'`; unrated means hidden. `certification.lte` lets unrated films through, do not use it.
+- Russian content (`isRussian`) is hidden by default. Film lists have no country, so Russian-language films are looked up one by one.
 - Child profiles: Lampa hides plugin menu items itself; do not work around it.
 
 ## Lampa facts worth knowing
@@ -36,7 +37,7 @@ Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no p
 - Only `pages_save_total` (5) screens stay alive; `sh_pos` restores the position of destroyed ones.
 
 ## Publishing
-1. Raise `version` in `package.json` (SemVer) and add a dated section to `CHANGELOG.md`.
+1. Raise `version` in `package.json` (SemVer) and add a dated section to `CHANGELOG.md` and `CHANGELOG.uk.md`.
 2. `npm run check && npm run e2e`, then `node scripts/release.mjs`: copies the build to `releases/<version>/` and updates `releases/stable.json`.
 3. Commit, push `main` (Pages: stable from `releases`, beta from sources), push tag `v<version>` (GitHub Release).
 - Rollback: set the version in `releases/stable.json` and push. Files in `releases/` are never edited after publishing.

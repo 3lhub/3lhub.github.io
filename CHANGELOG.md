@@ -1,35 +1,43 @@
-# Журнал змін
+# Changelog
 
-Формат: [Keep a Changelog](https://keepachangelog.com/uk/1.1.0/), версії: [SemVer](https://semver.org/lang/uk/).
+**English** · [Українська](CHANGELOG.uk.md)
+
+Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
+
+## [1.2.0] - 2026-12-28
+
+### Added
+- A switch that hides Russian content, on by default. Ukrainian productions shot in Russian stay.
+- Documentation and project page in English, with the Ukrainian version alongside.
 
 ## [1.1.1] - 2026-12-28
 
-### Змінено
-- Нова коротка адреса: `https://3lhub.github.io/s.js`. Налаштування після заміни посилання зберігаються.
+### Changed
+- New short address: `https://3lhub.github.io/s.js`. Settings are kept after the link is replaced.
 
 ## [1.1.0] - 2026-12-28
 
-### Додано
-- Регіон «Максимум країн»: каталоги семи країн і телемережі платформи в одному списку без дублікатів. Тепер це типове значення, доступність в Україні не обмежує каталог.
-- У розділі «Дітям» добірки мультсеріалів для 3, 4, 5 і 6 років.
-- У розділі «Дітям» нові та найкращі мультсеріали, класика, Disney Junior, Nick Jr., PBS Kids і CBeebies.
-- Кнопка «Увімкнути всі добірки» для кожної платформи.
-- Коротша назва файлу для встановлення: `s.js`. Попереднє посилання працює й далі.
+### Added
+- The widest region, «Максимум країн»: catalogues of seven countries and the platform's TV networks in one list without duplicates. It is now the default, and availability in Ukraine no longer limits the catalogue.
+- Kids section: series for ages 3, 4, 5 and 6.
+- Kids section: new and top series, classics, Disney Junior, Nick Jr., PBS Kids and CBeebies.
+- A button that turns on every collection of a platform.
+- A shorter file name to install, `s.js`. The previous one still works.
 
-### Змінено
-- Типово показується також безкоштовний контент і контент з рекламою, а не лише за підпискою.
-- Платформи без каталогу в TMDB, як-от MEGOGO, одразу показують власні проєкти.
+### Changed
+- Free titles and titles with ads are shown by default, not only subscription ones.
+- Platforms without a TMDB catalogue, such as MEGOGO, show their own productions right away.
 
 ## [1.0.0] - 2026-12-28
 
-Перший стабільний реліз.
+First stable release.
 
-### Додано
-- Окремі пункти платформ у лівому меню Lampa та компактний режим «Стрімінги».
-- 30 платформ, телемереж і студій; шість увімкнено одразу.
-- Сторінка платформи з рядами добірок, поступовим завантаженням і відновленням позиції.
-- Повний каталог добірки з пагінацією, сортуванням і фільтрами.
-- Два режими: «Доступно на платформі» за регіонами та «Оригінальні проєкти та мережі».
-- Розділ «Дітям» із перевіркою вікових рейтингів.
-- Власні добірки, експорт та імпорт налаштувань.
-- Кеш в окремій базі, черга запитів, повторні спроби та робота зі збереженими даними без мережі.
+### Added
+- Menu items for platforms in Lampa's side menu and a compact mode.
+- 30 platforms, TV networks and studios; six are on from the start.
+- Platform page with rows, gradual loading and restored position.
+- Full catalogue of a collection with paging, sorting and filters.
+- Two modes: available on the platform by region, and originals and networks.
+- Kids section with age ratings checked.
+- Custom collections, export and import of settings.
+- Cache in its own database, request queue, retries and saved data when offline.

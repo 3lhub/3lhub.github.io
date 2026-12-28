@@ -255,6 +255,23 @@ test('reader: watched titles can be hidden', async () => {
     assert.deepEqual((await read(createReader({ collection: collectionById('all_movie'), targets: [target('netflix')] }))).results.map(c => c.id), [3])
 })
 
+test('reader: Russian titles are hidden by default, Ukrainian ones in Russian stay', async () => {
+    const countries = { 2: ['RU'], 3: ['UA'], 4: [], 5: ['UA', 'RU'] }
+    const lampa = createLampa(url => {
+        if (url.pathname.endsWith('discover/movie')) return page([movie(1, { original_language: 'en' }), ...[2, 3, 4, 5].map(id => movie(id, { original_language: 'ru' }))])
+        if (url.pathname.endsWith('discover/tv')) return page([show(1, { origin_country: ['UA'], original_language: 'ru' }), show(2, { origin_country: ['RU'], original_language: 'ru' }), show(3, { origin_country: ['SU'], original_language: 'uk' }), show(4, { origin_country: ['US'], original_language: 'en' })])
+
+        return { origin_country: countries[url.pathname.split('/').pop()], production_countries: [] }
+    })
+    const ids = async id => (await read(createReader({ collection: collectionById(id), targets: [target('netflix')] }))).results.map(c => c.id)
+
+    assert.deepEqual(await ids('all_movie'), [1, 3])
+    assert.equal(lampa.requests.filter(u => /movie\/\d/.test(u)).length, 4, 'only Russian-language films are looked up')
+    assert.deepEqual(await ids('all_tv'), [1, 4])
+    storage.set('hide_russian', false)
+    assert.equal((await ids('all_movie')).length, 5)
+})
+
 test('reader: an error is reported, not shown as an empty list', async () => {
     createLampa(() => ({ status: 500 }))
 

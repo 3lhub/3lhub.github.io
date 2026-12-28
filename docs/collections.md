@@ -1,126 +1,128 @@
-# Умови добірок
+# Rules of the collections
 
-Файл створює `npm run docs` з `src/config/collections.js`.
+**English** · [Українська](collections.uk.md)
 
-До кожного запиту додаються умови платформи: сервіс, країна й тип доступності або мережа чи студія. Типовий порядок: популярність на TMDB. Числа є ID жанрів, тегів, мереж і студій TMDB; `,` означає «і», `|` означає «або».
+`npm run docs` writes this file from `src/config/collections.js`.
 
-## Основні
+Conditions of the platform are added to every request: service, country and availability type, or network or studio. The usual order is popularity on TMDB. Numbers are TMDB ids of genres, keywords, networks and studios; `,` means "and", `|` means "or".
 
-| Добірка | Умови |
-|---|---|
-| Популярне зараз | **серіали**<br>**фільми** |
-| Популярні серіали | **серіали**, `without_genres=16,10764,10767` |
-| Популярні фільми | **фільми**, `without_genres=16` |
-| Нові серіали | **серіали**, прем’єра за останні 540 днів, від 3 оцінок, порядок: дата прем’єри |
-| Нові фільми | **фільми**, прем’єра за останні 540 днів, від 3 оцінок, порядок: дата прем’єри |
-| Найкращі серіали | **серіали**, поріг оцінок із налаштувань, порядок: рейтинг |
-| Найкращі фільми | **фільми**, поріг оцінок із налаштувань, порядок: рейтинг |
-| Мультсеріали | **серіали**, `with_genres=16` |
-| Дитячі мультсеріали | **серіали**, `with_genres=16,10762` |
-| Повнометражні мультфільми | **фільми**, `with_genres=16`, `with_runtime.gte=60` |
-| Сімейний перегляд | **фільми**, `with_genres=10751`, `certification_country=US`, `certification=G\|PG`, перевірка кожної назви: не вище PG |
-| Усі серіали | **серіали** |
-| Усі фільми | **фільми** |
+## Main
 
-## Жанри
+| On screen | English | Rules |
+|---|---|---|
+| Популярне зараз | Popular now | **series**<br>**films** |
+| Популярні серіали | Popular series | **series**, `without_genres=16,10764,10767` |
+| Популярні фільми | Popular films | **films**, `without_genres=16` |
+| Нові серіали | New series | **series**, premiered in the last 540 days, at least 3 votes, order: premiere date |
+| Нові фільми | New films | **films**, premiered in the last 540 days, at least 3 votes, order: premiere date |
+| Найкращі серіали | Top series | **series**, vote threshold from the settings, order: rating |
+| Найкращі фільми | Top films | **films**, vote threshold from the settings, order: rating |
+| Мультсеріали | Animated series | **series**, `with_genres=16` |
+| Дитячі мультсеріали | Kids animated series | **series**, `with_genres=16,10762` |
+| Повнометражні мультфільми | Animated films | **films**, `with_genres=16`, `with_runtime.gte=60` |
+| Сімейний перегляд | Family | **films**, `with_genres=10751`, `certification_country=US`, `certification=G\|PG`, every title is checked: PG at most |
+| Усі серіали | All series | **series** |
+| Усі фільми | All films | **films** |
 
-| Добірка | Умови |
-|---|---|
-| Фантастика | **серіали**, `with_genres=10765`<br>**фільми**, `with_genres=878` |
-| Фентезі | **фільми**, `with_genres=14` |
-| Пригоди | **фільми**, `with_genres=12`<br>**серіали**, `with_genres=10759` |
-| Бойовики | **фільми**, `with_genres=28` |
-| Комедії | **фільми**, `with_genres=35`<br>**серіали**, `with_genres=35` |
-| Драми | **серіали**, `with_genres=18`<br>**фільми**, `with_genres=18` |
-| Трилери | **фільми**, `with_genres=53` |
-| Детективи | **серіали**, `with_genres=9648`<br>**фільми**, `with_genres=9648` |
-| Кримінал | **серіали**, `with_genres=80`<br>**фільми**, `with_genres=80` |
-| Жахи | **фільми**, `with_genres=27` |
-| Романтичні фільми | **фільми**, `with_genres=10749` |
-| Історичні фільми | **фільми**, `with_genres=36` |
-| Воєнні фільми | **фільми**, `with_genres=10752` |
-| Документальні фільми | **фільми**, `with_genres=99` |
-| Документальні серіали | **серіали**, `with_genres=99` |
-| Реаліті-шоу | **серіали**, `with_genres=10764` |
-| Аніме | **серіали**, `with_genres=16`, `with_original_language=ja`<br>**фільми**, `with_genres=16`, `with_original_language=ja` |
-| Анімація для дорослих | **серіали**, `with_genres=16`, `with_keywords=161919\|315444`<br>**фільми**, `with_genres=16`, `with_keywords=161919\|315444` |
-| Мінісеріали | **серіали**, `with_type=2` |
+## Genres
 
-## Тематичні
+| On screen | English | Rules |
+|---|---|---|
+| Фантастика | Sci-fi | **series**, `with_genres=10765`<br>**films**, `with_genres=878` |
+| Фентезі | Fantasy | **films**, `with_genres=14` |
+| Пригоди | Adventure | **films**, `with_genres=12`<br>**series**, `with_genres=10759` |
+| Бойовики | Action | **films**, `with_genres=28` |
+| Комедії | Comedy | **films**, `with_genres=35`<br>**series**, `with_genres=35` |
+| Драми | Drama | **series**, `with_genres=18`<br>**films**, `with_genres=18` |
+| Трилери | Thriller | **films**, `with_genres=53` |
+| Детективи | Mystery | **series**, `with_genres=9648`<br>**films**, `with_genres=9648` |
+| Кримінал | Crime | **series**, `with_genres=80`<br>**films**, `with_genres=80` |
+| Жахи | Horror | **films**, `with_genres=27` |
+| Романтичні фільми | Romance | **films**, `with_genres=10749` |
+| Історичні фільми | History | **films**, `with_genres=36` |
+| Воєнні фільми | War | **films**, `with_genres=10752` |
+| Документальні фільми | Documentary films | **films**, `with_genres=99` |
+| Документальні серіали | Documentary series | **series**, `with_genres=99` |
+| Реаліті-шоу | Reality | **series**, `with_genres=10764` |
+| Аніме | Anime | **series**, `with_genres=16`, `with_original_language=ja`<br>**films**, `with_genres=16`, `with_original_language=ja` |
+| Анімація для дорослих | Adult animation | **series**, `with_genres=16`, `with_keywords=161919\|315444`<br>**films**, `with_genres=16`, `with_keywords=161919\|315444` |
+| Мінісеріали | Miniseries | **series**, `with_type=2` |
 
-| Добірка | Умови |
-|---|---|
-| Серіали з одним сезоном | **серіали**, `with_status=3\|4`, перевірка кожної назви: рівно один сезон |
-| Завершені серіали | **серіали**, `with_status=3` |
-| Фільми з рейтингом від 8 | **фільми**, `vote_average.gte=8`, поріг оцінок із налаштувань, порядок: рейтинг |
-| Серіали з рейтингом від 8 | **серіали**, `vote_average.gte=8`, поріг оцінок із налаштувань, порядок: рейтинг |
-| Фільми до 90 хвилин | **фільми**, `with_runtime.gte=40`, `with_runtime.lte=90` |
-| Серіали з короткими епізодами | **серіали**, `with_runtime.gte=1`, `with_runtime.lte=30`, `without_genres=10762` |
-| Корейські серіали | **серіали**, `with_original_language=ko` |
-| Британські серіали | **серіали**, `with_origin_country=GB` |
-| Європейське кіно | **фільми**, `with_origin_country=FR\|DE\|IT\|ES\|PL\|DK\|SE\|NO\|FI\|NL\|BE\|AT\|CH\|CZ\|PT\|GR\|IE\|IS\|HU\|RO\|UA\|EE\|LV\|LT` |
-| Українські фільми та серіали | **фільми**, `with_origin_country=UA`<br>**серіали**, `with_origin_country=UA` |
-| Різдвяні та новорічні фільми | **фільми**, `with_keywords=207317\|613\|252123\|336526` |
-| Про природу та тварин | **серіали**, `with_genres=99`, `with_keywords=18330\|9902\|18165\|361118\|221355`<br>**фільми**, `with_genres=99`, `with_keywords=18330\|9902\|18165\|361118\|221355` |
-| Про космос | **фільми**, `with_keywords=9882\|252634\|3801\|14626\|191132`<br>**серіали**, `with_keywords=9882\|252634\|3801\|14626\|191132` |
-| Про динозаврів | **фільми**, `with_keywords=12616\|383768`<br>**серіали**, `with_keywords=12616\|383768` |
-| Про технології та науку | **серіали**, `with_genres=99`, `with_keywords=1576\|287067\|14760`<br>**фільми**, `with_genres=99`, `with_keywords=1576\|287067\|14760` |
-| Супергерої | **фільми**, `with_keywords=9715`<br>**серіали**, `with_keywords=9715` |
-| Приховані перлини | **фільми**, `vote_average.gte=7.2`, `vote_count.lte=600`, від 60 оцінок, порядок: рейтинг<br>**серіали**, `vote_average.gte=7.6`, `vote_count.lte=300`, від 30 оцінок, порядок: рейтинг |
-| Класика платформи | **фільми**, `vote_average.gte=7`, старші за 20 років, поріг оцінок із налаштувань, порядок: кількість оцінок<br>**серіали**, `vote_average.gte=7`, старші за 15 років, від 50 оцінок, порядок: кількість оцінок |
+## Themes
 
-## Добірки платформи
+| On screen | English | Rules |
+|---|---|---|
+| Серіали з одним сезоном | Series with one season | **series**, `with_status=3\|4`, every title is checked: exactly one season |
+| Завершені серіали | Ended series | **series**, `with_status=3` |
+| Фільми з рейтингом від 8 | Films rated 8 and above | **films**, `vote_average.gte=8`, vote threshold from the settings, order: rating |
+| Серіали з рейтингом від 8 | Series rated 8 and above | **series**, `vote_average.gte=8`, vote threshold from the settings, order: rating |
+| Фільми до 90 хвилин | Films under 90 minutes | **films**, `with_runtime.gte=40`, `with_runtime.lte=90` |
+| Серіали з короткими епізодами | Series with short episodes | **series**, `with_runtime.gte=1`, `with_runtime.lte=30`, `without_genres=10762` |
+| Корейські серіали | Korean series | **series**, `with_original_language=ko` |
+| Британські серіали | British series | **series**, `with_origin_country=GB` |
+| Європейське кіно | European cinema | **films**, `with_origin_country=FR\|DE\|IT\|ES\|PL\|DK\|SE\|NO\|FI\|NL\|BE\|AT\|CH\|CZ\|PT\|GR\|IE\|IS\|HU\|RO\|UA\|EE\|LV\|LT` |
+| Українські фільми та серіали | Ukrainian films and series | **films**, `with_origin_country=UA`<br>**series**, `with_origin_country=UA` |
+| Різдвяні та новорічні фільми | Christmas and New Year films | **films**, `with_keywords=207317\|613\|252123\|336526` |
+| Про природу та тварин | Nature and animals | **series**, `with_genres=99`, `with_keywords=18330\|9902\|18165\|361118\|221355`<br>**films**, `with_genres=99`, `with_keywords=18330\|9902\|18165\|361118\|221355` |
+| Про космос | Space | **films**, `with_keywords=9882\|252634\|3801\|14626\|191132`<br>**series**, `with_keywords=9882\|252634\|3801\|14626\|191132` |
+| Про динозаврів | Dinosaurs | **films**, `with_keywords=12616\|383768`<br>**series**, `with_keywords=12616\|383768` |
+| Про технології та науку | Technology and science | **series**, `with_genres=99`, `with_keywords=1576\|287067\|14760`<br>**films**, `with_genres=99`, `with_keywords=1576\|287067\|14760` |
+| Супергерої | Superheroes | **films**, `with_keywords=9715`<br>**series**, `with_keywords=9715` |
+| Приховані перлини | Hidden gems | **films**, `vote_average.gte=7.2`, `vote_count.lte=600`, at least 60 votes, order: rating<br>**series**, `vote_average.gte=7.6`, `vote_count.lte=300`, at least 30 votes, order: rating |
+| Класика платформи | Classics of the platform | **films**, `vote_average.gte=7`, older than 20 years, vote threshold from the settings, order: number of votes<br>**series**, `vote_average.gte=7`, older than 15 years, at least 50 votes, order: number of votes |
 
-| Добірка | Умови |
-|---|---|
-| Серіали мережі Netflix | **серіали**, `with_networks=213` |
-| Кримінальні документальні серіали | **серіали**, `with_genres=99,80` |
-| Стендап | **фільми**, `with_keywords=9716\|276162` |
-| Disney Animation | **фільми**, `with_companies=6125\|171656` |
-| Pixar | **фільми**, `with_companies=3`<br>**серіали**, `with_companies=3` |
-| Marvel | **фільми**, `with_companies=420\|7505`<br>**серіали**, `with_companies=420\|7505\|38679\|13252` |
-| Star Wars та Lucasfilm | **серіали**, `with_companies=1\|108270`<br>**фільми**, `with_companies=1\|108270` |
-| National Geographic | **серіали**, `with_networks=43\|1043`<br>**фільми**, `with_companies=7521\|114038\|189457` |
-| Disney Junior | **серіали**, `with_networks=281` |
-| Класичні мультфільми Disney | **фільми**, `with_companies=2\|3166\|6125\|171656`, `with_genres=16`, старші за 25 років, порядок: кількість оцінок |
-| Серіали HBO | **серіали**, `with_networks=49` |
-| DC | **фільми**, `with_companies=9993\|128064\|184898`<br>**серіали**, `with_companies=9993\|128064\|184898` |
-| Warner Bros. | **фільми**, `with_companies=174`<br>**серіали**, `with_companies=1957` |
-| Cartoon Network | **серіали**, `with_networks=56` |
-| Adult Swim | **серіали**, `with_networks=80` |
-| Кримінальні драми | **серіали**, `with_genres=80,18` |
-| Серіали Apple TV+ | **серіали**, `with_networks=2552` |
-| Фільми Apple Studios | **фільми**, `with_companies=194232` |
-| Серіали Prime Video | **серіали**, `with_networks=1024` |
-| Nickelodeon | **серіали**, `with_networks=13` |
-| Nick Jr. | **серіали**, `with_networks=35` |
-| Star Trek | **серіали**, `with_keywords=327763`<br>**фільми**, `with_keywords=327763` |
-| Showtime | **серіали**, `with_networks=67` |
+## Platform rows
 
-## Дітям
+| On screen | English | Rules |
+|---|---|---|
+| Серіали мережі Netflix | Netflix network series | **series**, `with_networks=213` |
+| Кримінальні документальні серіали | True crime series | **series**, `with_genres=99,80` |
+| Стендап | Stand-up | **films**, `with_keywords=9716\|276162` |
+| Disney Animation | Disney Animation | **films**, `with_companies=6125\|171656` |
+| Pixar | Pixar | **films**, `with_companies=3`<br>**series**, `with_companies=3` |
+| Marvel | Marvel | **films**, `with_companies=420\|7505`<br>**series**, `with_companies=420\|7505\|38679\|13252` |
+| Star Wars та Lucasfilm | Star Wars and Lucasfilm | **series**, `with_companies=1\|108270`<br>**films**, `with_companies=1\|108270` |
+| National Geographic | National Geographic | **series**, `with_networks=43\|1043`<br>**films**, `with_companies=7521\|114038\|189457` |
+| Disney Junior | Disney Junior | **series**, `with_networks=281` |
+| Класичні мультфільми Disney | Classic Disney animated films | **films**, `with_companies=2\|3166\|6125\|171656`, `with_genres=16`, older than 25 years, order: number of votes |
+| Серіали HBO | HBO series | **series**, `with_networks=49` |
+| DC | DC | **films**, `with_companies=9993\|128064\|184898`<br>**series**, `with_companies=9993\|128064\|184898` |
+| Warner Bros. | Warner Bros. | **films**, `with_companies=174`<br>**series**, `with_companies=1957` |
+| Cartoon Network | Cartoon Network | **series**, `with_networks=56` |
+| Adult Swim | Adult Swim | **series**, `with_networks=80` |
+| Кримінальні драми | Crime dramas | **series**, `with_genres=80,18` |
+| Серіали Apple TV+ | Apple TV+ series | **series**, `with_networks=2552` |
+| Фільми Apple Studios | Apple Studios films | **films**, `with_companies=194232` |
+| Серіали Prime Video | Prime Video series | **series**, `with_networks=1024` |
+| Nickelodeon | Nickelodeon | **series**, `with_networks=13` |
+| Nick Jr. | Nick Jr. | **series**, `with_networks=35` |
+| Star Trek | Star Trek | **series**, `with_keywords=327763`<br>**films**, `with_keywords=327763` |
+| Showtime | Showtime | **series**, `with_networks=67` |
 
-| Добірка | Умови |
-|---|---|
-| Дитячі мультсеріали | **серіали**, `with_genres=16,10762`, перевірка кожної назви: вік із налаштувань |
-| Мультсеріали для 3 років | **серіали**, перевірений список із 32 назв (`src/config/kids.js`), перевірка кожної назви: не вище 6 років |
-| Мультсеріали для 4 років | **серіали**, перевірений список із 38 назв (`src/config/kids.js`), перевірка кожної назви: не вище 6 років |
-| Мультсеріали для 5 років | **серіали**, перевірений список із 35 назв (`src/config/kids.js`), перевірка кожної назви: не вище 6 років |
-| Мультсеріали для 6 років | **серіали**, перевірений список із 32 назв (`src/config/kids.js`), перевірка кожної назви: не вище 6 років |
-| Нові мультсеріали | **серіали**, `with_genres=16,10762`, прем’єра за останні 1100 днів, перевірка кожної назви: вік із налаштувань, порядок: дата прем’єри |
-| Найкращі мультсеріали | **серіали**, `with_genres=16,10762`, від 30 оцінок, перевірка кожної назви: вік із налаштувань, порядок: рейтинг |
-| Класика мультсеріалів | **серіали**, `with_genres=16,10762`, старші за 15 років, перевірка кожної назви: вік із налаштувань, порядок: кількість оцінок |
-| Мультсеріали Disney Junior | **серіали**, `with_genres=16`, `with_networks=281\|2991`, перевірка кожної назви: вік із налаштувань |
-| Мультсеріали Nick Jr. | **серіали**, `with_genres=16`, `with_networks=35`, перевірка кожної назви: вік із налаштувань |
-| Мультсеріали PBS Kids | **серіали**, `with_genres=16`, `with_networks=122`, перевірка кожної назви: вік із налаштувань |
-| Мультсеріали CBeebies | **серіали**, `with_genres=16`, `with_networks=166`, перевірка кожної назви: вік із налаштувань |
-| Повнометражні мультфільми | **фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_runtime.gte=60`, перевірка кожної назви: 3–6 років |
-| Для найменших | **серіали**, `with_genres=16,10762`, `with_runtime.gte=1`, `with_runtime.lte=15`, перевірка кожної назви: до 3 років |
-| Для дошкільнят | **серіали**, `with_genres=16,10762`, перевірка кожної назви: 3–6 років |
-| Розвивальні мультсеріали | **серіали**, `with_genres=16`, `with_keywords=18257\|254384\|357892\|378932\|378923\|378931\|294318`, перевірка кожної назви: 3–6 років |
-| Про тварин | **серіали**, `with_genres=16`, `with_keywords=18165\|361118\|267848\|15162\|977\|9902`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=18165\|361118\|267848\|15162\|977\|9902`, перевірка кожної назви: 3–6 років |
-| Про машинки | **серіали**, `with_genres=16`, `with_keywords=310324\|286354\|156546\|9276\|293629\|191279`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=310324\|286354\|156546\|9276\|293629\|191279`, перевірка кожної назви: 3–6 років |
-| Про потяги | **серіали**, `with_genres=16`, `with_keywords=13008\|256087\|1544\|163671\|234673\|282843\|238738`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=13008\|256087\|1544\|163671\|234673\|282843\|238738`, перевірка кожної назви: 3–6 років |
-| Про динозаврів | **серіали**, `with_genres=16`, `with_keywords=12616\|383768`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=12616\|383768`, перевірка кожної назви: 3–6 років |
-| Музичні мультфільми | **серіали**, `with_genres=16`, `with_keywords=4344\|283297\|12990\|248301\|155467`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=4344\|283297\|12990\|248301\|155467`, перевірка кожної назви: 3–6 років |
-| Короткі мультики до 15 хвилин | **серіали**, `with_genres=16`, `with_runtime.gte=1`, `with_runtime.lte=15`, перевірка кожної назви: вік із налаштувань |
-| Для всієї родини | **фільми**, `with_genres=10751`, `certification_country=US`, `certification=G\|PG`, перевірка кожної назви: не вище PG |
+## Kids
+
+| On screen | English | Rules |
+|---|---|---|
+| Дитячі мультсеріали | Kids animated series | **series**, `with_genres=16,10762`, every title is checked: age from the settings |
+| Мультсеріали для 3 років | Series for age 3 | **series**, hand-picked list of 32 titles (`src/config/kids.js`), every title is checked: 6 years at most |
+| Мультсеріали для 4 років | Series for age 4 | **series**, hand-picked list of 38 titles (`src/config/kids.js`), every title is checked: 6 years at most |
+| Мультсеріали для 5 років | Series for age 5 | **series**, hand-picked list of 35 titles (`src/config/kids.js`), every title is checked: 6 years at most |
+| Мультсеріали для 6 років | Series for age 6 | **series**, hand-picked list of 32 titles (`src/config/kids.js`), every title is checked: 6 years at most |
+| Нові мультсеріали | New animated series | **series**, `with_genres=16,10762`, premiered in the last 1100 days, every title is checked: age from the settings, order: premiere date |
+| Найкращі мультсеріали | Top animated series | **series**, `with_genres=16,10762`, at least 30 votes, every title is checked: age from the settings, order: rating |
+| Класика мультсеріалів | Classic animated series | **series**, `with_genres=16,10762`, older than 15 years, every title is checked: age from the settings, order: number of votes |
+| Мультсеріали Disney Junior | Disney Junior series | **series**, `with_genres=16`, `with_networks=281\|2991`, every title is checked: age from the settings |
+| Мультсеріали Nick Jr. | Nick Jr. series | **series**, `with_genres=16`, `with_networks=35`, every title is checked: age from the settings |
+| Мультсеріали PBS Kids | PBS Kids series | **series**, `with_genres=16`, `with_networks=122`, every title is checked: age from the settings |
+| Мультсеріали CBeebies | CBeebies series | **series**, `with_genres=16`, `with_networks=166`, every title is checked: age from the settings |
+| Повнометражні мультфільми | Animated films | **films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_runtime.gte=60`, every title is checked: 3–6 years |
+| Для найменших | For toddlers | **series**, `with_genres=16,10762`, `with_runtime.gte=1`, `with_runtime.lte=15`, every title is checked: up to 3 years |
+| Для дошкільнят | For preschoolers | **series**, `with_genres=16,10762`, every title is checked: 3–6 years |
+| Розвивальні мультсеріали | Learning | **series**, `with_genres=16`, `with_keywords=18257\|254384\|357892\|378932\|378923\|378931\|294318`, every title is checked: 3–6 years |
+| Про тварин | Animals | **series**, `with_genres=16`, `with_keywords=18165\|361118\|267848\|15162\|977\|9902`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=18165\|361118\|267848\|15162\|977\|9902`, every title is checked: 3–6 years |
+| Про машинки | Cars | **series**, `with_genres=16`, `with_keywords=310324\|286354\|156546\|9276\|293629\|191279`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=310324\|286354\|156546\|9276\|293629\|191279`, every title is checked: 3–6 years |
+| Про потяги | Trains | **series**, `with_genres=16`, `with_keywords=13008\|256087\|1544\|163671\|234673\|282843\|238738`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=13008\|256087\|1544\|163671\|234673\|282843\|238738`, every title is checked: 3–6 years |
+| Про динозаврів | Dinosaurs | **series**, `with_genres=16`, `with_keywords=12616\|383768`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=12616\|383768`, every title is checked: 3–6 years |
+| Музичні мультфільми | Music | **series**, `with_genres=16`, `with_keywords=4344\|283297\|12990\|248301\|155467`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=4344\|283297\|12990\|248301\|155467`, every title is checked: 3–6 years |
+| Короткі мультики до 15 хвилин | Under 15 minutes | **series**, `with_genres=16`, `with_runtime.gte=1`, `with_runtime.lte=15`, every title is checked: age from the settings |
+| Для всієї родини | For the whole family | **films**, `with_genres=10751`, `certification_country=US`, `certification=G\|PG`, every title is checked: PG at most |

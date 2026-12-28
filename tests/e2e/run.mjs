@@ -305,6 +305,26 @@ await step('Custom collection is created with the remote', async () => {
     await key('Escape', 3, 500)
 })
 
+await step('Russian titles are hidden by default, the switch brings them back', async () => {
+    const numbers = async () => {
+        await page.evaluate(() => Lampa.Activity.push({ url: '', title: 'x', component: 'streamhub_catalog', sh_platform: 'netflix', sh_collection: 'all_tv', page: 1 }))
+        await wait(1800)
+
+        const list = (await cards()).slice(0, 4).map(c => Number(c.split(' ').pop()))
+
+        await back()
+
+        return list
+    }
+
+    assert.deepEqual(await numbers(), [1, 3, 4, 5])
+    await settingsOpen()
+    await pick('Приховувати російський контент')
+    await key('Escape', 2, 500)
+    assert.equal(await page.evaluate(() => Lampa.Storage.get('streamhub_hide_russian', 'true')), false)
+    assert.deepEqual(await numbers(), [1, 2, 3, 4])
+})
+
 await step('Compact menu', async () => {
     await store('streamhub_compact_menu', 'true')
     await page.reload()

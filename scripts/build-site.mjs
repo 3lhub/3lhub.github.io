@@ -12,6 +12,7 @@ const beta = process.env.BETA_FILE || 'dist/streamhub.js'
 
 rmSync(out, { recursive: true, force: true })
 mkdirSync(out + '/beta', { recursive: true })
+mkdirSync(out + '/uk')
 cpSync('releases/' + version + '/streamhub.js', out + '/streamhub.js')
 cpSync('releases/' + version + '/streamhub.js', out + '/s.js')
 cpSync(beta, out + '/beta/streamhub.js')
@@ -23,7 +24,7 @@ writeFileSync(out + '/.nojekyll', '')
 const escape = text => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
 const inline = text => escape(text).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>').replace(/`(.+?)`/g, '<code>$1</code>').replace(/\[(.+?)\]\((https:.+?)\)/g, '<a href="$2">$1</a>')
 
-const changes = readFileSync('CHANGELOG.md', 'utf8').split(/^## /m).slice(1, 4).map(part => {
+const changes = file => readFileSync(file, 'utf8').split(/^## /m).slice(1, 4).map(part => {
     const [title, ...lines] = part.trim().split('\n')
 
     return '<h3>' + escape(title.replace(/[[\]]/g, '')) + '</h3><ul>' + lines.filter(l => l.startsWith('- ')).map(l => '<li>' + inline(l.slice(2)) + '</li>').join('') + '</ul>'
@@ -39,13 +40,20 @@ const values = {
     QR: await QRCode.toString(BASE + 's.js', { type: 'svg', margin: 1, color: { dark: '#0d1016', light: '#ffffff' } }),
     SERVICES: names(p => p.kind === 'service'),
     BRANDS: names(p => p.kind !== 'service'),
-    CHANGES: changes,
-    ARCHIVE: versions.map(v => '<a href="releases/' + v + '/streamhub.js">' + v + '</a>').join(' ')
+    BASE,
+    ARCHIVE: versions.map(v => '<a href="{{ROOT}}releases/' + v + '/streamhub.js">' + v + '</a>').join(' ')
 }
 
-writeFileSync(out + '/index.html', readFileSync('site/index.html', 'utf8').replace(/\{\{(\w+)\}\}/g, (match, name) => {
-    if (values[name] === undefined) throw new Error('Unknown placeholder ' + name)
+// English is the main language, Ukrainian lives in /uk/.
+for (const [template, file, root, log] of [['index', '/index.html', './', 'CHANGELOG.md'], ['uk', '/uk/index.html', '../', 'CHANGELOG.uk.md']]) {
+    const all = { ...values, CHANGES: changes(log), ROOT: root }
+    const fill = text => text.replace(/\{\{(\w+)\}\}/g, (match, name) => {
+        if (all[name] === undefined) throw new Error('Unknown placeholder ' + name)
 
-    return values[name]
-}))
+        return all[name]
+    })
+
+    writeFileSync(out + file, fill(fill(readFileSync('site/' + template + '.html', 'utf8'))))
+}
+
 console.log('_site: stable ' + version + ', beta from ' + beta)

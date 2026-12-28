@@ -70,4 +70,6 @@ jobs:
         run: |
           version="${TAG#v}"
           awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          printf '\n---\n\n' >> notes.md
+          awk -v v="$version" '$0 ~ "^## \\[" v "\\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.uk.md >> notes.md
           gh release create "$TAG" "releases/$version/streamhub.js" --title "StreamHub $version" --notes-file notes.md --verify-tag

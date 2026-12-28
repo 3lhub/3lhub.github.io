@@ -7,7 +7,10 @@ h1{font-size:clamp(2.6rem,8vw,4.6rem);line-height:1;margin:0 0 .3em;letter-spaci
 h2{font-size:1.6rem;margin:2.4em 0 .7em}
 h3{font-size:1.05rem;margin:1.4em 0 .4em}
 code{background:var(--panel);padding:.1em .4em;border-radius:6px;font-size:.92em;overflow-wrap:anywhere}
-.hero{display:grid;grid-template-columns:1fr 210px;gap:48px;align-items:center;padding:72px 0 24px}
+.lang{padding-top:20px;text-align:right;font-size:.95rem}
+.lang>*{margin-left:12px}
+.lang b{font-weight:600}
+.hero{display:grid;grid-template-columns:1fr 210px;gap:48px;align-items:center;padding:48px 0 24px}
 .lead{font-size:1.25rem;color:var(--muted);max-width:36em;margin:0 0 1.6em}
 .install{display:flex;gap:10px;flex-wrap:wrap}
 .install code{flex:1 1 320px;padding:.8em 1em;border:1px solid var(--line);border-radius:12px}
@@ -26,4 +29,4 @@ button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .names li{padding:.3em .9em;border:1px solid var(--line);border-radius:8px;background:var(--panel)}
 .names .on{border-color:var(--accent)}
 footer{margin-top:64px;padding-top:24px;padding-bottom:48px;border-top:1px solid var(--line);color:var(--muted);font-size:.92rem}
-@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:44px;gap:28px}.qr{max-width:190px}}
+@media(max-width:720px){.hero{grid-template-columns:1fr;padding-top:28px;gap:28px}.qr{max-width:190px}}

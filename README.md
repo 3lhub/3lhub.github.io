@@ -1,147 +1,158 @@
 # Lampa StreamHub
 
-Плагін для [Lampa](https://github.com/yumata/lampa), який додає каталоги стрімінгових платформ у ліве меню: Netflix, Disney+, HBO Max, Apple TV+, Prime Video, Paramount+ та ще 24 сервіси, телемережі й студії.
+**English** · [Українська](README.uk.md)
 
-**Посилання для встановлення:**
+A plugin for [Lampa](https://github.com/yumata/lampa) that puts streaming catalogues into the side menu: Netflix, Disney+, HBO Max, Apple TV+, Prime Video, Paramount+ and 24 more services, TV networks and studios.
+
+**Install link:**
 
 ```
 https://3lhub.github.io/s.js
 ```
 
-[Сторінка проєкту з QR-кодом](https://3lhub.github.io/) · [Журнал змін](CHANGELOG.md)
+[Project page with a QR code](https://3lhub.github.io/) · [Changelog](CHANGELOG.md)
 
-![Сторінка Netflix](docs/screenshots/netflix.png)
+![Netflix page](docs/screenshots/netflix.png)
 
-Плагін показує лише метадані. Відео, плеєра й джерел відтворення в ньому немає: картки відкриває сама Lampa, далі працюють уже встановлені у вас розширення.
+The plugin shows metadata only. It has no video, player or playback sources: Lampa opens the cards, and the extensions you already use do the rest.
 
-## Можливості
+The plugin's interface is in Ukrainian. The names below are given as you will see them on screen.
 
-- Окремий пункт меню для кожної платформи або один компактний «Стрімінги».
-- Сторінка платформи з рядами добірок і кнопкою «Показати всі» біля кожного ряду.
-- Повний каталог добірки з пагінацією, сортуванням і фільтрами.
-- Повернення з картки на те саме місце.
-- Каталог за країною, окремо для кожної платформи.
-- Розділ «Дітям» з перевіркою вікових рейтингів.
-- Власні добірки, експорт та імпорт налаштувань.
-- Робота зі збереженими даними, коли TMDB тимчасово недоступний.
+## Features
+
+- A menu item for every platform, or a single compact one, «Стрімінги».
+- A platform page with rows of collections and a «Показати всі» (show all) button next to each row.
+- The full catalogue of a collection with paging, sorting and filters.
+- Coming back from a card returns you to the same place.
+- A catalogue per country, set separately for each platform.
+- A kids section, «Дітям», with age ratings checked.
+- Your own collections, plus export and import of settings.
+- Russian content is hidden until you turn that filter off.
+- Saved data is shown when TMDB is temporarily unavailable.
 
 | | |
 |---|---|
-| ![Каталог](docs/screenshots/catalog.png) | ![Дітям](docs/screenshots/kids.png) |
-| ![Фільтри](docs/screenshots/filters.png) | ![Налаштування](docs/screenshots/settings.png) |
+| ![Catalogue](docs/screenshots/catalog.png) | ![Kids](docs/screenshots/kids.png) |
+| ![Filters](docs/screenshots/filters.png) | ![Settings](docs/screenshots/settings.png) |
 
-Скриншоти зроблено в Lampa 3.5.7 з тестовими даними, тому замість постерів кольорові заглушки.
+The screenshots were taken in Lampa 3.5.7 with test data, so coloured placeholders stand in for posters.
 
-## Встановлення
+## Installation
 
-Потрібна Lampa 3.0 або новіша.
+Lampa 3.0 or newer is required.
 
-1. Відкрийте «Налаштування» → «Розширення» → «Додати плагін».
-2. Підтвердьте попередження про сторонні плагіни кнопкою «Встановити плагін» (Lampa показує його лише раз) і вставте посилання `https://3lhub.github.io/s.js`.
-3. Перезапустіть Lampa.
+1. Open Settings → Extensions → Add plugin («Налаштування» → «Розширення» → «Додати плагін»).
+2. Confirm the warning about third-party plugins (Lampa shows it once) and paste `https://3lhub.github.io/s.js`.
+3. Restart Lampa.
 
-Нові пункти з’являться після «Серіалів». Далі їх можна пересунути і в StreamHub, і в штатному редакторі меню Lampa.
+New items appear after "Series" («Серіали»). You can move them both in StreamHub and in Lampa's own menu editor.
 
-**Оновлення.** Lampa завантажує плагін заново під час кожного запуску, тож достатньо її перезапустити. Без мережі вона бере збережену копію.
+**Updates.** Lampa loads the plugin again on every start, so restarting is enough. Without a connection it uses a saved copy.
 
-**Попередня версія.** Замініть посилання на `https://3lhub.github.io/releases/1.1.1/streamhub.js` з потрібним номером. Тестова версія: `https://3lhub.github.io/beta/streamhub.js`. Одночасно тримайте лише одну.
+**Previous versions.** Replace the link with `https://3lhub.github.io/releases/1.2.0/streamhub.js` and the version you need. Beta: `https://3lhub.github.io/beta/streamhub.js`. Keep only one of them installed.
 
-**Видалення.** «Налаштування» → «Розширення» → StreamHub → «Вилучити», потім перезапуск.
+**Removal.** Settings → Extensions → StreamHub → Remove, then restart.
 
-## Керування
+## Controls
 
-| Кнопка | Дія |
+| Button | Action |
 |---|---|
-| Вгору, вниз | Між рядами; з першого ряду вгору до кнопок «Регіон» і «Каталог» |
-| Ліворуч, праворуч | Між картками |
-| Ліворуч з першої картки | Кнопка «Показати всі», ще раз ліворуч відкриває меню |
-| OK | Стандартна картка Lampa |
-| Назад | Попередній екран |
+| Up, down | Between rows; up from the first row leads to the region and catalogue buttons |
+| Left, right | Between cards |
+| Left from the first card | The «Показати всі» button; left again opens the menu |
+| OK | Lampa's standard card |
+| Back | Previous screen |
 
-## Два режими каталогу
+## Two catalogue modes
 
-**Доступно на платформі.** Фільми й серіали, які за даними TMDB та JustWatch є на сервісі у вибраній країні: за підпискою, безкоштовно або з рекламою. У налаштуваннях можна лишити тільки підписку.
+**Available on the platform** («Доступно на платформі»). Films and series that TMDB and JustWatch list on the service in the chosen country: by subscription, free or with ads. Settings let you keep subscription titles only.
 
-**Оригінальні проєкти та мережі.** Контент, пов’язаний із телемережею (серіали) або студією (фільми). Доступність у країні тут не перевіряється, і це не означає ексклюзивності.
+**Originals and networks** («Оригінальні проєкти та мережі»). Titles linked to a TV network (series) or a studio (films). Availability in a country is not checked here, and a listing does not mean the title is exclusive.
 
-За замовчуванням увімкнено регіон **«Максимум країн»**: StreamHub об’єднує каталоги США, Великої Британії, Німеччини, Польщі, України, Франції та Японії, додає серіали власних телемереж платформи й прибирає дублікати. Чи доступна назва саме в Україні, тут не враховано.
+The default region is **«Максимум країн»** (widest catalogue): StreamHub merges the catalogues of the USA, the United Kingdom, Germany, Poland, Ukraine, France and Japan, adds series of the platform's own networks and removes duplicates. Whether a title is available in Ukraine is not taken into account.
 
-Можна вибрати й одну країну. Якщо платформи там немає, StreamHub пояснить це й запропонує інший регіон, але сам його не змінить. На грудень 2026 року TMDB не має українського каталогу для Disney+, Prime Video та Paramount+.
+You can also choose one country. If the platform does not work there, StreamHub says so and offers another region, but never switches by itself. As of December 2026, TMDB has no Ukrainian catalogue for Disney+, Prime Video and Paramount+.
 
-## Платформи
+## Platforms
 
-Увімкнено одразу: Netflix, Disney+, HBO Max, Apple TV+, Prime Video, Paramount+.
+On from the start: Netflix, Disney+, HBO Max, Apple TV+, Prime Video, Paramount+.
 
-| Тип | Платформи | Звідки дані |
+| Type | Platforms | Data source |
 |---|---|---|
-| Сервіси | Netflix, Disney+, HBO Max, Apple TV+, Prime Video, Paramount+, Hulu, Peacock, SkyShowtime, Discovery+, Crunchyroll, MUBI, NETFLIX Україна | Watch Providers; у другому режимі мережі та студії |
-| Українські сервіси | MEGOGO, SWEET.TV, Київстар ТБ, Takflix | Власні проєкти, див. обмеження |
-| Телемережі | BBC, National Geographic, Cartoon Network, Nickelodeon, Adult Swim, HBO, AMC, FX, Showtime | TV Networks і студії цих мереж |
-| Студії | DreamWorks, Pixar, Marvel, DC | Production Companies |
+| Services | Netflix, Disney+, HBO Max, Apple TV+, Prime Video, Paramount+, Hulu, Peacock, SkyShowtime, Discovery+, Crunchyroll, MUBI, NETFLIX Україна | Watch providers; networks and studios in the second mode |
+| Ukrainian services | MEGOGO, SWEET.TV, Київстар ТБ (Kyivstar TV), Takflix | Their own productions, see limitations |
+| TV networks | BBC, National Geographic, Cartoon Network, Nickelodeon, Adult Swim, HBO, AMC, FX, Showtime | TV networks and their studios |
+| Studios | DreamWorks, Pixar, Marvel, DC | Production companies |
 
-## Добірки
+## Collections
 
-Одразу показуються найкорисніші ряди, решта вмикається в «Налаштування» → StreamHub → «Добірки платформ».
+The most useful rows are shown at once. The rest are turned on in Settings → StreamHub → «Добірки платформ».
 
-- **Основні (13):** популярне, нові та найкращі фільми й серіали, мультсеріали, дитячі мультсеріали, повнометражні мультфільми, сімейний перегляд, усі фільми, усі серіали.
-- **Жанрові (19):** фантастика, фентезі, пригоди, бойовики, комедії, драми, трилери, детективи, кримінал, жахи, романтичні, історичні, воєнні, документальні фільми й серіали, реаліті-шоу, аніме, анімація для дорослих, мінісеріали.
-- **Тематичні (18):** один сезон, завершені, рейтинг від 8, фільми до 90 хвилин, короткі епізоди, корейські, британські, європейські, українські, різдвяні, природа, космос, динозаври, наука, супергерої, приховані перлини, класика.
-- **Добірки платформ:** Pixar, Marvel, Star Wars та Lucasfilm, National Geographic, Disney Junior, DC, Warner Bros., Cartoon Network, Adult Swim, Nickelodeon, Nick Jr., Showtime, стендап та інші.
-- **Дітям (24):** мультсеріали для 3, 4, 5 і 6 років, нові, найкращі, класика, Disney Junior, Nick Jr., PBS Kids, CBeebies, дитячі мультсеріали, повнометражні мультфільми, для найменших, для дошкільнят, розвивальні, тварини, машинки, потяги, динозаври, музичні, до 15 хвилин, для всієї родини.
+- **Main (13):** popular, new and top films and series, animated series, kids animated series, animated films, family, all films, all series.
+- **Genres (19):** sci-fi, fantasy, adventure, action, comedy, drama, thriller, mystery, crime, horror, romance, history, war, documentary films and series, reality, anime, adult animation, miniseries.
+- **Themes (18):** one season, ended, rated 8 and above, films under 90 minutes, short episodes, Korean, British, European, Ukrainian, Christmas, nature, space, dinosaurs, science, superheroes, hidden gems, classics.
+- **Platform rows:** Pixar, Marvel, Star Wars and Lucasfilm, National Geographic, Disney Junior, DC, Warner Bros., Cartoon Network, Adult Swim, Nickelodeon, Nick Jr., Showtime, stand-up and more.
+- **Kids (24):** animated series for ages 3, 4, 5 and 6, new, top, classics, Disney Junior, Nick Jr., PBS Kids, CBeebies, kids series, animated films, for toddlers, for preschoolers, learning, animals, cars, trains, dinosaurs, music, under 15 minutes, for the whole family.
 
-Точні умови кожної добірки описано в [docs/collections.md](docs/collections.md).
+The exact rules of every collection are in [docs/collections.md](docs/collections.md).
 
-## Розділ «Дітям»
+## Russian content
 
-Об’єднує увімкнені платформи й прибирає дублікати. Кожну назву перевірено за її віковим рейтингом: для 3–6 років підходять, наприклад, TV-Y, TV-G та G. Контент без рейтингу не потрапляє в добірки для найменших і дошкільнят за жодних налаштувань.
+It is hidden by default. The switch is Settings → StreamHub → «Приховувати російський контент».
 
-Добірки для 3, 4, 5 і 6 років складено вручну, приблизно по 35 мультсеріалів у кожній: рейтинги таких близьких років не розрізняють. Це орієнтир, а не висновок фахівця. З відомим рейтингом вище 6 років назва туди не потрапить.
+Hidden are titles whose country in TMDB is Russia or the USSR, and Russian-language titles except Ukrainian ones. Ukrainian productions shot in Russian therefore stay, while Soviet films by Ukrainian studios disappear when TMDB assigns them to the USSR. A film made in Russia in another language may remain, because TMDB film lists carry no country.
 
-Рейтинги в TMDB вносять люди, тому можливі помилки. Для малої дитини перегляньте картку самі.
+## Kids section
 
-У дитячому профілі Lampa ховає пункти сторонніх плагінів, і StreamHub цього не обходить.
+It merges the platforms you have turned on and removes duplicates. Every title is checked against its age rating: TV-Y, TV-G and G, for example, suit ages 3–6. Unrated titles never get into the toddler and preschool collections, whatever the settings.
 
-## Налаштування
+The collections for ages 3, 4, 5 and 6 are hand-picked, about 35 series each, because ratings do not tell such close ages apart. Treat them as guidance and not as expert advice. A title with a known rating above 6 is left out.
 
-«Налаштування» → StreamHub:
+People enter the ratings in TMDB, so mistakes happen. For a small child, look at the card yourself.
 
-- **Загальні:** увімкнення, мова назв, регіон, тип каталогу, компактне меню, іконки, рейтинги, приховування переглянутого, кількість карток і рядів, поріг оцінок.
-- **Платформи:** увімкнення, порядок, свій регіон і режим.
-- **Добірки:** ряди кожної платформи та власні добірки.
-- **Дитячий контент:** пункт меню, платформи, вік, тривалість епізоду.
-- **Продуктивність:** режим для слабких телевізорів, кеш, якість постерів, діагностика, експорт та імпорт.
+In a child profile Lampa hides menu items of third-party plugins, and StreamHub does not work around that.
 
-**Власна добірка:** «Власні добірки» → «Створити добірку», вкажіть назву, платформу, жанри та інші умови й збережіть. Її можна винести в меню.
+## Settings
 
-## Обмеження
+Settings → StreamHub:
 
-- **Повнота даних.** Доступність беруть із JustWatch через TMDB. Дані можуть відставати від сервісу або бути неповними.
-- **«Максимум країн» не означає всі.** Без країни TMDB не вміє шукати за платформою, тому об’єднано сім каталогів. Режим для слабких телевізорів бере лише три.
-- **Українські сервіси.** TMDB не має каталогів MEGOGO та Київстар ТБ, а SWEET.TV і Takflix не позначено доступними в Україні. Є лише кілька їхніх власних проєктів, тому ці платформи вимкнено.
-- **«Нові» означає дату прем’єри,** а не дату появи на платформі: такої дати TMDB не дає.
-- **«Популярне» є популярністю на TMDB,** а не рейтингом самої платформи.
-- **Озвучка й субтитри.** Фільтрів «є українська озвучка» та «є українські субтитри» немає: TMDB не має таких даних, а український опис про озвучку нічого не каже.
-- **Star Trek** вимкнено за замовчуванням: відповідний тег у TMDB мають лише кілька назв.
-- **«Серіали з одним сезоном»** і дитячі ряди першого разу вантажаться довше, бо кожну назву перевіряють окремим запитом.
-- **Приховування переглянутого** бачить позначку «Переглянуто» та фільми, переглянуті на 90%. Для серіалів Lampa зберігає прогрес лише окремих епізодів.
-- **Інтерфейс лише український.** Перемикач мови стосується назв і постерів.
-- **Перевірено** в Lampa 3.5.7 у Chrome на комп’ютері. На фізичних телевізорах із Android TV, Tizen та webOS плагін не тестували; код зібрано в ES5 для старих рушіїв.
+- **General:** on/off, language of titles, region, catalogue mode, compact menu, icons, ratings, hiding watched and Russian content, number of cards and rows, vote threshold.
+- **Platforms:** on/off, order, own region and mode.
+- **Collections:** rows of every platform and your own collections.
+- **Kids:** menu item, platforms, age, episode length.
+- **Performance:** mode for weak TVs, cache, poster quality, diagnostics, export and import.
 
-## Конфіденційність
+**Your own collection:** «Власні добірки» → «Створити добірку». Set a name, platform, genres and other conditions, then save. It can have its own menu item.
 
-StreamHub не збирає даних, не має реклами, аналітики та власного сервера. Запити до TMDB ідуть через Lampa з її адресою, проксі й ключем. Налаштування та кеш зберігаються на пристрої.
+## Limitations
 
-## Розробка
+- **Completeness.** Availability comes from JustWatch through TMDB and can lag behind the service or have gaps.
+- **The widest catalogue is not every country.** TMDB cannot search by platform without a country, so seven catalogues are merged. The mode for weak TVs uses three.
+- **Ukrainian services.** TMDB has no catalogues for MEGOGO and Kyivstar TV, and does not list SWEET.TV and Takflix as available in Ukraine. Only a few of their own productions are known, so these platforms are off by default.
+- **"New" means the premiere date,** not the date a title appeared on the platform. TMDB does not have the latter.
+- **"Popular" is popularity on TMDB,** not the platform's own chart.
+- **Audio and subtitles.** There are no "Ukrainian audio" or "Ukrainian subtitles" filters: TMDB has no such data, and a Ukrainian description says nothing about audio.
+- **Star Trek** is off by default, because very few titles carry the TMDB keyword.
+- **"One season"** and the kids rows load more slowly the first time, because every title needs its own request.
+- **Hiding watched titles** relies on Lampa's "Viewed" mark and on films watched to 90%. For series Lampa only keeps the progress of single episodes.
+- **The interface is Ukrainian only.** The language setting affects titles and posters.
+- **Tested** in Lampa 3.5.7 in Chrome on a computer. Physical Android TV, Tizen and webOS sets have not been tested; the code is built as ES5 for old engines.
+
+## Privacy
+
+StreamHub collects nothing and has no ads, analytics or server of its own. Requests to TMDB go through Lampa with its address, proxy and key. Settings and cache stay on the device.
+
+## Development
 
 ```bash
 npm ci
-npm run check   # збірка, тести та перевірка готового файлу
+npm run check   # build, tests and a check of the built file
 ```
 
-Як додати платформу чи добірку: [CONTRIBUTING.md](CONTRIBUTING.md). Архітектура: [CLAUDE.md](CLAUDE.md).
+Adding a platform or a collection: [CONTRIBUTING.md](CONTRIBUTING.md). Architecture: [CLAUDE.md](CLAUDE.md).
 
-## Джерела та ліцензія
+## Sources and licence
 
-This product uses the TMDB API but is not endorsed or certified by TMDB. Метадані та зображення: [TMDB](https://www.themoviedb.org/). Дані про доступність: [JustWatch](https://www.justwatch.com/).
+This product uses the TMDB API but is not endorsed or certified by TMDB. Metadata and images: [TMDB](https://www.themoviedb.org/). Availability data: [JustWatch](https://www.justwatch.com/).
 
-Назви платформ належать їхнім власникам, проєкт із ними не пов’язаний. Код написано з нуля; для вивчення API Lampa використано її відкритий код і плагіни [studios_4lampa](https://github.com/Syvyj/studios_4lampa) та [lampame](https://github.com/lampame/main). Ліцензія [MIT](LICENSE).
+Platform names belong to their owners, and the project is not affiliated with them. The code was written from scratch; Lampa's open source and the plugins [studios_4lampa](https://github.com/Syvyj/studios_4lampa) and [lampame](https://github.com/lampame/main) were studied to learn the Lampa API. Licence: [MIT](LICENSE).

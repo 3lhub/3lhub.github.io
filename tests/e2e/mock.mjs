@@ -16,7 +16,7 @@ function card(media, id, label, extra) {
     const common = { id, overview: 'Опис', poster_path: '/' + id + '.jpg', backdrop_path: '/b' + id + '.jpg', vote_average: 7.4, vote_count: 500, genre_ids: [16], original_language: 'en', popularity: 1, ...extra }
 
     return media === 'tv'
-        ? { ...common, name: label, original_name: label, first_air_date: '2024-02-01', origin_country: ['US'] }
+        ? { origin_country: ['US'], ...common, name: label, original_name: label, first_air_date: '2024-02-01' }
         : { ...common, title: label, original_title: label, release_date: '2023-02-01', adult: false }
 }
 
@@ -33,9 +33,12 @@ export function answer(url) {
         const rest = [...q].filter(([k]) => !['api_key', 'page', 'email', 'language'].includes(k)).join()
         const base = 1000 + hash(media + rest) % 900000
 
+        // One Russian series per page, to see the setting work.
+        const country = i => (media === 'tv' && i === 1 ? { origin_country: ['RU'], original_language: 'ru' } : {})
+
         if (q.get('with_original_language') === 'ko') return { page, results: [], total_pages: 0 }
 
-        return { page, total_pages: 3, results: Array.from({ length: 20 }, (_, i) => card(media, base + (page - 1) * 20 + i, owner + ' ' + (media === 'tv' ? 'серіал' : 'фільм') + ' ' + ((page - 1) * 20 + i + 1))) }
+        return { page, total_pages: 3, results: Array.from({ length: 20 }, (_, i) => card(media, base + (page - 1) * 20 + i, owner + ' ' + (media === 'tv' ? 'серіал' : 'фільм') + ' ' + ((page - 1) * 20 + i + 1), country(i))) }
     }
 
     const one = path.match(/^(tv|movie)\/(\d+)$/)

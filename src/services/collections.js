@@ -26,7 +26,8 @@ export function settings() {
         kids_age: storage.get('kids_age'),
         kids_hide_unknown: storage.get('kids_hide_unknown'),
         kids_runtime: parseInt(storage.get('kids_runtime'), 10) || 0,
-        hide_watched: storage.get('hide_watched')
+        hide_watched: storage.get('hide_watched'),
+        hide_russian: storage.get('hide_russian')
     }
 }
 
@@ -127,6 +128,22 @@ function pickListed(json) {
         networks: (json.networks || []).map(n => n.id),
         watch
     }
+}
+
+// Film lists carry no country, so it is asked for Russian-language films only.
+function pickCountries(json) {
+    return { countries: (json.origin_country || []).concat((json.production_countries || []).map(c => c.iso_3166_1)) }
+}
+
+/** true or false, or null when the country decides and is not known yet. */
+export function isRussian(language, countries) {
+    const list = countries || []
+
+    if (list.indexOf('RU') >= 0 || list.indexOf('SU') >= 0) return true
+    if (language !== 'ru') return false
+
+    // Ukrainian titles shot in Russian are not Russian ones.
+    return list.length ? list.indexOf('UA') < 0 : null
 }
 
 function pickNames(json) {
@@ -254,7 +271,7 @@ export function createReader(options) {
 
             const fresh = conf.hide_watched ? cards.filter(c => !isWatched(c)) : cards
 
-            verify(fresh, stream.spec, checked => translate(checked, stream.spec.media, named => done({ cards: named, stale })))
+            dropRussian(fresh, stream.spec.media, kept => verify(kept, stream.spec, checked => translate(checked, stream.spec.media, named => done({ cards: named, stale }))))
         }
 
         if (stream.spec.ids) return takeListed(stream, ready)
@@ -371,6 +388,21 @@ export function createReader(options) {
                 ready()
             }, pickNames)
         }, () => done(cards))
+    }
+
+    function dropRussian(cards, media, done) {
+        if (!conf.hide_russian) return done(cards)
+
+        parallel(cards, (card, ready) => {
+            const known = isRussian(card.original_language, card.origin_country)
+
+            if (known !== null) return ready(!known)
+
+            ask(media + '/' + card.id, {}, 'details', (error, json) => {
+                // Still unknown means Russian-language with no country at all: hidden.
+                ready(!error && isRussian(card.original_language, json.countries) === false)
+            }, pickCountries)
+        }, allowed => done(cards.filter((card, index) => allowed[index])))
     }
 
     function verify(cards, spec, done) {
