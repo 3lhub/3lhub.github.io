@@ -15,6 +15,7 @@ export const DEFAULTS = {
     cards: '20',
     first_rows: '4',
     min_votes: '200',
+    picks_menu: true,
     kids_menu: true,
     kids_age: 'preschool',
     kids_hide_unknown: true,

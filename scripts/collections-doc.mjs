@@ -16,7 +16,7 @@ const LANGUAGES = {
         sort: { popular: 'popularity', rating: 'rating', new: 'premiere date', votes: 'number of votes' },
         check: { 'age:user': 'age from the settings', 'age:toddler': 'up to 3 years', 'age:preschool': '3–6 years', 'age:family': 'PG at most', 'age:list': '6 years at most', one_season: 'exactly one season', adult: 'nothing about minors, violence or incest' },
         list: n => 'hand-picked list of ' + n + ' titles (`src/config/kids.js`)', days: n => 'premiered in the last ' + n + ' days', older: n => 'older than ' + n + ' years',
-        votes: n => (n === 'min' ? 'vote threshold from the settings' : 'at least ' + n + ' votes'), verify: 'every title is checked: ', order: 'order: '
+        votes: n => (n === 'min' ? 'vote threshold from the settings' : 'at least ' + n + ' votes'), parts: 'all films of the TMDB collections ', verify: 'every title is checked: ', order: 'order: '
     },
     uk: {
         file: 'docs/collections.uk.md',
@@ -28,7 +28,7 @@ const LANGUAGES = {
         sort: { popular: 'популярність', rating: 'рейтинг', new: 'дата прем’єри', votes: 'кількість оцінок' },
         check: { 'age:user': 'вік із налаштувань', 'age:toddler': 'до 3 років', 'age:preschool': '3–6 років', 'age:family': 'не вище PG', 'age:list': 'не вище 6 років', one_season: 'рівно один сезон', adult: 'нічого про неповнолітніх, насильство чи інцест' },
         list: n => 'перевірений список із ' + n + ' назв (`src/config/kids.js`)', days: n => 'прем’єра за останні ' + n + ' днів', older: n => 'старші за ' + n + ' років',
-        votes: n => (n === 'min' ? 'поріг оцінок із налаштувань' : 'від ' + n + ' оцінок'), verify: 'перевірка кожної назви: ', order: 'порядок: '
+        votes: n => (n === 'min' ? 'поріг оцінок із налаштувань' : 'від ' + n + ' оцінок'), parts: 'усі фільми колекцій TMDB ', verify: 'перевірка кожної назви: ', order: 'порядок: '
     }
 }
 
@@ -36,6 +36,8 @@ const describe = (s, l) => [
     '**' + l.media[s.media] + '**',
     ...Object.entries(s.params).map(([k, v]) => '`' + k + '=' + String(v).replace(/\|/g, '\\|') + '`'),
     s.ids && l.list(s.ids.length),
+    s.path && '`' + s.path + '`',
+    s.collections && l.parts + s.collections.map(id => '[' + id + '](https://www.themoviedb.org/collection/' + id + ')').join(', '),
     s.days && l.days(s.days),
     s.older && l.older(s.older),
     s.votes && l.votes(s.votes),
@@ -43,7 +45,8 @@ const describe = (s, l) => [
     s.sort && l.order + l.sort[s.sort]
 ].filter(Boolean).join(', ')
 
-const missing = COLLECTIONS.filter(c => !ENGLISH[c.id]).map(c => c.id)
+const englishName = c => (c.template ? en[c.template[0]].replace('{year}', c.template[1]) : ENGLISH[c.nameId || c.id])
+const missing = COLLECTIONS.filter(c => !englishName(c)).map(c => c.id)
 
 if (missing.length) throw new Error('No English name for ' + missing.join(', '))
 
@@ -54,7 +57,7 @@ for (const code in LANGUAGES) {
     for (const group in l.groups) {
         lines.push('## ' + l.groups[group], '', '| ' + l.columns.join(' | ') + ' |', '|' + l.columns.map(() => '---|').join(''))
         COLLECTIONS.filter(c => c.group === group).forEach(c => {
-            lines.push('| ' + [code === 'en' ? ENGLISH[c.id] : c.title].concat(c.specs.map(s => describe(s, l)).join('<br>')).join(' | ') + ' |')
+            lines.push('| ' + [code === 'en' ? englishName(c) : c.title].concat(c.specs.map(s => describe(s, l)).join('<br>')).join(' | ') + ' |')
         })
         lines.push('')
     }

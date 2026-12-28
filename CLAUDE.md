@@ -23,6 +23,7 @@ Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no p
 - Store only differences from defaults, so updates can change defaults.
 - Activity fields start with `sh_` and must be JSON-serialisable: Lampa saves and recreates activities.
 - Region `ALL` ("Максимум країн") merges `WIDE_REGIONS` plus the platform's networks. TMDB ignores `with_watch_providers` without `watch_region` and returns its whole database, so never drop the region.
+- `config/picks.js`: franchises (TMDB collection ids, check against the `collection_ids` export) and topics of the "Добірки" section. Such collections have `section: 'picks'` and run with the source mode `any`, without a platform or region.
 - `config/kids.js` holds hand-picked ids by age; check new ones against the `tv_series_ids` daily export.
 - Project address lives only in `package.json` (`homepage`, `repository`).
 - Never switch the region silently, never show an API error as an empty list.

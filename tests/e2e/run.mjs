@@ -51,7 +51,7 @@ async function pick(name) {
     await key('Enter', 1, 700)
 }
 
-const PLATFORMS = ['Netflix', 'Disney+', 'HBO Max', 'Apple TV+', 'Prime Video', 'Paramount+', 'Дітям']
+const PLATFORMS = ['Netflix', 'Disney+', 'HBO Max', 'Apple TV+', 'Prime Video', 'Paramount+', 'Добірки', 'Дітям']
 
 await step('1, 3. Plugin from the saved list adds platforms after "Серіали"', async () => {
     await open(page, server.url)
@@ -59,7 +59,7 @@ await step('1, 3. Plugin from the saved list adds platforms after "Серіал�
 
     const items = await menu()
 
-    assert.deepEqual(items.slice(items.indexOf('Серіали') + 1, items.indexOf('Серіали') + 8), PLATFORMS)
+    assert.deepEqual(items.slice(items.indexOf('Серіали') + 1, items.indexOf('Серіали') + 9), PLATFORMS)
 })
 
 await step('4, 5. Netflix opens with rows, moves between them with the remote', async () => {
@@ -216,6 +216,39 @@ await step('Sorting and filters keep the platform', async () => {
     assert.equal(q.get('sort_by'), 'vote_average.desc')
     assert.equal(q.get('with_original_language'), 'en')
     assert.equal(q.get('with_watch_providers'), '8')
+    await back()
+})
+
+await step('"Добірки": trends, a block chosen on the toolbar, a franchise in the order of release', async () => {
+    await fromMenu('Добірки')
+    assert.deepEqual((await rows()).slice(0, 2), ['У тренді сьогодні', 'У тренді цього тижня'])
+    await shot('picks')
+
+    for (let i = 0; i < 6 && !(await focused()).startsWith('Розділ'); i++) await key('ArrowUp', 1, 400)
+
+    await key('Enter', 1, 700)
+    await pick('Франшизи')
+    await wait(2000)
+    assert.equal((await rows())[0], 'Гаррі Поттер і Фантастичні звірі')
+    assert.deepEqual((await cards()).slice(0, 6), ['Частина 1', 'Частина 1', 'Частина 2', 'Частина 2', 'Частина 3', 'Частина 3'])
+    await shot('franchises')
+
+    const title = (await focused()).replace(/^[\d.]+ /, '')
+
+    await key('Enter', 1, 2500)
+    assert.equal((await active()).method, 'movie')
+    await back()
+    assert.equal((await focused()).replace(/^[\d.]+ /, ''), title)
+
+    for (let i = 0; i < 6 && !(await focused()).startsWith('Розділ'); i++) await key('ArrowUp', 1, 400)
+
+    await key('Enter', 1, 700)
+    // The list opens at the current block, the wanted one is right above it.
+    await key('ArrowUp', 1, 300)
+    assert.equal(await focused(), 'Найкраще за роками')
+    await key('Enter')
+    await wait(2000)
+    assert.ok((await rows()).includes('Найкраще ' + new Date().getFullYear()), (await rows()).join())
     await back()
 })
 

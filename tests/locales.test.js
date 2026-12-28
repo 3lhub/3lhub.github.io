@@ -12,7 +12,7 @@ import { SORTS } from '../src/services/query.js'
 import { settings } from '../src/services/collections.js'
 
 const { uk, en, ru } = DICTIONARIES
-const NAMES = { groups: Object.keys(GROUPS), ages: Object.keys(AGE_GROUPS), sorts: Object.keys(SORTS), genres: GENRES.map(g => g.key), regions: Object.keys(REGION_NAMES), languages: Object.keys(LANGUAGES), collections: COLLECTIONS.map(c => c.id) }
+const NAMES = { groups: Object.keys(GROUPS), ages: Object.keys(AGE_GROUPS), sorts: Object.keys(SORTS), genres: GENRES.map(g => g.key), regions: Object.keys(REGION_NAMES), languages: Object.keys(LANGUAGES), collections: COLLECTIONS.filter(c => !c.template && !c.nameId).map(c => c.id) }
 
 test('every string and name is translated, with the same placeholders', () => {
     for (const dictionary of [en, ru]) {
@@ -47,7 +47,7 @@ test('menu names of every language do not contain one another', () => {
     for (const code of ['uk', 'en', 'ru']) {
         createLampa(() => ({})).data.language = code
 
-        const names = PLATFORMS.map(platformName).concat(t('kids'), t('streams'), '18+')
+        const names = PLATFORMS.map(platformName).concat(t('kids'), t('streams'), t('picks'), '18+')
 
         names.forEach((a, i) => names.forEach((b, j) => assert.ok(i === j || !b.includes(a), code + ': ' + a + ' / ' + b)))
     }

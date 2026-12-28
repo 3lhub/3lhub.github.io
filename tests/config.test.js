@@ -1,7 +1,8 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { PLATFORMS } from '../src/config/platforms.js'
-import { COLLECTIONS, collectionById } from '../src/config/collections.js'
+import { FRANCHISES } from '../src/config/picks.js'
+import { COLLECTIONS, PICK_GROUPS, collectionById } from '../src/config/collections.js'
 import { BY_AGE } from '../src/config/kids.js'
 import { GENRES } from '../src/config/genres.js'
 import { certificateAge, flattenReleases, minimalAge } from '../src/config/ratings.js'
@@ -48,7 +49,7 @@ test('collections: unique ids, valid fields, no mixed AND/OR', () => {
 test('kids: every collection of the section is limited by age', () => {
     COLLECTIONS.filter(c => c.group === 'kids').forEach(c => c.specs.forEach(s => {
         assert.match(s.verify, /^age:/, c.id)
-        if (s.media === 'movie') assert.match(s.params.certification, /^G(\|PG)?$/, c.id)
+        if (s.media === 'movie' && !s.collections) assert.match(s.params.certification, /^G(\|PG)?$/, c.id)
         // It would include unrated films, "The End of Evangelion" among them.
         assert.equal(s.params['certification.lte'], undefined, c.id)
     }))
@@ -72,4 +73,18 @@ test('age ratings', () => {
     assert.equal(minimalAge([{ iso_3166_1: 'US', rating: 'TV-Y' }, { iso_3166_1: 'US', rating: 'TV-14' }]), 14)
     assert.equal(minimalAge(flattenReleases([{ iso_3166_1: 'US', release_dates: [{ certification: '' }, { certification: 'PG' }] }])), 8)
     assert.equal(minimalAge([]), null)
+})
+
+test('picks: blocks, years and franchises', () => {
+    const picks = COLLECTIONS.filter(c => c.section === 'picks')
+    const year = new Date().getFullYear()
+
+    assert.deepEqual([...new Set(picks.map(c => c.group))], PICK_GROUPS)
+    assert.ok(picks.some(c => c.id === 'best_' + year) && picks.some(c => c.id === 'best_1990s'))
+    assert.deepEqual(collectionById('best_1990s').specs[0].params, { 'primary_release_date.gte': '1990-01-01', 'primary_release_date.lte': '1999-12-31' })
+
+    const ids = FRANCHISES.flatMap(f => f.collections)
+
+    assert.equal(new Set(ids).size, ids.length)
+    assert.ok(COLLECTIONS.filter(c => c.id.startsWith('kf_')).every(c => c.specs[0].verify === 'age:family'))
 })

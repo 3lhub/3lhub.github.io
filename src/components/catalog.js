@@ -25,7 +25,9 @@ export default function component(object) {
     const targets = targetsOf(object.sh_platform, object.sh_only)
     const target = targets[0]
     const adult = Boolean(collection && collection.adult)
-    const single = !adult && object.sh_platform !== preferences.KIDS
+    const single = object.sh_platform !== preferences.KIDS && Boolean(platformById(object.sh_platform))
+    // Trends and franchises have their own order and contents.
+    const fixed = Boolean(collection && collection.specs.some(s => s.path || s.collections))
     const filters = object.sh_filters || {}
     const wanted = object.sh_pos || 0
     let reader = null
@@ -36,6 +38,8 @@ export default function component(object) {
     }
 
     function buildToolbar() {
+        if (fixed) return createToolbar([])
+
         const count = countFilters(filters)
         const sort = filters.sort || (collection.specs[0] && collection.specs[0].sort) || 'popular'
 
@@ -116,7 +120,7 @@ export default function component(object) {
             providers.load(() => {
                 if (comp.destroyed) return
 
-                reader = createReader({ collection, targets, filters, everywhere: !single && !object.sh_only })
+                reader = createReader({ collection, targets, filters, everywhere: object.sh_platform === preferences.KIDS && !object.sh_only })
 
                 if (!reader.possible) return showEmpty(t('empty_title'), t('empty_descr'))
 

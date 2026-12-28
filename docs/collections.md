@@ -126,6 +126,24 @@ Conditions of the platform are added to every request: service, country and avai
 | Music | **series**, `with_genres=16`, `with_keywords=4344\|283297\|12990\|248301\|155467`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=4344\|283297\|12990\|248301\|155467`, every title is checked: 3–6 years |
 | Under 15 minutes | **series**, `with_genres=16`, `with_runtime.gte=1`, `with_runtime.lte=15`, every title is checked: age from the settings |
 | For the whole family | **films**, `with_genres=10751`, `certification_country=US`, `certification=G\|PG`, every title is checked: PG at most |
+| Fairy tales | **series**, `with_genres=16`, `with_keywords=3205`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=3205`, every title is checked: 3–6 years |
+| Dragons | **series**, `with_genres=16`, `with_keywords=12554`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=12554`, every title is checked: 3–6 years |
+| Pirates | **series**, `with_genres=16`, `with_keywords=12988`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=12988`, every title is checked: 3–6 years |
+| Robots | **series**, `with_genres=16`, `with_keywords=14544`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=14544`, every title is checked: 3–6 years |
+| Friendship | **series**, `with_genres=16`, `with_keywords=6054`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=6054`, every title is checked: 3–6 years |
+| Toy Story | **films**, all films of the TMDB collections [10194](https://www.themoviedb.org/collection/10194), every title is checked: PG at most |
+| Shrek and Puss in Boots | **films**, all films of the TMDB collections [2150](https://www.themoviedb.org/collection/2150), [94602](https://www.themoviedb.org/collection/94602), every title is checked: PG at most |
+| Ice Age | **films**, all films of the TMDB collections [8354](https://www.themoviedb.org/collection/8354), every title is checked: PG at most |
+| Madagascar | **films**, all films of the TMDB collections [14740](https://www.themoviedb.org/collection/14740), every title is checked: PG at most |
+| Cars | **films**, all films of the TMDB collections [87118](https://www.themoviedb.org/collection/87118), every title is checked: PG at most |
+| Kung Fu Panda | **films**, all films of the TMDB collections [77816](https://www.themoviedb.org/collection/77816), every title is checked: PG at most |
+| Despicable Me and Minions | **films**, all films of the TMDB collections [86066](https://www.themoviedb.org/collection/86066), [544669](https://www.themoviedb.org/collection/544669), every title is checked: PG at most |
+| How to Train Your Dragon | **films**, all films of the TMDB collections [89137](https://www.themoviedb.org/collection/89137), every title is checked: PG at most |
+| Frozen | **films**, all films of the TMDB collections [386382](https://www.themoviedb.org/collection/386382), every title is checked: PG at most |
+| The Lion King | **films**, all films of the TMDB collections [94032](https://www.themoviedb.org/collection/94032), every title is checked: PG at most |
+| Moana | **films**, all films of the TMDB collections [1241984](https://www.themoviedb.org/collection/1241984), every title is checked: PG at most |
+| Zootopia | **films**, all films of the TMDB collections [1084247](https://www.themoviedb.org/collection/1084247), every title is checked: PG at most |
+| Paddington | **films**, all films of the TMDB collections [488924](https://www.themoviedb.org/collection/488924), every title is checked: PG at most |
 
 ## 18+
 
@@ -137,3 +155,113 @@ Conditions of the platform are added to every request: service, country and avai
 | Parodies 18+ | **films**, `with_keywords=155139`, `without_genres=16`, every title is checked: nothing about minors, violence or incest |
 | Classics 18+ | **films**, `with_keywords=445\|284535\|301766\|345933\|372918\|378243\|378244\|377541\|375524\|343572\|190370\|155139\|345881\|375625`, `without_genres=16`, older than 25 years, every title is checked: nothing about minors, violence or incest, order: number of votes |
 | Everything 18+ | **films**, `with_keywords=445\|284535\|301766\|345933\|372918\|378243\|378244\|377541\|375524\|343572\|190370\|155139\|345881\|375625`, `without_genres=16`, every title is checked: nothing about minors, violence or incest, order: number of votes |
+
+## Trending
+
+| Collection | Rules |
+|---|---|
+| Trending today | **films**, `trending/movie/day`<br>**series**, `trending/tv/day` |
+| Trending this week | **films**, `trending/movie/week`<br>**series**, `trending/tv/week` |
+
+## By mood
+
+| Collection | Rules |
+|---|---|
+| For one evening | **films**, `with_runtime.gte=60`, `with_runtime.lte=100`, `vote_average.gte=6.8`, at least 300 votes |
+| A miniseries for the weekend | **series**, `with_type=2`, `vote_average.gte=7.5`, at least 100 votes |
+| For a good mood | **films**, `with_genres=35`, `without_genres=27,53,80`, `vote_average.gte=7`, at least 500 votes |
+| The whole family together | **films**, `with_genres=10751`, `certification_country=US`, `certification=G\|PG`, every title is checked: PG at most |
+
+## Best by year
+
+| Collection | Rules |
+|---|---|
+| Best of all time | **films**, at least 5000 votes, order: rating<br>**series**, at least 1000 votes, order: rating |
+| Best of 2026 | **films**, `primary_release_date.gte=2026-01-01`, `primary_release_date.lte=2026-12-31`, at least 200 votes, order: rating<br>**series**, `first_air_date.gte=2026-01-01`, `first_air_date.lte=2026-12-31`, at least 80 votes, order: rating |
+| Best of 2025 | **films**, `primary_release_date.gte=2025-01-01`, `primary_release_date.lte=2025-12-31`, at least 800 votes, order: rating<br>**series**, `first_air_date.gte=2025-01-01`, `first_air_date.lte=2025-12-31`, at least 250 votes, order: rating |
+| Best of 2024 | **films**, `primary_release_date.gte=2024-01-01`, `primary_release_date.lte=2024-12-31`, at least 800 votes, order: rating<br>**series**, `first_air_date.gte=2024-01-01`, `first_air_date.lte=2024-12-31`, at least 250 votes, order: rating |
+| Best of 2023 | **films**, `primary_release_date.gte=2023-01-01`, `primary_release_date.lte=2023-12-31`, at least 800 votes, order: rating<br>**series**, `first_air_date.gte=2023-01-01`, `first_air_date.lte=2023-12-31`, at least 250 votes, order: rating |
+| Best of 2022 | **films**, `primary_release_date.gte=2022-01-01`, `primary_release_date.lte=2022-12-31`, at least 800 votes, order: rating<br>**series**, `first_air_date.gte=2022-01-01`, `first_air_date.lte=2022-12-31`, at least 250 votes, order: rating |
+| Best of 2021 | **films**, `primary_release_date.gte=2021-01-01`, `primary_release_date.lte=2021-12-31`, at least 800 votes, order: rating<br>**series**, `first_air_date.gte=2021-01-01`, `first_air_date.lte=2021-12-31`, at least 250 votes, order: rating |
+| Best of the 2010s | **films**, `primary_release_date.gte=2010-01-01`, `primary_release_date.lte=2019-12-31`, at least 1500 votes, order: rating<br>**series**, `first_air_date.gte=2010-01-01`, `first_air_date.lte=2019-12-31`, at least 400 votes, order: rating |
+| Best of the 2000s | **films**, `primary_release_date.gte=2000-01-01`, `primary_release_date.lte=2009-12-31`, at least 1500 votes, order: rating<br>**series**, `first_air_date.gte=2000-01-01`, `first_air_date.lte=2009-12-31`, at least 400 votes, order: rating |
+| Best of the 1990s | **films**, `primary_release_date.gte=1990-01-01`, `primary_release_date.lte=1999-12-31`, at least 1500 votes, order: rating<br>**series**, `first_air_date.gte=1990-01-01`, `first_air_date.lte=1999-12-31`, at least 400 votes, order: rating |
+| Best of the 1980s | **films**, `primary_release_date.gte=1980-01-01`, `primary_release_date.lte=1989-12-31`, at least 1500 votes, order: rating<br>**series**, `first_air_date.gte=1980-01-01`, `first_air_date.lte=1989-12-31`, at least 400 votes, order: rating |
+| Best of the 1970s | **films**, `primary_release_date.gte=1970-01-01`, `primary_release_date.lte=1979-12-31`, at least 1500 votes, order: rating<br>**series**, `first_air_date.gte=1970-01-01`, `first_air_date.lte=1979-12-31`, at least 400 votes, order: rating |
+
+## Franchises
+
+| Collection | Rules |
+|---|---|
+| Harry Potter and Fantastic Beasts | **films**, all films of the TMDB collections [1241](https://www.themoviedb.org/collection/1241), [435259](https://www.themoviedb.org/collection/435259) |
+| The Lord of the Rings and The Hobbit | **films**, all films of the TMDB collections [119](https://www.themoviedb.org/collection/119), [121938](https://www.themoviedb.org/collection/121938) |
+| Star Wars | **films**, all films of the TMDB collections [10](https://www.themoviedb.org/collection/10) |
+| The Avengers and their heroes | **films**, all films of the TMDB collections [86311](https://www.themoviedb.org/collection/86311), [131292](https://www.themoviedb.org/collection/131292), [131295](https://www.themoviedb.org/collection/131295), [131296](https://www.themoviedb.org/collection/131296), [284433](https://www.themoviedb.org/collection/284433) |
+| Spider-Man | **films**, all films of the TMDB collections [556](https://www.themoviedb.org/collection/556), [125574](https://www.themoviedb.org/collection/125574), [531241](https://www.themoviedb.org/collection/531241), [573436](https://www.themoviedb.org/collection/573436) |
+| Batman | **films**, all films of the TMDB collections [120794](https://www.themoviedb.org/collection/120794), [263](https://www.themoviedb.org/collection/263) |
+| X-Men | **films**, all films of the TMDB collections [748](https://www.themoviedb.org/collection/748) |
+| James Bond | **films**, all films of the TMDB collections [645](https://www.themoviedb.org/collection/645) |
+| Mission: Impossible | **films**, all films of the TMDB collections [87359](https://www.themoviedb.org/collection/87359) |
+| Fast & Furious | **films**, all films of the TMDB collections [9485](https://www.themoviedb.org/collection/9485) |
+| Jurassic Park | **films**, all films of the TMDB collections [328](https://www.themoviedb.org/collection/328) |
+| Pirates of the Caribbean | **films**, all films of the TMDB collections [295](https://www.themoviedb.org/collection/295) |
+| Indiana Jones | **films**, all films of the TMDB collections [84](https://www.themoviedb.org/collection/84) |
+| Back to the Future | **films**, all films of the TMDB collections [264](https://www.themoviedb.org/collection/264) |
+| The Matrix | **films**, all films of the TMDB collections [2344](https://www.themoviedb.org/collection/2344) |
+| The Godfather | **films**, all films of the TMDB collections [230](https://www.themoviedb.org/collection/230) |
+| The Terminator | **films**, all films of the TMDB collections [528](https://www.themoviedb.org/collection/528) |
+| Alien | **films**, all films of the TMDB collections [8091](https://www.themoviedb.org/collection/8091) |
+| Rocky and Creed | **films**, all films of the TMDB collections [1575](https://www.themoviedb.org/collection/1575), [553717](https://www.themoviedb.org/collection/553717) |
+| John Wick | **films**, all films of the TMDB collections [404609](https://www.themoviedb.org/collection/404609) |
+| The Hunger Games | **films**, all films of the TMDB collections [131635](https://www.themoviedb.org/collection/131635), [1701563](https://www.themoviedb.org/collection/1701563) |
+| Dune | **films**, all films of the TMDB collections [726871](https://www.themoviedb.org/collection/726871) |
+| Knives Out | **films**, all films of the TMDB collections [722971](https://www.themoviedb.org/collection/722971) |
+| Home Alone | **films**, all films of the TMDB collections [9888](https://www.themoviedb.org/collection/9888) |
+| Toy Story | **films**, all films of the TMDB collections [10194](https://www.themoviedb.org/collection/10194) |
+| Shrek and Puss in Boots | **films**, all films of the TMDB collections [2150](https://www.themoviedb.org/collection/2150), [94602](https://www.themoviedb.org/collection/94602) |
+| Ice Age | **films**, all films of the TMDB collections [8354](https://www.themoviedb.org/collection/8354) |
+| Madagascar | **films**, all films of the TMDB collections [14740](https://www.themoviedb.org/collection/14740) |
+| Cars | **films**, all films of the TMDB collections [87118](https://www.themoviedb.org/collection/87118) |
+| Kung Fu Panda | **films**, all films of the TMDB collections [77816](https://www.themoviedb.org/collection/77816) |
+| Despicable Me and Minions | **films**, all films of the TMDB collections [86066](https://www.themoviedb.org/collection/86066), [544669](https://www.themoviedb.org/collection/544669) |
+| How to Train Your Dragon | **films**, all films of the TMDB collections [89137](https://www.themoviedb.org/collection/89137) |
+| Frozen | **films**, all films of the TMDB collections [386382](https://www.themoviedb.org/collection/386382) |
+| The Lion King | **films**, all films of the TMDB collections [94032](https://www.themoviedb.org/collection/94032) |
+| Moana | **films**, all films of the TMDB collections [1241984](https://www.themoviedb.org/collection/1241984) |
+| Zootopia | **films**, all films of the TMDB collections [1084247](https://www.themoviedb.org/collection/1084247) |
+| Paddington | **films**, all films of the TMDB collections [488924](https://www.themoviedb.org/collection/488924) |
+
+## Topics
+
+| Collection | Rules |
+|---|---|
+| Based on true events | **films**, `with_keywords=9672`, at least 150 votes<br>**series**, `with_keywords=9672`, at least 50 votes |
+| Based on books | **films**, `with_keywords=818\|246466`, at least 150 votes<br>**series**, `with_keywords=818\|246466`, at least 50 votes |
+| Based on video games | **films**, `with_keywords=41645`, at least 50 votes<br>**series**, `with_keywords=41645`, at least 17 votes |
+| Time travel | **films**, `with_keywords=4379`, at least 150 votes<br>**series**, `with_keywords=4379`, at least 50 votes |
+| Heists | **films**, `with_keywords=10051`, at least 150 votes<br>**series**, `with_keywords=10051`, at least 50 votes |
+| Mafia and gangsters | **films**, `with_keywords=10391\|3149`, at least 150 votes<br>**series**, `with_keywords=10391\|3149`, at least 50 votes |
+| Spies | **films**, `with_keywords=470`, at least 150 votes<br>**series**, `with_keywords=470`, at least 50 votes |
+| Post-apocalypse and dystopia | **films**, `with_keywords=4458\|4565`, at least 150 votes<br>**series**, `with_keywords=4458\|4565`, at least 50 votes |
+| Survival | **films**, `with_keywords=10349`, at least 150 votes<br>**series**, `with_keywords=10349`, at least 50 votes |
+| World War II | **films**, `with_keywords=1956`, at least 150 votes<br>**series**, `with_keywords=1956`, at least 50 votes |
+| Biographies | **films**, `with_keywords=5565`, at least 150 votes<br>**series**, `with_keywords=5565`, at least 50 votes |
+| Whodunits | **films**, `with_keywords=12570`, at least 50 votes<br>**series**, `with_keywords=12570`, at least 17 votes |
+| With a plot twist | **films**, `with_keywords=275311`, at least 50 votes<br>**series**, `with_keywords=275311`, at least 17 votes |
+| Sports | **films**, `with_keywords=6075`, at least 150 votes<br>**series**, `with_keywords=6075`, at least 50 votes |
+| Cooking and chefs | **films**, `with_keywords=1918\|18293`, at least 50 votes<br>**series**, `with_keywords=1918\|18293`, at least 17 votes |
+| Doctors and hospitals | **films**, `with_keywords=208788\|11612`, at least 50 votes<br>**series**, `with_keywords=208788\|11612`, at least 17 votes |
+| Martial arts | **films**, `with_keywords=779`, at least 150 votes<br>**series**, `with_keywords=779`, at least 50 votes |
+| Vampires | **films**, `with_keywords=3133`, at least 150 votes<br>**series**, `with_keywords=3133`, at least 50 votes |
+| Road trips | **films**, `with_keywords=7312`, at least 150 votes<br>**series**, `with_keywords=7312`, at least 50 votes |
+| Coming of age | **films**, `with_keywords=10683`, at least 150 votes<br>**series**, `with_keywords=10683`, at least 50 votes |
+
+## Ukrainian
+
+| Collection | Rules |
+|---|---|
+| New Ukrainian films | **films**, `with_origin_country=UA`, premiered in the last 1500 days, order: premiere date |
+| Ukrainian series | **series**, `with_origin_country=UA` |
+| Best Ukrainian films | **films**, `with_origin_country=UA`, at least 20 votes, order: rating |
+| Ukrainian documentaries | **films**, `with_origin_country=UA`, `with_genres=99`<br>**series**, `with_origin_country=UA`, `with_genres=99` |
+| Ukraine on screen | **films**, `with_keywords=272265`<br>**series**, `with_keywords=272265` |

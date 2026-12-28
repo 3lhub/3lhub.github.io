@@ -1,7 +1,7 @@
 import * as storage from '../core/storage.js'
 import * as preferences from '../services/preferences.js'
 import { platformName, t } from '../locales/index.js'
-import { badge, KIDS, STAR, STREAMS } from './icons.js'
+import { badge, KIDS, PICKS, STAR, STREAMS } from './icons.js'
 import { choose, keepFocus } from './dialogs.js'
 import { openAdult, openPlatform } from './platform.js'
 import { isChild } from '../core/compatibility.js'
@@ -28,6 +28,7 @@ export function entries() {
         list.push({ id: c.id, title: c.title, icon: STAR, run: () => openCollection(c.id) })
     })
 
+    if (storage.get('picks_menu')) list.push({ id: preferences.PICKS, title: t('picks'), icon: PICKS, run: () => openPlatform(preferences.PICKS) })
     if (storage.get('kids_menu')) list.push({ id: preferences.KIDS, title: t('kids'), icon: KIDS, run: () => openPlatform(preferences.KIDS) })
 
     if (storage.get('adult_menu') && !isChild()) list.push({ id: preferences.ADULT, title: '18+', icon: badge('18+'), run: openAdult })

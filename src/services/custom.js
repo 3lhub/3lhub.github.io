@@ -150,7 +150,7 @@ export function validateExport(text) {
     const rows = plain(source.rows)
     const isRow = id => Boolean(collectionById(id)) || result.custom.some(c => c.id === id)
 
-    PLATFORMS.map(p => p.id).concat('kids').forEach(id => {
+    PLATFORMS.map(p => p.id).concat('kids', 'picks').forEach(id => {
         if (rows[id] === undefined) return
 
         const states = plain(plain(rows[id]).enabled)

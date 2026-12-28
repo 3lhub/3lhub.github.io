@@ -314,3 +314,46 @@ test('18+: a film whose keywords cannot be checked is not shown', async () => {
     createLampa(url => (url.pathname.endsWith('discover/movie') ? page([movie(1, { adult: true })]) : { status: 500 }))
     assert.deepEqual((await read(createReader({ collection: collectionById('x_popular'), targets: [ADULT] }))).results, [])
 })
+
+const PICKS = { platform: { id: 'picks', kind: 'any' }, region: '', mode: 'any' }
+
+test('picks: best of a year asks all of TMDB, without a platform', async () => {
+    const lampa = createLampa(() => page([movie(1)]))
+
+    await read(createReader({ collection: collectionById('best_1990s'), targets: [PICKS] }))
+    assert.equal(lampa.requests.length, 2)
+    lampa.requests.forEach(u => {
+        assert.match(u, /sort_by=vote_average.desc/)
+        assert.match(u, /vote_count.gte=(1500|400)/)
+        assert.ok(!/with_watch_providers|with_networks|with_companies|watch_region/.test(u))
+    })
+})
+
+test('picks: trends are read from their own list and mixed', async () => {
+    const lampa = createLampa(url => page(url.pathname.includes('/movie/') ? [movie(1), movie(2)] : [show(1), show(2)]))
+    const { results } = await read(createReader({ collection: collectionById('p_trend_day'), targets: [PICKS] }))
+
+    assert.equal(results.length, 4)
+    assert.ok(lampa.requests.every(u => /trending\/(movie|tv)\/day\?language=uk-UA&page=1&/.test(u)))
+})
+
+test('picks: a franchise joins its parts in the order of release', async () => {
+    const parts = { 1241: [movie(2, { release_date: '2002-01-01' }), movie(1, { release_date: '2001-01-01' }), movie(9, { release_date: '' })], 435259: [movie(3, { release_date: '2016-01-01' })] }
+    const lampa = createLampa(url => ({ parts: parts[url.pathname.split('/').pop()] }))
+    const reader = createReader({ collection: collectionById('f_potter'), targets: [PICKS] })
+
+    assert.deepEqual((await read(reader)).results.map(c => c.id), [1, 2, 3])
+    assert.equal(reader.ended, true)
+    assert.equal(lampa.requests.length, 2)
+})
+
+test('kids: parts of a franchise are checked by age too', async () => {
+    createLampa(url => {
+        const id = url.pathname.split('/').pop()
+
+        if (url.pathname.includes('/collection/')) return { parts: [1, 2, 3].map(n => movie(n, { release_date: '200' + n + '-01-01' })) }
+
+        return { release_dates: { results: [{ iso_3166_1: 'US', release_dates: [{ certification: { 1: 'PG', 2: 'PG-13', 3: '' }[id] }] }] } }
+    })
+    assert.deepEqual((await read(createReader({ collection: collectionById('kf_shrek'), targets: [target('netflix')] }))).results.map(c => c.id), [1])
+})

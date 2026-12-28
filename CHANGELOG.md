@@ -4,6 +4,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## [1.5.0] - 2026-12-28
+
+### Added
+- A “Collections” section that does not depend on a platform: trends, the best by year and decade, 37 franchises, 20 topics, picks by mood and Ukrainian films and series. A button at the top shows one block at a time.
+- Kids section: 13 animated franchises, fairy tales, dragons, pirates, robots and friendship, all with age ratings checked.
+
 ## [1.4.0] - 2026-12-28
 
 ### Added

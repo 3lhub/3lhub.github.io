@@ -1,5 +1,6 @@
 import { EUROPE } from './regions.js'
 import { BY_AGE } from './kids.js'
+import { DECADES, FRANCHISES, TOPICS } from './picks.js'
 
 const ADULT = '445|284535|301766|345933|372918|378243|378244|377541|375524|343572|190370|155139|345881|375625'
 
@@ -12,6 +13,9 @@ const ADULT = '445|284535|301766|345933|372918|378243|378244|377541|375524|34357
  *            older  - released more than N years ago
  *            ids    - a fixed list of titles instead of a discover request
  *            verify - per-title check that discover cannot do: 'age:<group>', 'one_season'
+ *            path        - another TMDB list instead of discover, e.g. 'trending/movie/day'
+ *            collections - TMDB collection ids: all films of a franchise in the order of release
+ *   section - 'picks' for the rows of "Добірки", which do not depend on a platform
  *   brand  - the networks/companies of `params` name a sub-brand and replace the platform's own in origin mode
  *   adult  - belongs to the 18+ section, the only place that asks TMDB for adult titles
  *   only   - platform ids the collection makes sense for
@@ -69,6 +73,47 @@ function kidsMovie(params) {
 function familyMovie() {
     return movie(merge({ with_genres: '10751' }, G_PG), { verify: 'age:family' })
 }
+
+function kidsTopic(id, title, keywords) {
+    return { id, title, group: 'kids', ttl: 'genre', kids: true, specs: [kidsTv({ with_keywords: keywords }), kidsMovie({ with_keywords: keywords })] }
+}
+
+function pick(id, title, group, ttl, specs, extra) {
+    return merge({ id, title, group, ttl, section: 'picks', specs }, extra)
+}
+
+const trending = (media, period) => spec(media, {}, { path: 'trending/' + media + '/' + period })
+
+// Films need more votes than series; the current year has not had time to collect them.
+function bestOf(from, to, votes) {
+    const range = (date, params) => merge({ [date + '.gte']: from + '-01-01', [date + '.lte']: to + '-12-31' }, params)
+
+    return [movie(range('primary_release_date'), { sort: 'rating', votes: votes[0] }), tv(range('first_air_date'), { sort: 'rating', votes: votes[1] })]
+}
+
+const YEAR = new Date().getFullYear()
+const BEST = [0, 1, 2, 3, 4, 5].map(ago => pick('best_' + (YEAR - ago), 'Найкраще ' + (YEAR - ago), 'best', 'genre', bestOf(YEAR - ago, YEAR - ago, ago ? [800, 250] : [200, 80]), { template: ['best_year', YEAR - ago] }))
+    .concat(DECADES.map(year => pick('best_' + year + 's', 'Найкраще ' + year + '-х', 'best', 'genre', bestOf(year, year + 9, [1500, 400]), { template: ['best_decade', year] })))
+
+const franchise = f => pick('f_' + f.id, f.title, 'franchise', 'genre', [movie({}, { collections: f.collections })])
+const kidsFranchise = f => ({ id: 'kf_' + f.id, title: f.title, nameId: 'f_' + f.id, group: 'kids', ttl: 'genre', kids: true, specs: [movie({}, { collections: f.collections, verify: 'age:family' })] })
+const topic = x => pick('t_' + x.id, x.title, 'topic', 'genre', [movie({ with_keywords: x.keywords }, { votes: x.votes }), tv({ with_keywords: x.keywords }, { votes: Math.round(x.votes / 3) })])
+
+const PICKS = [
+    pick('p_trend_day', 'У тренді сьогодні', 'trend', 'popular', [trending('movie', 'day'), trending('tv', 'day')]),
+    pick('p_trend_week', 'У тренді цього тижня', 'trend', 'popular', [trending('movie', 'week'), trending('tv', 'week')]),
+    pick('p_evening', 'Подивитися за вечір', 'mood', 'genre', [movie({ 'with_runtime.gte': 60, 'with_runtime.lte': 100, 'vote_average.gte': 6.8 }, { votes: 300 })]),
+    pick('p_weekend', 'Мінісеріал на вихідні', 'mood', 'genre', [tv({ with_type: '2', 'vote_average.gte': 7.5 }, { votes: 100 })]),
+    pick('p_mood', 'Для гарного настрою', 'mood', 'genre', [movie({ with_genres: '35', without_genres: '27,53,80', 'vote_average.gte': 7 }, { votes: 500 })]),
+    pick('p_family', 'Уся родина біля екрана', 'mood', 'genre', [familyMovie()], { kids: true }),
+    pick('p_best_all', 'Найкраще за весь час', 'best', 'genre', [movie({}, { sort: 'rating', votes: 5000 }), tv({}, { sort: 'rating', votes: 1000 })])
+].concat(BEST, FRANCHISES.map(franchise), TOPICS.map(topic), [
+    pick('p_ua_new', 'Нове українське кіно', 'ua', 'new', [movie({ with_origin_country: 'UA' }, { sort: 'new', days: 1500 })]),
+    pick('p_ua_tv', 'Українські серіали', 'ua', 'genre', [tv({ with_origin_country: 'UA' })]),
+    pick('p_ua_top', 'Найкраще українське кіно', 'ua', 'genre', [movie({ with_origin_country: 'UA' }, { sort: 'rating', votes: 20 })]),
+    pick('p_ua_doc', 'Українське документальне', 'ua', 'genre', [movie({ with_origin_country: 'UA', with_genres: '99' }), tv({ with_origin_country: 'UA', with_genres: '99' })]),
+    pick('p_ua_about', 'Україна на екрані', 'ua', 'genre', [movie({ with_keywords: '272265' }), tv({ with_keywords: '272265' })])
+])
 
 function adultMovie(params, extra) {
     return movie(merge({ with_keywords: ADULT, without_genres: '16' }, params), merge({ adult: true, verify: 'adult' }, extra))
@@ -178,6 +223,12 @@ export const COLLECTIONS = [
     { id: 'k_short', title: 'Короткі мультики до 15 хвилин', group: 'kids', ttl: 'genre', kids: true, specs: [kidsTv({ 'with_runtime.gte': 1, 'with_runtime.lte': 15 }, 'user')] },
     { id: 'k_family', title: 'Для всієї родини', group: 'kids', ttl: 'genre', kids: true, specs: [familyMovie()] },
 
+    kidsTopic('k_tales', 'Казки', '3205'),
+    kidsTopic('k_dragons', 'Про драконів', '12554'),
+    kidsTopic('k_pirates', 'Про піратів', '12988'),
+    kidsTopic('k_robots', 'Про роботів', '14544'),
+    kidsTopic('k_friends', 'Про дружбу', '6054'),
+
     // 18+
     { id: 'x_popular', title: 'Популярне 18+', group: 'adult', ttl: 'popular', adult: true, specs: [adultMovie()] },
     { id: 'x_new', title: 'Нове 18+', group: 'adult', ttl: 'new', adult: true, specs: [adultMovie({}, { sort: 'new', days: 1100 })] },
@@ -185,9 +236,12 @@ export const COLLECTIONS = [
     { id: 'x_parody', title: 'Пародії 18+', group: 'adult', ttl: 'genre', adult: true, specs: [adultMovie({ with_keywords: '155139' })] },
     { id: 'x_classic', title: 'Класика 18+', group: 'adult', ttl: 'genre', adult: true, specs: [adultMovie({}, { sort: 'votes', older: 25 })] },
     { id: 'x_all', title: 'Усе 18+', group: 'adult', ttl: 'genre', adult: true, specs: [adultMovie({}, { sort: 'votes' })] }
-]
+].concat(FRANCHISES.filter(f => f.kids).map(kidsFranchise), PICKS)
 
-export const GROUPS = { main: 'Основні', genre: 'Жанри', theme: 'Тематичні', brand: 'Добірки платформи', kids: 'Дітям', adult: '18+' }
+export const GROUPS = { main: 'Основні', genre: 'Жанри', theme: 'Тематичні', brand: 'Добірки платформи', kids: 'Дітям', adult: '18+', trend: 'У тренді', mood: 'За настроєм', best: 'Найкраще за роками', franchise: 'Франшизи', topic: 'Теми', ua: 'Українське' }
+
+// Blocks of the "Добірки" page, in the order of its rows.
+export const PICK_GROUPS = ['trend', 'mood', 'best', 'franchise', 'topic', 'ua']
 
 const index = {}
 

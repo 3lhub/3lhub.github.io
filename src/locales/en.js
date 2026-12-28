@@ -1,5 +1,6 @@
 export const en = {
     streams: 'Streaming', kids: 'Kids', choose_platform: 'Choose a platform',
+    picks: 'Collections', section: 'Section', best_year: 'Best of {year}', best_decade: 'Best of the {year}s', s_picks_menu: 'Show the Collections section', s_picks_d: 'Trends, best by year, franchises and topics on any platform',
     show_all: 'Show all', settings: 'Settings', save: 'Save', remove: 'Delete', yes: 'Yes', no: 'No', any: 'Any', any_f: 'Any', close: 'Close',
     enabled: 'On', disabled: 'Off', up: 'Move up', down: 'Move down', turn_on: 'Turn on', turn_off: 'Turn off',
     as_general: 'Same as in general settings', other_regions: 'Other regions…',
@@ -61,7 +62,7 @@ export const en = {
     region_locked: 'always Ukraine', only_origin: 'network and studios only', limited: 'little data in TMDB', d_yes: 'yes', d_no: 'no',
 
     platforms: { kyivstar: 'Kyivstar TV', netflix_ua: 'NETFLIX Ukraine', hbo: 'HBO (network)', showtime: 'Showtime (network)' },
-    groups: { main: 'Main', genre: 'Genres', theme: 'Themes', brand: 'Platform rows', kids: 'Kids', adult: '18+' },
+    groups: { main: 'Main', genre: 'Genres', theme: 'Themes', brand: 'Platform rows', kids: 'Kids', adult: '18+', trend: 'Trending', mood: 'By mood', best: 'Best by year', franchise: 'Franchises', topic: 'Topics', ua: 'Ukrainian' },
     ages: { toddler: 'Under 3', preschool: 'Ages 3–6', school: 'Ages 7–12' },
     sorts: { popular: 'By popularity', rating: 'By rating', new: 'Newest first', old: 'Oldest first', votes: 'By number of votes', title: 'By title' },
     genres: {
@@ -93,6 +94,18 @@ export const en = {
         k_series: 'Kids animated series', k_age3: 'Series for age 3', k_age4: 'Series for age 4', k_age5: 'Series for age 5', k_age6: 'Series for age 6', k_new: 'New animated series', k_top: 'Top animated series',
         k_classic: 'Classic animated series', k_disney_junior: 'Disney Junior series', k_nick_jr: 'Nick Jr. series', k_pbs: 'PBS Kids series', k_cbeebies: 'CBeebies series', k_movies: 'Animated films', k_toddler: 'For toddlers',
         k_preschool: 'For preschoolers', k_education: 'Learning', k_animals: 'Animals', k_cars: 'Cars', k_trains: 'Trains', k_dinosaurs: 'Dinosaurs', k_music: 'Music', k_short: 'Under 15 minutes', k_family: 'For the whole family',
-        x_popular: 'Popular 18+', x_new: 'New 18+', x_top: 'Top rated 18+', x_parody: 'Parodies 18+', x_classic: 'Classics 18+', x_all: 'Everything 18+'
+        x_popular: 'Popular 18+', x_new: 'New 18+', x_top: 'Top rated 18+', x_parody: 'Parodies 18+', x_classic: 'Classics 18+', x_all: 'Everything 18+',
+        f_potter: 'Harry Potter and Fantastic Beasts', f_rings: 'The Lord of the Rings and The Hobbit', f_starwars: 'Star Wars', f_avengers: 'The Avengers and their heroes', f_spider: 'Spider-Man',
+        f_batman: 'Batman', f_xmen: 'X-Men', f_bond: 'James Bond', f_mission: 'Mission: Impossible', f_fast: 'Fast & Furious', f_jurassic: 'Jurassic Park', f_pirates: 'Pirates of the Caribbean',
+        f_indiana: 'Indiana Jones', f_future: 'Back to the Future', f_matrix: 'The Matrix', f_godfather: 'The Godfather', f_terminator: 'The Terminator', f_alien: 'Alien',
+        f_rocky: 'Rocky and Creed', f_wick: 'John Wick', f_hunger: 'The Hunger Games', f_dune: 'Dune', f_knives: 'Knives Out', f_homealone: 'Home Alone', f_toystory: 'Toy Story',
+        f_shrek: 'Shrek and Puss in Boots', f_iceage: 'Ice Age', f_madagascar: 'Madagascar', f_cars: 'Cars', f_panda: 'Kung Fu Panda', f_minions: 'Despicable Me and Minions',
+        f_dragon: 'How to Train Your Dragon', f_frozen: 'Frozen', f_lionking: 'The Lion King', f_moana: 'Moana', f_zootopia: 'Zootopia', f_paddington: 'Paddington', t_true: 'Based on true events',
+        t_books: 'Based on books', t_games: 'Based on video games', t_timetravel: 'Time travel', t_heist: 'Heists', t_mafia: 'Mafia and gangsters', t_spies: 'Spies',
+        t_apocalypse: 'Post-apocalypse and dystopia', t_survival: 'Survival', t_ww2: 'World War II', t_biography: 'Biographies', t_whodunit: 'Whodunits', t_twist: 'With a plot twist',
+        t_sport: 'Sports', t_cooking: 'Cooking and chefs', t_medical: 'Doctors and hospitals', t_martial: 'Martial arts', t_vampires: 'Vampires', t_road: 'Road trips', t_growing: 'Coming of age',
+        p_trend_day: 'Trending today', p_trend_week: 'Trending this week', p_evening: 'For one evening', p_weekend: 'A miniseries for the weekend', p_mood: 'For a good mood',
+        p_family: 'The whole family together', p_best_all: 'Best of all time', p_ua_new: 'New Ukrainian films', p_ua_tv: 'Ukrainian series', p_ua_top: 'Best Ukrainian films',
+        p_ua_doc: 'Ukrainian documentaries', p_ua_about: 'Ukraine on screen', k_tales: 'Fairy tales', k_dragons: 'Dragons', k_pirates: 'Pirates', k_robots: 'Robots', k_friends: 'Friendship'
     }
 }

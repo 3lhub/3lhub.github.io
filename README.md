@@ -25,6 +25,7 @@ The interface follows Lampa's language: Ukrainian, English or Russian. With any 
 - The full catalogue of a collection with paging, sorting and filters.
 - Coming back from a card returns you to the same place.
 - A catalogue per country, set separately for each platform.
+- A Collections section: trends, the best by year, franchises and topics on any platform.
 - A Kids section with age ratings checked.
 - Your own collections, plus export and import of settings.
 - Russian content is hidden until you turn that filter off.
@@ -49,7 +50,7 @@ New items appear after “Series”. You can move them both in StreamHub and in 
 
 **Updates.** Lampa loads the plugin again on every start, so restarting is enough. Without a connection it uses a saved copy.
 
-**Previous versions.** Replace the link with `https://3lhub.github.io/releases/1.4.0/streamhub.js` and the version you need. Beta: `https://3lhub.github.io/beta/streamhub.js`. Keep only one of them installed.
+**Previous versions.** Replace the link with `https://3lhub.github.io/releases/1.5.0/streamhub.js` and the version you need. Beta: `https://3lhub.github.io/beta/streamhub.js`. Keep only one of them installed.
 
 **Removal.** Settings → Extensions → StreamHub → Remove, then restart.
 
@@ -92,9 +93,22 @@ The most useful rows are shown at once. The rest are turned on in Settings → S
 - **Genres (19):** sci-fi, fantasy, adventure, action, comedy, drama, thriller, mystery, crime, horror, romance, history, war, documentary films and series, reality, anime, adult animation, miniseries.
 - **Themes (18):** one season, ended, rated 8 and above, films under 90 minutes, short episodes, Korean, British, European, Ukrainian, Christmas, nature, space, dinosaurs, science, superheroes, hidden gems, classics.
 - **Platform rows:** Pixar, Marvel, Star Wars and Lucasfilm, National Geographic, Disney Junior, DC, Warner Bros., Cartoon Network, Adult Swim, Nickelodeon, Nick Jr., Showtime, stand-up and more.
-- **Kids (24):** animated series for ages 3, 4, 5 and 6, new, top, classics, Disney Junior, Nick Jr., PBS Kids, CBeebies, kids series, animated films, for toddlers, for preschoolers, learning, animals, cars, trains, dinosaurs, music, under 15 minutes, for the whole family.
+- **Kids (41):** animated series for ages 3, 4, 5 and 6, new, top, classics, Disney Junior, Nick Jr., PBS Kids, CBeebies, kids series, animated films, for toddlers, for preschoolers, learning, animals, cars, trains, dinosaurs, music, under 15 minutes, for the whole family, fairy tales, dragons, pirates, robots, friendship and 13 animated franchises from Toy Story to Paddington.
 
 The exact rules of every collection are in [docs/collections.md](docs/collections.md).
+
+## Collections section
+
+“Collections” in the side menu does not depend on a platform. The “Section” button at the top shows one block instead of all rows:
+
+- **Trending:** today and this week, according to TMDB.
+- **By mood:** for one evening, a miniseries for the weekend, for a good mood, the whole family together.
+- **Best by year:** the last six years, decades from the 1970s to the 2010s and all time. The order is the TMDB rating; titles with few votes are left out.
+- **Franchises:** 37 film series in the order of release, such as Harry Potter, Star Wars, James Bond or Shrek. Their contents are kept by the TMDB community, so new parts appear by themselves.
+- **Topics:** true events, books, video games, time travel, heists, spies, survival, World War II, sports, cooking and more.
+- **Ukrainian:** new and best films, series, documentaries and Ukraine on screen.
+
+Rows are turned on, off and moved in Settings → StreamHub → “Platform collections” → “Collections”. The section itself can be hidden there too.
 
 ## Russian content
 
@@ -141,6 +155,7 @@ Settings → StreamHub:
 - **“Most countries” is not every country.** TMDB cannot search by platform without a country, so seven catalogues are merged. The mode for weak TVs uses three.
 - **Ukrainian services.** TMDB has no catalogues for MEGOGO and Kyivstar TV, and does not list SWEET.TV and Takflix as available in Ukraine. Only a few of their own productions are known, so these platforms are off by default.
 - **"New" means the premiere date,** not the date a title appeared on the platform. TMDB does not have the latter.
+- **Franchises contain films only,** because TMDB collections have no series.
 - **"Popular" is popularity on TMDB,** not the platform's own chart.
 - **Audio and subtitles.** There are no "Ukrainian audio" or "Ukrainian subtitles" filters: TMDB has no such data, and a Ukrainian description says nothing about audio.
 - **Star Trek** is off by default, because very few titles carry the TMDB keyword.

@@ -168,6 +168,10 @@ function pickNames(json) {
     return { title: json.title || json.name || '', overview: json.overview || '', poster_path: json.poster_path || '' }
 }
 
+function pickParts(json) {
+    return { results: (json.parts || []).filter(c => !c.adult && c.release_date).map(slim) }
+}
+
 // First of every list, then second of every list, without duplicates.
 export function interleave(lists, seen) {
     const result = []
@@ -221,6 +225,8 @@ export function createReader(options) {
         if (spec && options.collection.group === 'kids' && conf.kids_runtime && spec.media === 'tv') spec = applyFilters(spec, { max_runtime: conf.kids_runtime })
         if (!spec) return null
         if (spec.ids) return { spec, sources: [], queue: spec.ids.slice() }
+
+        if (spec.collections) return { spec, sources: [], sorted: null }
 
         const readable = sources.filter(source => buildQuery(spec, source, conf, 1, brand))
 
@@ -279,6 +285,8 @@ export function createReader(options) {
     function finished(stream) {
         if (stream.spec.ids) return !stream.queue.length && !(stream.sorted && stream.sorted.length)
 
+        if (stream.spec.collections) return Boolean(stream.sorted && !stream.sorted.length)
+
         return stream.sources.every(s => !s.cards.length && s.page >= s.total)
     }
 
@@ -294,7 +302,27 @@ export function createReader(options) {
 
         if (stream.spec.ids) return takeListed(stream, ready)
 
+        if (stream.spec.collections) return takeFranchise(stream, ready)
+
         collect(stream, [], false, ready)
+    }
+
+    // All films of a franchise in the order of release; announced ones without a date are left out.
+    function takeFranchise(stream, done) {
+        const cut = stale => done(null, stream.sorted.splice(0, PORTION), stale)
+
+        if (stream.sorted) return cut(false)
+
+        parallel(stream.spec.collections, (id, ready) => {
+            ask('collection/' + id, { language: conf.language }, options.collection.ttl, (error, json, info) => ready({ error, json, stale: info && info.stale }), pickParts)
+        }, answers => {
+            const good = answers.filter(a => !a.error)
+
+            if (!good.length) return done(answers[0].error, [])
+
+            stream.sorted = interleave(good.map(a => a.json.results.map(slim)), {}).sort((a, b) => compare('old', a, b))
+            cut(good.some(a => a.stale))
+        })
     }
 
     function collect(stream, cards, stale, done) {

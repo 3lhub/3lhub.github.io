@@ -18,6 +18,7 @@ import { choose, chooseMode, chooseRegion, message } from './dialogs.js'
 import { fieldItems } from './filters.js'
 import * as menu from './menu.js'
 import * as guard from './guard.js'
+import { titleOf } from './platform.js'
 import { isChild } from '../core/compatibility.js'
 
 /* Section "StreamHub" of Lampa's settings. Lists with order are edited in Select dialogs. */
@@ -80,6 +81,7 @@ export function register() {
     button('s_platforms_btn', () => managePlatforms(), 's_platforms_d')
 
     heading('s_rows')
+    toggle('picks_menu', 's_picks_menu', redraw, 's_picks_d')
     button('s_rows_btn', () => chooseRowsPlatform(), 's_rows_d')
     button('s_custom_btn', () => manageCustom(), 's_custom_d')
 
@@ -201,13 +203,13 @@ function managePlatforms() {
 
 function chooseRowsPlatform() {
     const items = preferences.platforms().filter(p => p.enabled).map(p => ({ title: platformName(p.platform), value: p.platform.id }))
-        .concat({ title: t('kids'), value: preferences.KIDS })
+        .concat({ title: t('picks'), value: preferences.PICKS }, { title: t('kids'), value: preferences.KIDS })
 
     choose(t('s_rows_btn'), items, manageRows, back)
 }
 
 function manageRows(platformId) {
-    const title = platformById(platformId) ? platformName(platformById(platformId)) : t('kids')
+    const title = titleOf(platformId)
     const read = () => preferences.rows(platformId).map(({ collection: c, enabled }) => ({
         id: c.id, title: collectionName(c), off: !enabled, enabled, subtitle: t(enabled ? 'enabled' : 'disabled') + ' · ' + (GROUPS[c.group] ? label('groups', c.group, GROUPS[c.group]) : t('s_custom_btn'))
     }))

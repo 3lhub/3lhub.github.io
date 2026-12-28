@@ -13,6 +13,7 @@ import { customToCollection, validateCustom, validateExport } from './custom.js'
 const EMPTY_PLATFORMS = { order: [], enabled: {}, region: {}, mode: {} }
 export const KIDS = 'kids'
 export const ADULT = 'adult'
+export const PICKS = 'picks'
 
 function state() {
     const value = storage.getObject('platforms', EMPTY_PLATFORMS)
@@ -146,9 +147,11 @@ export function findCollection(id) {
 function defaultRows(platformId) {
     if (platformId === KIDS || platformId === ADULT) return COLLECTIONS.filter(c => c.group === platformId).map(c => ({ id: c.id, on: true }))
 
+    if (platformId === PICKS) return COLLECTIONS.filter(c => c.section === PICKS).map(c => ({ id: c.id, on: true }))
+
     const platform = platformById(platformId) || {}
     const own = platform.rows || []
-    const allowed = c => c.group !== 'kids' && !c.adult && (!c.only || c.only.indexOf(platformId) >= 0) && !(platform.nokids && c.kids)
+    const allowed = c => c.group !== 'kids' && !c.adult && !c.section && (!c.only || c.only.indexOf(platformId) >= 0) && !(platform.nokids && c.kids)
     const common = COLLECTIONS.filter(c => allowed(c) && own.indexOf(c.id) < 0)
     const row = on => c => ({ id: c.id, on: on || Boolean(c.on) })
     const custom = customList().filter(c => c.platform === platformId).map(c => ({ id: c.id, on: c.enabled }))

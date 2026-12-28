@@ -42,6 +42,18 @@ export function answer(url) {
         return { page, total_pages: 3, results: Array.from({ length: 20 }, (_, i) => card(media, base + (page - 1) * 20 + i, owner + ' ' + (media === 'tv' ? 'серіал' : 'фільм') + ' ' + ((page - 1) * 20 + i + 1), country(i))) }
     }
 
+    if (path.startsWith('trending/')) {
+        const media = path.split('/')[1]
+
+        return { page: 1, total_pages: 2, results: Array.from({ length: 20 }, (_, i) => card(media, 500000 + i + 20 * Number(q.get('page') || 1), 'Тренд ' + (i + 1), { media_type: media })) }
+    }
+
+    if (path.startsWith('collection/')) {
+        const id = Number(path.split('/')[1])
+
+        return { id, name: 'Колекція', parts: [3, 1, 2].map(n => ({ ...card('movie', id * 10 + n, 'Частина ' + n), release_date: '200' + n + '-01-01' })) }
+    }
+
     const one = path.match(/^(tv|movie)\/(\d+)$/)
 
     if (one) return {

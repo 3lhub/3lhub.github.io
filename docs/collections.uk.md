@@ -126,6 +126,24 @@
 | Музичні мультфільми | **серіали**, `with_genres=16`, `with_keywords=4344\|283297\|12990\|248301\|155467`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=4344\|283297\|12990\|248301\|155467`, перевірка кожної назви: 3–6 років |
 | Короткі мультики до 15 хвилин | **серіали**, `with_genres=16`, `with_runtime.gte=1`, `with_runtime.lte=15`, перевірка кожної назви: вік із налаштувань |
 | Для всієї родини | **фільми**, `with_genres=10751`, `certification_country=US`, `certification=G\|PG`, перевірка кожної назви: не вище PG |
+| Казки | **серіали**, `with_genres=16`, `with_keywords=3205`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=3205`, перевірка кожної назви: 3–6 років |
+| Про драконів | **серіали**, `with_genres=16`, `with_keywords=12554`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=12554`, перевірка кожної назви: 3–6 років |
+| Про піратів | **серіали**, `with_genres=16`, `with_keywords=12988`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=12988`, перевірка кожної назви: 3–6 років |
+| Про роботів | **серіали**, `with_genres=16`, `with_keywords=14544`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=14544`, перевірка кожної назви: 3–6 років |
+| Про дружбу | **серіали**, `with_genres=16`, `with_keywords=6054`, перевірка кожної назви: 3–6 років<br>**фільми**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=6054`, перевірка кожної назви: 3–6 років |
+| Історія іграшок | **фільми**, усі фільми колекцій TMDB [10194](https://www.themoviedb.org/collection/10194), перевірка кожної назви: не вище PG |
+| Шрек і Кіт у чоботях | **фільми**, усі фільми колекцій TMDB [2150](https://www.themoviedb.org/collection/2150), [94602](https://www.themoviedb.org/collection/94602), перевірка кожної назви: не вище PG |
+| Льодовиковий період | **фільми**, усі фільми колекцій TMDB [8354](https://www.themoviedb.org/collection/8354), перевірка кожної назви: не вище PG |
+| Мадагаскар | **фільми**, усі фільми колекцій TMDB [14740](https://www.themoviedb.org/collection/14740), перевірка кожної назви: не вище PG |
+| Тачки | **фільми**, усі фільми колекцій TMDB [87118](https://www.themoviedb.org/collection/87118), перевірка кожної назви: не вище PG |
+| Кунг-фу Панда | **фільми**, усі фільми колекцій TMDB [77816](https://www.themoviedb.org/collection/77816), перевірка кожної назви: не вище PG |
+| Нікчемний я та Посіпаки | **фільми**, усі фільми колекцій TMDB [86066](https://www.themoviedb.org/collection/86066), [544669](https://www.themoviedb.org/collection/544669), перевірка кожної назви: не вище PG |
+| Як приборкати дракона | **фільми**, усі фільми колекцій TMDB [89137](https://www.themoviedb.org/collection/89137), перевірка кожної назви: не вище PG |
+| Крижане серце | **фільми**, усі фільми колекцій TMDB [386382](https://www.themoviedb.org/collection/386382), перевірка кожної назви: не вище PG |
+| Король Лев | **фільми**, усі фільми колекцій TMDB [94032](https://www.themoviedb.org/collection/94032), перевірка кожної назви: не вище PG |
+| Ваяна | **фільми**, усі фільми колекцій TMDB [1241984](https://www.themoviedb.org/collection/1241984), перевірка кожної назви: не вище PG |
+| Зоотрополіс | **фільми**, усі фільми колекцій TMDB [1084247](https://www.themoviedb.org/collection/1084247), перевірка кожної назви: не вище PG |
+| Пригоди Паддінгтона | **фільми**, усі фільми колекцій TMDB [488924](https://www.themoviedb.org/collection/488924), перевірка кожної назви: не вище PG |
 
 ## 18+
 
@@ -137,3 +155,113 @@
 | Пародії 18+ | **фільми**, `with_keywords=155139`, `without_genres=16`, перевірка кожної назви: нічого про неповнолітніх, насильство чи інцест |
 | Класика 18+ | **фільми**, `with_keywords=445\|284535\|301766\|345933\|372918\|378243\|378244\|377541\|375524\|343572\|190370\|155139\|345881\|375625`, `without_genres=16`, старші за 25 років, перевірка кожної назви: нічого про неповнолітніх, насильство чи інцест, порядок: кількість оцінок |
 | Усе 18+ | **фільми**, `with_keywords=445\|284535\|301766\|345933\|372918\|378243\|378244\|377541\|375524\|343572\|190370\|155139\|345881\|375625`, `without_genres=16`, перевірка кожної назви: нічого про неповнолітніх, насильство чи інцест, порядок: кількість оцінок |
+
+## У тренді
+
+| Добірка | Умови |
+|---|---|
+| У тренді сьогодні | **фільми**, `trending/movie/day`<br>**серіали**, `trending/tv/day` |
+| У тренді цього тижня | **фільми**, `trending/movie/week`<br>**серіали**, `trending/tv/week` |
+
+## За настроєм
+
+| Добірка | Умови |
+|---|---|
+| Подивитися за вечір | **фільми**, `with_runtime.gte=60`, `with_runtime.lte=100`, `vote_average.gte=6.8`, від 300 оцінок |
+| Мінісеріал на вихідні | **серіали**, `with_type=2`, `vote_average.gte=7.5`, від 100 оцінок |
+| Для гарного настрою | **фільми**, `with_genres=35`, `without_genres=27,53,80`, `vote_average.gte=7`, від 500 оцінок |
+| Уся родина біля екрана | **фільми**, `with_genres=10751`, `certification_country=US`, `certification=G\|PG`, перевірка кожної назви: не вище PG |
+
+## Найкраще за роками
+
+| Добірка | Умови |
+|---|---|
+| Найкраще за весь час | **фільми**, від 5000 оцінок, порядок: рейтинг<br>**серіали**, від 1000 оцінок, порядок: рейтинг |
+| Найкраще 2026 | **фільми**, `primary_release_date.gte=2026-01-01`, `primary_release_date.lte=2026-12-31`, від 200 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=2026-01-01`, `first_air_date.lte=2026-12-31`, від 80 оцінок, порядок: рейтинг |
+| Найкраще 2025 | **фільми**, `primary_release_date.gte=2025-01-01`, `primary_release_date.lte=2025-12-31`, від 800 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=2025-01-01`, `first_air_date.lte=2025-12-31`, від 250 оцінок, порядок: рейтинг |
+| Найкраще 2024 | **фільми**, `primary_release_date.gte=2024-01-01`, `primary_release_date.lte=2024-12-31`, від 800 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=2024-01-01`, `first_air_date.lte=2024-12-31`, від 250 оцінок, порядок: рейтинг |
+| Найкраще 2023 | **фільми**, `primary_release_date.gte=2023-01-01`, `primary_release_date.lte=2023-12-31`, від 800 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=2023-01-01`, `first_air_date.lte=2023-12-31`, від 250 оцінок, порядок: рейтинг |
+| Найкраще 2022 | **фільми**, `primary_release_date.gte=2022-01-01`, `primary_release_date.lte=2022-12-31`, від 800 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=2022-01-01`, `first_air_date.lte=2022-12-31`, від 250 оцінок, порядок: рейтинг |
+| Найкраще 2021 | **фільми**, `primary_release_date.gte=2021-01-01`, `primary_release_date.lte=2021-12-31`, від 800 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=2021-01-01`, `first_air_date.lte=2021-12-31`, від 250 оцінок, порядок: рейтинг |
+| Найкраще 2010-х | **фільми**, `primary_release_date.gte=2010-01-01`, `primary_release_date.lte=2019-12-31`, від 1500 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=2010-01-01`, `first_air_date.lte=2019-12-31`, від 400 оцінок, порядок: рейтинг |
+| Найкраще 2000-х | **фільми**, `primary_release_date.gte=2000-01-01`, `primary_release_date.lte=2009-12-31`, від 1500 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=2000-01-01`, `first_air_date.lte=2009-12-31`, від 400 оцінок, порядок: рейтинг |
+| Найкраще 1990-х | **фільми**, `primary_release_date.gte=1990-01-01`, `primary_release_date.lte=1999-12-31`, від 1500 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=1990-01-01`, `first_air_date.lte=1999-12-31`, від 400 оцінок, порядок: рейтинг |
+| Найкраще 1980-х | **фільми**, `primary_release_date.gte=1980-01-01`, `primary_release_date.lte=1989-12-31`, від 1500 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=1980-01-01`, `first_air_date.lte=1989-12-31`, від 400 оцінок, порядок: рейтинг |
+| Найкраще 1970-х | **фільми**, `primary_release_date.gte=1970-01-01`, `primary_release_date.lte=1979-12-31`, від 1500 оцінок, порядок: рейтинг<br>**серіали**, `first_air_date.gte=1970-01-01`, `first_air_date.lte=1979-12-31`, від 400 оцінок, порядок: рейтинг |
+
+## Франшизи
+
+| Добірка | Умови |
+|---|---|
+| Гаррі Поттер і Фантастичні звірі | **фільми**, усі фільми колекцій TMDB [1241](https://www.themoviedb.org/collection/1241), [435259](https://www.themoviedb.org/collection/435259) |
+| Володар перснів і Гобіт | **фільми**, усі фільми колекцій TMDB [119](https://www.themoviedb.org/collection/119), [121938](https://www.themoviedb.org/collection/121938) |
+| Зоряні війни | **фільми**, усі фільми колекцій TMDB [10](https://www.themoviedb.org/collection/10) |
+| Месники та їхні герої | **фільми**, усі фільми колекцій TMDB [86311](https://www.themoviedb.org/collection/86311), [131292](https://www.themoviedb.org/collection/131292), [131295](https://www.themoviedb.org/collection/131295), [131296](https://www.themoviedb.org/collection/131296), [284433](https://www.themoviedb.org/collection/284433) |
+| Людина-павук | **фільми**, усі фільми колекцій TMDB [556](https://www.themoviedb.org/collection/556), [125574](https://www.themoviedb.org/collection/125574), [531241](https://www.themoviedb.org/collection/531241), [573436](https://www.themoviedb.org/collection/573436) |
+| Бетмен | **фільми**, усі фільми колекцій TMDB [120794](https://www.themoviedb.org/collection/120794), [263](https://www.themoviedb.org/collection/263) |
+| Люди Ікс | **фільми**, усі фільми колекцій TMDB [748](https://www.themoviedb.org/collection/748) |
+| Джеймс Бонд | **фільми**, усі фільми колекцій TMDB [645](https://www.themoviedb.org/collection/645) |
+| Місія неможлива | **фільми**, усі фільми колекцій TMDB [87359](https://www.themoviedb.org/collection/87359) |
+| Форсаж | **фільми**, усі фільми колекцій TMDB [9485](https://www.themoviedb.org/collection/9485) |
+| Парк Юрського періоду | **фільми**, усі фільми колекцій TMDB [328](https://www.themoviedb.org/collection/328) |
+| Пірати Карибського моря | **фільми**, усі фільми колекцій TMDB [295](https://www.themoviedb.org/collection/295) |
+| Індіана Джонс | **фільми**, усі фільми колекцій TMDB [84](https://www.themoviedb.org/collection/84) |
+| Назад у майбутнє | **фільми**, усі фільми колекцій TMDB [264](https://www.themoviedb.org/collection/264) |
+| Матриця | **фільми**, усі фільми колекцій TMDB [2344](https://www.themoviedb.org/collection/2344) |
+| Хрещений батько | **фільми**, усі фільми колекцій TMDB [230](https://www.themoviedb.org/collection/230) |
+| Термінатор | **фільми**, усі фільми колекцій TMDB [528](https://www.themoviedb.org/collection/528) |
+| Чужий | **фільми**, усі фільми колекцій TMDB [8091](https://www.themoviedb.org/collection/8091) |
+| Роккі та Крід | **фільми**, усі фільми колекцій TMDB [1575](https://www.themoviedb.org/collection/1575), [553717](https://www.themoviedb.org/collection/553717) |
+| Джон Уік | **фільми**, усі фільми колекцій TMDB [404609](https://www.themoviedb.org/collection/404609) |
+| Голодні ігри | **фільми**, усі фільми колекцій TMDB [131635](https://www.themoviedb.org/collection/131635), [1701563](https://www.themoviedb.org/collection/1701563) |
+| Дюна | **фільми**, усі фільми колекцій TMDB [726871](https://www.themoviedb.org/collection/726871) |
+| Ножі наголо | **фільми**, усі фільми колекцій TMDB [722971](https://www.themoviedb.org/collection/722971) |
+| Сам удома | **фільми**, усі фільми колекцій TMDB [9888](https://www.themoviedb.org/collection/9888) |
+| Історія іграшок | **фільми**, усі фільми колекцій TMDB [10194](https://www.themoviedb.org/collection/10194) |
+| Шрек і Кіт у чоботях | **фільми**, усі фільми колекцій TMDB [2150](https://www.themoviedb.org/collection/2150), [94602](https://www.themoviedb.org/collection/94602) |
+| Льодовиковий період | **фільми**, усі фільми колекцій TMDB [8354](https://www.themoviedb.org/collection/8354) |
+| Мадагаскар | **фільми**, усі фільми колекцій TMDB [14740](https://www.themoviedb.org/collection/14740) |
+| Тачки | **фільми**, усі фільми колекцій TMDB [87118](https://www.themoviedb.org/collection/87118) |
+| Кунг-фу Панда | **фільми**, усі фільми колекцій TMDB [77816](https://www.themoviedb.org/collection/77816) |
+| Нікчемний я та Посіпаки | **фільми**, усі фільми колекцій TMDB [86066](https://www.themoviedb.org/collection/86066), [544669](https://www.themoviedb.org/collection/544669) |
+| Як приборкати дракона | **фільми**, усі фільми колекцій TMDB [89137](https://www.themoviedb.org/collection/89137) |
+| Крижане серце | **фільми**, усі фільми колекцій TMDB [386382](https://www.themoviedb.org/collection/386382) |
+| Король Лев | **фільми**, усі фільми колекцій TMDB [94032](https://www.themoviedb.org/collection/94032) |
+| Ваяна | **фільми**, усі фільми колекцій TMDB [1241984](https://www.themoviedb.org/collection/1241984) |
+| Зоотрополіс | **фільми**, усі фільми колекцій TMDB [1084247](https://www.themoviedb.org/collection/1084247) |
+| Пригоди Паддінгтона | **фільми**, усі фільми колекцій TMDB [488924](https://www.themoviedb.org/collection/488924) |
+
+## Теми
+
+| Добірка | Умови |
+|---|---|
+| На реальних подіях | **фільми**, `with_keywords=9672`, від 150 оцінок<br>**серіали**, `with_keywords=9672`, від 50 оцінок |
+| За книгами | **фільми**, `with_keywords=818\|246466`, від 150 оцінок<br>**серіали**, `with_keywords=818\|246466`, від 50 оцінок |
+| За відеоіграми | **фільми**, `with_keywords=41645`, від 50 оцінок<br>**серіали**, `with_keywords=41645`, від 17 оцінок |
+| Подорожі в часі | **фільми**, `with_keywords=4379`, від 150 оцінок<br>**серіали**, `with_keywords=4379`, від 50 оцінок |
+| Пограбування | **фільми**, `with_keywords=10051`, від 150 оцінок<br>**серіали**, `with_keywords=10051`, від 50 оцінок |
+| Мафія та гангстери | **фільми**, `with_keywords=10391\|3149`, від 150 оцінок<br>**серіали**, `with_keywords=10391\|3149`, від 50 оцінок |
+| Шпигуни | **фільми**, `with_keywords=470`, від 150 оцінок<br>**серіали**, `with_keywords=470`, від 50 оцінок |
+| Постапокаліпсис і антиутопії | **фільми**, `with_keywords=4458\|4565`, від 150 оцінок<br>**серіали**, `with_keywords=4458\|4565`, від 50 оцінок |
+| Виживання | **фільми**, `with_keywords=10349`, від 150 оцінок<br>**серіали**, `with_keywords=10349`, від 50 оцінок |
+| Друга світова війна | **фільми**, `with_keywords=1956`, від 150 оцінок<br>**серіали**, `with_keywords=1956`, від 50 оцінок |
+| Біографії | **фільми**, `with_keywords=5565`, від 150 оцінок<br>**серіали**, `with_keywords=5565`, від 50 оцінок |
+| Хто вбивця? | **фільми**, `with_keywords=12570`, від 50 оцінок<br>**серіали**, `with_keywords=12570`, від 17 оцінок |
+| З несподіваним фіналом | **фільми**, `with_keywords=275311`, від 50 оцінок<br>**серіали**, `with_keywords=275311`, від 17 оцінок |
+| Про спорт | **фільми**, `with_keywords=6075`, від 150 оцінок<br>**серіали**, `with_keywords=6075`, від 50 оцінок |
+| Про кухню та кухарів | **фільми**, `with_keywords=1918\|18293`, від 50 оцінок<br>**серіали**, `with_keywords=1918\|18293`, від 17 оцінок |
+| Про лікарів | **фільми**, `with_keywords=208788\|11612`, від 50 оцінок<br>**серіали**, `with_keywords=208788\|11612`, від 17 оцінок |
+| Бойові мистецтва | **фільми**, `with_keywords=779`, від 150 оцінок<br>**серіали**, `with_keywords=779`, від 50 оцінок |
+| Вампіри | **фільми**, `with_keywords=3133`, від 150 оцінок<br>**серіали**, `with_keywords=3133`, від 50 оцінок |
+| Дорожні пригоди | **фільми**, `with_keywords=7312`, від 150 оцінок<br>**серіали**, `with_keywords=7312`, від 50 оцінок |
+| Про дорослішання | **фільми**, `with_keywords=10683`, від 150 оцінок<br>**серіали**, `with_keywords=10683`, від 50 оцінок |
+
+## Українське
+
+| Добірка | Умови |
+|---|---|
+| Нове українське кіно | **фільми**, `with_origin_country=UA`, прем’єра за останні 1500 днів, порядок: дата прем’єри |
+| Українські серіали | **серіали**, `with_origin_country=UA` |
+| Найкраще українське кіно | **фільми**, `with_origin_country=UA`, від 20 оцінок, порядок: рейтинг |
+| Українське документальне | **фільми**, `with_origin_country=UA`, `with_genres=99`<br>**серіали**, `with_origin_country=UA`, `with_genres=99` |
+| Україна на екрані | **фільми**, `with_keywords=272265`<br>**серіали**, `with_keywords=272265` |

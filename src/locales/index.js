@@ -34,5 +34,6 @@ export function label(kind, id, fallback) {
 }
 
 export const platformName = p => label('platforms', p.id, p.title)
-export const collectionName = c => label('collections', c.id, c.title)
+// Years are generated, so their names are templates; kids copies of a franchise share its name.
+export const collectionName = c => (c.template ? t(c.template[0], { year: c.template[1] }) : label('collections', c.nameId || c.id, c.title))
 export const genreName = g => label('genres', g.key, g.title)

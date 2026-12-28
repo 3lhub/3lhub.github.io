@@ -4,6 +4,7 @@ import * as providers from '../services/providers.js'
 import { createReader } from '../services/collections.js'
 import { isChild } from '../core/compatibility.js'
 import { platformById } from '../config/platforms.js'
+import { GROUPS, PICK_GROUPS } from '../config/collections.js'
 import { AGE_GROUPS } from '../config/ratings.js'
 import { regionName, WIDE } from '../config/regions.js'
 import { collectionName, label, platformName, t } from '../locales/index.js'
@@ -26,7 +27,8 @@ export function openAdult() {
     guard.unlock(ok => { if (ok) openPlatform(preferences.ADULT) })
 }
 
-function titleOf(id) {
+export function titleOf(id) {
+    if (id === preferences.PICKS) return t('picks')
     if (id === preferences.ADULT) return '18+'
 
     return platformById(id) ? platformName(platformById(id)) : t('kids')
@@ -34,7 +36,7 @@ function titleOf(id) {
 
 // What to read from: one platform, or all kids platforms at once.
 export function targetsOf(platformId, only) {
-    if (platformId === preferences.ADULT) return [{ platform: { id: platformId, title: '18+', kind: 'any' }, region: '', mode: 'any' }]
+    if (platformId === preferences.ADULT || platformId === preferences.PICKS) return [{ platform: { id: platformId, kind: 'any' }, region: '', mode: 'any' }]
 
     const list = platformId === preferences.KIDS
         ? preferences.kidsPlatforms().filter(p => !only || p.id === only)
@@ -67,6 +69,7 @@ export default function component(object) {
     const id = object.sh_platform
     const kids = id === preferences.KIDS
     const adult = id === preferences.ADULT
+    const picks = id === preferences.PICKS
     const targets = targetsOf(id, object.sh_only)
     const target = targets[0]
     const readers = []
@@ -76,6 +79,7 @@ export default function component(object) {
 
     function buildToolbar() {
         if (adult) return createToolbar([])
+        if (picks) return createToolbar([{ label: t('section'), value: object.sh_only ? label('groups', object.sh_only, GROUPS[object.sh_only]) : t('all_platforms'), run: chooseBlock }])
 
         if (kids) return createToolbar([
             { label: t('platform'), value: object.sh_only ? titleOf(object.sh_only) : t('all_platforms'), run: choosePlatform },
@@ -86,6 +90,12 @@ export default function component(object) {
             target.mode === 'provider' && { label: t('region'), value: regionName(target.region), run: pickRegion },
             { label: t('mode'), value: modeTitle(target), run: target.platform.kind === 'service' ? pickMode : back => back() }
         ])
+    }
+
+    function chooseBlock(back) {
+        const items = [''].concat(PICK_GROUPS).map(group => ({ title: group ? label('groups', group, GROUPS[group]) : t('all_platforms'), value: group, selected: group === (object.sh_only || '') }))
+
+        choose(t('section'), items, value => reload({ sh_only: value }), back)
     }
 
     function choosePlatform(back) {
@@ -216,7 +226,7 @@ export default function component(object) {
 
     function more(collection) {
         Lampa.Activity.push({
-            url: '', title: collectionName(collection) + ' · ' + titleOf(object.sh_only || id),
+            url: '', title: collectionName(collection) + ' · ' + titleOf(picks ? id : object.sh_only || id),
             component: 'streamhub_catalog', sh_platform: id, sh_only: object.sh_only || '', sh_collection: collection.id, page: 1
         })
     }
@@ -281,6 +291,7 @@ export default function component(object) {
             }
 
             queue = preferences.rows(child ? preferences.KIDS : id).filter(r => r.enabled).map(r => r.collection)
+                .filter(c => !picks || child || !object.sh_only || c.group === object.sh_only)
             if (!targets.length) {
                 toolbar = createToolbar([])
 

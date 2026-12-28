@@ -161,6 +161,9 @@ export function compare(sort, a, b) {
  * Returns { path, params } or null when TMDB has no way to answer (e.g. movies of a TV network without a studio).
  */
 export function buildQuery(spec, source, settings, page, brand) {
+    // Trending lists take no conditions.
+    if (spec.path) return { path: spec.path, params: { language: settings.language, page } }
+
     const params = copy(spec.params)
     const date = DATE[spec.media]
     const now = settings.now || Date.now()
