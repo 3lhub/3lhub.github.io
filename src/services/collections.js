@@ -1,6 +1,7 @@
 import { request } from '../core/api.js'
 import * as storage from '../core/storage.js'
 import { isSmallChild } from '../core/compatibility.js'
+import { isForbidden } from '../config/adult.js'
 import { AGE_GROUPS, FAMILY_AGE, LIST_AGE, flattenReleases, minimalAge } from '../config/ratings.js'
 import { WIDE, WIDE_REGIONS } from '../config/regions.js'
 import { applyFilters, buildQuery, compare, matches } from './query.js'
@@ -53,6 +54,7 @@ export function sourcesOf(target) {
         studio: p.kind === 'studio'
     })
 
+    if (target.mode === 'any') return [build('any', '')]
     if (target.mode !== 'provider' || target.region !== WIDE) return [build(target.mode, target.region)]
 
     const countries = WIDE_REGIONS.slice(0, storage.get('light') ? 3 : WIDE_REGIONS.length)
@@ -95,6 +97,17 @@ export function slim(card) {
     result.source = 'tmdb'
 
     return result
+}
+
+// The 18+ section keeps only what TMDB marks as adult.
+function pickAdultPage(json) {
+    return { total_pages: json.total_pages || 0, results: (json.results || []).filter(c => c.adult === true).map(slim) }
+}
+
+function pickAdultCheck(json) {
+    const keywords = ((json.keywords && (json.keywords.keywords || json.keywords.results)) || []).map(k => k.name)
+
+    return { allowed: !isForbidden(keywords.concat(json.title, json.original_title, json.overview, json.tagline)) }
 }
 
 function pickPage(json) {
@@ -337,7 +350,7 @@ export function createReader(options) {
             // Copies: the cached answer must stay as TMDB sent it.
             item.cards = json.results.map(slim)
             done({ stale: info.stale })
-        }, pickPage)
+        }, spec.adult ? pickAdultPage : pickPage)
     }
 
     // Titles of a list are read in portions; another order needs all of them at once.
@@ -407,6 +420,14 @@ export function createReader(options) {
 
     function verify(cards, spec, done) {
         if (!spec.verify || spec.ids) return done(cards)
+
+        if (spec.verify === 'adult') {
+            return parallel(cards, (card, ready) => {
+                if (isForbidden([card.title, card.original_title, card.overview])) return ready(false)
+
+                ask('movie/' + card.id, { append_to_response: 'keywords', language: 'en-US' }, 'details', (error, json) => ready(!error && json.allowed), pickAdultCheck)
+            }, allowed => done(cards.filter((card, index) => allowed[index])))
+        }
 
         const rule = spec.verify.split(':')
         const group = rule[1] === 'user' ? conf.kids_age : rule[1]

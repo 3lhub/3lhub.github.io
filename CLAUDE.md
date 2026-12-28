@@ -12,7 +12,7 @@ Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no p
 - `src/config`: data only. Platforms, collections, genres, regions, age ratings.
 - `src/core`: storage (prefix `streamhub_`), cache (own IndexedDB), api (queue, retries, 429, stale answers), compatibility.
 - `src/services`: `query.js` builds discover requests (pure), `collections.js` reads pages, `providers.js` confirms provider ids per region, `preferences.js` user choices, `custom.js` validation of custom collections and import.
-- `src/components`: `platform.js` (rows, also "Дітям"), `catalog.js` (grid), `toolbar.js`, `menu.js`, `settings.js`, `filters.js`, `dialogs.js`.
+- `src/components`: `platform.js` (rows, also "Дітям"), `catalog.js` (grid), `toolbar.js`, `menu.js`, `settings.js`, `filters.js`, `dialogs.js`, `guard.js` (PIN for 18+).
 
 ## Rules
 - Screens use `Lampa.Maker`; `InteractionMain`/`InteractionCategory` are deprecated since 3.0. Minimum `app_digital` is 300.
@@ -27,10 +27,11 @@ Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no p
 - Never switch the region silently, never show an API error as an empty list.
 - Kids: every title passes `verify: 'age:…'`; unrated means hidden. `certification.lte` lets unrated films through, do not use it.
 - Russian content (`isRussian`) is hidden by default. Film lists have no country, so Russian-language films are looked up one by one.
+- 18+ section: only collections with `adult: true` may send `include_adult=true`. Both screens check `guard.allowed()`; the switch stays out of export and import. The exclusions in `config/adult.js` (minors, violence, incest, animals, animation) may be extended, never relaxed. Do not print titles or take screenshots of it in checks.
 - Child profiles: Lampa hides plugin menu items itself; do not work around it.
 
 ## Lampa facts worth knowing
-- The menu is reordered by `menu_sort` with `:contains(name)`: no title may be a substring of another.
+- The menu is reordered by `menu_sort` with `:contains(name)`: no title may be a substring of another. Names depend on Lampa's language, so `streamhub_menu_language` keeps an order per language.
 - `emit('x')` runs all `onX` handlers, but a single `onlyX` replaces them.
 - Rows arrive in portions: `resolve(lines)` fills `loaded`, one line is shown per scroll animation.
 - Plugins are requested with a random query on every start and cached for offline use, so the stable URL always updates.

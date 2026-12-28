@@ -6,7 +6,7 @@ import * as cache from '../src/core/cache.js'
 import * as storage from '../src/core/storage.js'
 import * as providers from '../src/services/providers.js'
 import { createReader } from '../src/services/collections.js'
-import { collectionById } from '../src/config/collections.js'
+import { COLLECTIONS, collectionById } from '../src/config/collections.js'
 import { platformById } from '../src/config/platforms.js'
 
 api.options.delay = 1
@@ -278,4 +278,39 @@ test('reader: an error is reported, not shown as an empty list', async () => {
     const { error } = await read(createReader({ collection: collectionById('all_movie'), targets: [target('netflix')] }))
 
     assert.equal(error.status, 500)
+})
+
+const ADULT = { platform: { id: 'adult', kind: 'any' }, region: '', mode: 'any' }
+
+test('18+: only titles TMDB marks as adult, nothing that hints at minors or violence', async () => {
+    const film = (id, extra) => movie(id, { adult: true, ...extra })
+    const keywords = { 4: ['schoolgirl'], 5: ['rape'], 6: ['romance'] }
+    const lampa = createLampa(url => {
+        if (url.pathname.endsWith('discover/movie')) return page([film(1), movie(2, { adult: false }), film(3, { original_title: 'Teens Something' }), film(4), film(5), film(6), film(7, { title: 'Школярка' })])
+
+        const id = url.pathname.split('/').pop()
+
+        return { title: 'x', keywords: { keywords: (keywords[id] || []).map(name => ({ name })) } }
+    })
+    const { results } = await read(createReader({ collection: collectionById('x_popular'), targets: [ADULT] }))
+    const url = new URL(lampa.requests[0])
+
+    assert.deepEqual(results.map(c => c.id), [1, 6])
+    assert.equal(url.searchParams.get('include_adult'), 'true')
+    assert.equal(url.searchParams.get('without_genres'), '16')
+    assert.ok(url.searchParams.get('without_keywords').split(',').length > 30)
+})
+
+test('18+: no other collection asks for adult titles or keeps them', async () => {
+    const lampa = createLampa(() => page([movie(1, { adult: true }), movie(2)]))
+
+    assert.deepEqual((await read(createReader({ collection: collectionById('all_movie'), targets: [target('netflix')] }))).results.map(c => c.id), [2])
+    assert.match(lampa.requests[0], /include_adult=false/)
+    COLLECTIONS.forEach(c => assert.equal(Boolean(c.adult), c.group === 'adult', c.id))
+    COLLECTIONS.forEach(c => c.specs.forEach(s => assert.equal(Boolean(s.adult), c.group === 'adult', c.id)))
+})
+
+test('18+: a film whose keywords cannot be checked is not shown', async () => {
+    createLampa(url => (url.pathname.endsWith('discover/movie') ? page([movie(1, { adult: true })]) : { status: 500 }))
+    assert.deepEqual((await read(createReader({ collection: collectionById('x_popular'), targets: [ADULT] }))).results, [])
 })

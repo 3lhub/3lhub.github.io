@@ -16,7 +16,8 @@ const ENGLISH = {
     star_trek: 'Star Trek', showtime: 'Showtime',
     k_series: 'Kids animated series', k_age3: 'Series for age 3', k_age4: 'Series for age 4', k_age5: 'Series for age 5', k_age6: 'Series for age 6', k_new: 'New animated series', k_top: 'Top animated series',
     k_classic: 'Classic animated series', k_disney_junior: 'Disney Junior series', k_nick_jr: 'Nick Jr. series', k_pbs: 'PBS Kids series', k_cbeebies: 'CBeebies series', k_movies: 'Animated films', k_toddler: 'For toddlers',
-    k_preschool: 'For preschoolers', k_education: 'Learning', k_animals: 'Animals', k_cars: 'Cars', k_trains: 'Trains', k_dinosaurs: 'Dinosaurs', k_music: 'Music', k_short: 'Under 15 minutes', k_family: 'For the whole family'
+    k_preschool: 'For preschoolers', k_education: 'Learning', k_animals: 'Animals', k_cars: 'Cars', k_trains: 'Trains', k_dinosaurs: 'Dinosaurs', k_music: 'Music', k_short: 'Under 15 minutes', k_family: 'For the whole family',
+    x_popular: 'Popular 18+', x_new: 'New 18+', x_top: 'Top rated 18+', x_parody: 'Parodies 18+', x_classic: 'Classics 18+', x_all: 'Everything 18+'
 }
 
 const LANGUAGES = {
@@ -25,10 +26,10 @@ const LANGUAGES = {
         head: ['# Rules of the collections', '', '**English** · [Українська](collections.uk.md)', '', '`npm run docs` writes this file from `src/config/collections.js`.', '',
             'Conditions of the platform are added to every request: service, country and availability type, or network or studio. The usual order is popularity on TMDB. Numbers are TMDB ids of genres, keywords, networks and studios; `,` means "and", `|` means "or".', ''],
         columns: ['On screen', 'English', 'Rules'],
-        groups: { main: 'Main', genre: 'Genres', theme: 'Themes', brand: 'Platform rows', kids: 'Kids' },
+        groups: { main: 'Main', genre: 'Genres', theme: 'Themes', brand: 'Platform rows', kids: 'Kids', adult: '18+' },
         media: { tv: 'series', movie: 'films' },
         sort: { popular: 'popularity', rating: 'rating', new: 'premiere date', votes: 'number of votes' },
-        check: { 'age:user': 'age from the settings', 'age:toddler': 'up to 3 years', 'age:preschool': '3–6 years', 'age:family': 'PG at most', 'age:list': '6 years at most', one_season: 'exactly one season' },
+        check: { 'age:user': 'age from the settings', 'age:toddler': 'up to 3 years', 'age:preschool': '3–6 years', 'age:family': 'PG at most', 'age:list': '6 years at most', one_season: 'exactly one season', adult: 'nothing about minors, violence or incest' },
         list: n => 'hand-picked list of ' + n + ' titles (`src/config/kids.js`)', days: n => 'premiered in the last ' + n + ' days', older: n => 'older than ' + n + ' years',
         votes: n => (n === 'min' ? 'vote threshold from the settings' : 'at least ' + n + ' votes'), verify: 'every title is checked: ', order: 'order: '
     },
@@ -40,7 +41,7 @@ const LANGUAGES = {
         groups: GROUPS,
         media: { tv: 'серіали', movie: 'фільми' },
         sort: { popular: 'популярність', rating: 'рейтинг', new: 'дата прем’єри', votes: 'кількість оцінок' },
-        check: { 'age:user': 'вік із налаштувань', 'age:toddler': 'до 3 років', 'age:preschool': '3–6 років', 'age:family': 'не вище PG', 'age:list': 'не вище 6 років', one_season: 'рівно один сезон' },
+        check: { 'age:user': 'вік із налаштувань', 'age:toddler': 'до 3 років', 'age:preschool': '3–6 років', 'age:family': 'не вище PG', 'age:list': 'не вище 6 років', one_season: 'рівно один сезон', adult: 'нічого про неповнолітніх, насильство чи інцест' },
         list: n => 'перевірений список із ' + n + ' назв (`src/config/kids.js`)', days: n => 'прем’єра за останні ' + n + ' днів', older: n => 'старші за ' + n + ' років',
         votes: n => (n === 'min' ? 'поріг оцінок із налаштувань' : 'від ' + n + ' оцінок'), verify: 'перевірка кожної назви: ', order: 'порядок: '
     }

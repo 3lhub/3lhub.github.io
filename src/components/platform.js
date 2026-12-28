@@ -9,6 +9,7 @@ import { regionName, WIDE } from '../config/regions.js'
 import { t } from '../locales/uk.js'
 import { createToolbar, fitEmpty } from './toolbar.js'
 import { bindCard, applyVotes } from './cards.js'
+import * as guard from './guard.js'
 import { choose, chooseMode, chooseRegion } from './dialogs.js'
 
 /*
@@ -18,13 +19,21 @@ import { choose, chooseMode, chooseRegion } from './dialogs.js'
 export const COMPONENT = 'streamhub_platform'
 
 export function openPlatform(id) {
-    const platform = platformById(id)
+    Lampa.Activity.push({ url: '', title: titleOf(id), component: COMPONENT, sh_platform: id, page: 1 })
+}
 
-    Lampa.Activity.push({ url: '', title: platform ? platform.title : t('kids'), component: COMPONENT, sh_platform: id, page: 1 })
+export function openAdult() {
+    guard.unlock(ok => { if (ok) openPlatform(preferences.ADULT) })
+}
+
+function titleOf(id) {
+    return id === preferences.ADULT ? '18+' : (platformById(id) || { title: t('kids') }).title
 }
 
 // What to read from: one platform, or all kids platforms at once.
 export function targetsOf(platformId, only) {
+    if (platformId === preferences.ADULT) return [{ platform: { id: platformId, title: '18+', kind: 'any' }, region: '', mode: 'any' }]
+
     const list = platformId === preferences.KIDS
         ? preferences.kidsPlatforms().filter(p => !only || p.id === only)
         : [platformById(platformId)]
@@ -34,6 +43,13 @@ export function targetsOf(platformId, only) {
 
 export function modeTitle(target) {
     return target.mode === 'provider' ? t('mode_provider') : t('origin_short')
+}
+
+// A page opened without the PIN, e.g. restored as the last one on start.
+export function showLocked(showEmpty) {
+    const possible = storage.get('adult_menu') && !isChild()
+
+    showEmpty('18+', t(possible ? 'x_locked' : 'x_off'), possible ? [{ title: t('x_pin'), onEnter: () => guard.unlock(ok => { if (ok) reload() }) }] : [])
 }
 
 export function reload(changes) {
@@ -48,6 +64,7 @@ export default function component(object) {
     const comp = Lampa.Maker.make('Main', object)
     const id = object.sh_platform
     const kids = id === preferences.KIDS
+    const adult = id === preferences.ADULT
     const targets = targetsOf(id, object.sh_only)
     const target = targets[0]
     const readers = []
@@ -56,6 +73,8 @@ export default function component(object) {
     let toolbar = null
 
     function buildToolbar() {
+        if (adult) return createToolbar([])
+
         if (kids) return createToolbar([
             { label: t('platform'), value: object.sh_only ? platformById(object.sh_only).title : t('all_platforms'), run: choosePlatform },
             { label: t('age'), value: AGE_GROUPS[storage.get('kids_age')].title, run: chooseAge }
@@ -195,7 +214,7 @@ export default function component(object) {
 
     function more(collection) {
         Lampa.Activity.push({
-            url: '', title: collection.title + ' · ' + (platformById(object.sh_only || id) || { title: t('kids') }).title,
+            url: '', title: collection.title + ' · ' + titleOf(object.sh_only || id),
             component: 'streamhub_catalog', sh_platform: id, sh_only: object.sh_only || '', sh_collection: collection.id, page: 1
         })
     }
@@ -251,9 +270,15 @@ export default function component(object) {
             // The same kids rules apply when a child profile gets here, e.g. from a saved start page.
             const child = isChild()
 
-            queue = preferences.rows(child ? preferences.KIDS : id).filter(r => r.enabled).map(r => r.collection)
             applyVotes(this.html)
 
+            if (adult && !guard.allowed()) {
+                toolbar = createToolbar([])
+
+                return showLocked(showEmpty)
+            }
+
+            queue = preferences.rows(child ? preferences.KIDS : id).filter(r => r.enabled).map(r => r.collection)
             if (!targets.length) {
                 toolbar = createToolbar([])
 

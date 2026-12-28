@@ -4,6 +4,14 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## [1.3.0] - 2026-12-28
+
+### Added
+- An «18+» section with TMDB records of films for adults. It is off by default, asks for the age and needs Lampa's PIN.
+
+### Fixed
+- After Lampa's language was changed, the platforms jumped to the top of the side menu. The order is now kept for each language.
+
 ## [1.2.0] - 2026-12-28
 
 ### Added

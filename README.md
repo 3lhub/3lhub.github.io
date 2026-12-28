@@ -49,7 +49,7 @@ New items appear after "Series" («Серіали»). You can move them both in 
 
 **Updates.** Lampa loads the plugin again on every start, so restarting is enough. Without a connection it uses a saved copy.
 
-**Previous versions.** Replace the link with `https://3lhub.github.io/releases/1.2.0/streamhub.js` and the version you need. Beta: `https://3lhub.github.io/beta/streamhub.js`. Keep only one of them installed.
+**Previous versions.** Replace the link with `https://3lhub.github.io/releases/1.3.0/streamhub.js` and the version you need. Beta: `https://3lhub.github.io/beta/streamhub.js`. Keep only one of them installed.
 
 **Removal.** Settings → Extensions → StreamHub → Remove, then restart.
 
@@ -102,6 +102,16 @@ It is hidden by default. The switch is Settings → StreamHub → «Прихов
 
 Hidden are titles whose country in TMDB is Russia or the USSR, and Russian-language titles except Ukrainian ones. Ukrainian productions shot in Russian therefore stay, while Soviet films by Ukrainian studios disappear when TMDB assigns them to the USSR. A film made in Russia in another language may remain, because TMDB film lists carry no country.
 
+## 18+ section
+
+Off by default. Turn it on in Settings → StreamHub → «Показувати розділ «18+»»: confirm your age, then enter Lampa's PIN or create one. An «18+» item appears in the side menu, and it opens only after the PIN.
+
+- The section lists TMDB records of films made for adults: title, poster and description. There is no video, as everywhere else in StreamHub.
+- Films with any hint of minors, incest, violence or animals in the title, description or keywords are left out, and so is animation. A film whose keywords cannot be checked is not shown.
+- It never appears in the kids section or in a child profile, and other collections never ask for adult titles.
+- The switch is not part of export and import: it is turned on by hand on every device.
+- By default Lampa asks for the PIN once per start. To be asked every time, change this in Lampa's parental control settings.
+
 ## Kids section
 
 It merges the platforms you have turned on and removes duplicates. Every title is checked against its age rating: TV-Y, TV-G and G, for example, suit ages 3–6. Unrated titles never get into the toddler and preschool collections, whatever the settings.
@@ -120,6 +130,7 @@ Settings → StreamHub:
 - **Platforms:** on/off, order, own region and mode.
 - **Collections:** rows of every platform and your own collections.
 - **Kids:** menu item, platforms, age, episode length.
+- **18+:** the section is off by default and protected by a PIN.
 - **Performance:** mode for weak TVs, cache, poster quality, diagnostics, export and import.
 
 **Your own collection:** «Власні добірки» → «Створити добірку». Set a name, platform, genres and other conditions, then save. It can have its own menu item.

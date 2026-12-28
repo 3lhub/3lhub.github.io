@@ -1,4 +1,5 @@
 import { genreByKey } from '../config/genres.js'
+import { EXCLUDED_KEYWORDS } from '../config/adult.js'
 
 /*
  * Builds TMDB discover requests. Pure functions: everything user dependent comes in arguments.
@@ -172,7 +173,7 @@ export function buildQuery(spec, source, settings, page, brand) {
         params.watch_region = source.region
         params.with_watch_monetization_types = source.monetization || 'flatrate'
     }
-    else if (!(brand && (params.with_networks || params.with_companies || params.with_keywords))) {
+    else if (source.mode === 'origin' && !(brand && (params.with_networks || params.with_companies || params.with_keywords))) {
         if (spec.media === 'tv' && !source.studio) {
             if (!source.networks.length) return null
 
@@ -204,7 +205,10 @@ export function buildQuery(spec, source, settings, page, brand) {
     }
 
     params.sort_by = sort[spec.media]
-    params.include_adult = 'false'
+    params.include_adult = spec.adult ? 'true' : 'false'
+
+    if (spec.adult) params.without_keywords = EXCLUDED_KEYWORDS.join(',')
+
     params.language = settings.language
     params.page = page
 

@@ -9,7 +9,8 @@ import { createToolbar, fitEmpty } from './toolbar.js'
 import { bindCard, applyVotes } from './cards.js'
 import { choose, chooseRegion } from './dialogs.js'
 import { countFilters, editFilters } from './filters.js'
-import { modeTitle, reload, targetsOf } from './platform.js'
+import * as guard from './guard.js'
+import { modeTitle, reload, showLocked, targetsOf } from './platform.js'
 
 /*
  * "Показати всі": the whole collection as a grid with paging, sorting and filters.
@@ -23,7 +24,8 @@ export default function component(object) {
     const collection = preferences.findCollection(object.sh_collection)
     const targets = targetsOf(object.sh_platform, object.sh_only)
     const target = targets[0]
-    const single = object.sh_platform !== preferences.KIDS
+    const adult = Boolean(collection && collection.adult)
+    const single = !adult && object.sh_platform !== preferences.KIDS
     const filters = object.sh_filters || {}
     const wanted = object.sh_pos || 0
     let reader = null
@@ -63,8 +65,8 @@ export default function component(object) {
         ])
     }
 
-    function showEmpty(title, descr) {
-        const buttons = countFilters(filters) ? [{ title: t('f_reset'), onEnter: () => change({}) }] : []
+    function showEmpty(title, descr, extra) {
+        const buttons = extra || (countFilters(filters) ? [{ title: t('f_reset'), onEnter: () => change({}) }] : [])
 
         comp.params.empty = { title, descr, buttons }
         comp.empty()
@@ -93,6 +95,12 @@ export default function component(object) {
     comp.use({
         onCreate() {
             applyVotes(this.html)
+
+            if (adult && !guard.allowed()) {
+                toolbar = createToolbar([])
+
+                return showLocked(showEmpty)
+            }
 
             if (!collection || !targets.length) {
                 toolbar = createToolbar([])

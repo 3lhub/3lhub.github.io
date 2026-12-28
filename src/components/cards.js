@@ -10,7 +10,7 @@ export function bindCard(card, data, onFocus) {
     card.use({
         onEnter: () => Lampa.Router.call('full', data),
         onFocus: () => {
-            if (!light) Lampa.Background.change(Lampa.Utils.cardImgBackground(data))
+            if (!light && !data.adult) Lampa.Background.change(Lampa.Utils.cardImgBackground(data))
             if (onFocus) onFocus()
         }
     })

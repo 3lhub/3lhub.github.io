@@ -1,6 +1,8 @@
 import { EUROPE } from './regions.js'
 import { BY_AGE } from './kids.js'
 
+const ADULT = '445|284535|301766|345933|372918|378243|378244|377541|375524|343572|190370|155139|345881|375625'
+
 /*
  * A collection is data only. Fields:
  *   ttl    - 'popular' (3 h), 'new' (6 h) or 'genre' (24 h), see core/cache.js
@@ -11,6 +13,7 @@ import { BY_AGE } from './kids.js'
  *            ids    - a fixed list of titles instead of a discover request
  *            verify - per-title check that discover cannot do: 'age:<group>', 'one_season'
  *   brand  - the networks/companies of `params` name a sub-brand and replace the platform's own in origin mode
+ *   adult  - belongs to the 18+ section, the only place that asks TMDB for adult titles
  *   only   - platform ids the collection makes sense for
  */
 const ANIMALS = '18165|361118|267848|15162|977|9902'
@@ -65,6 +68,10 @@ function kidsMovie(params) {
 
 function familyMovie() {
     return movie(merge({ with_genres: '10751' }, G_PG), { verify: 'age:family' })
+}
+
+function adultMovie(params, extra) {
+    return movie(merge({ with_keywords: ADULT, without_genres: '16' }, params), merge({ adult: true, verify: 'adult' }, extra))
 }
 
 export const COLLECTIONS = [
@@ -169,10 +176,18 @@ export const COLLECTIONS = [
     { id: 'k_dinosaurs', title: 'Про динозаврів', group: 'kids', ttl: 'genre', kids: true, specs: [kidsTv({ with_keywords: DINOSAURS }), kidsMovie({ with_keywords: DINOSAURS })] },
     { id: 'k_music', title: 'Музичні мультфільми', group: 'kids', ttl: 'genre', kids: true, specs: [kidsTv({ with_keywords: MUSIC }), kidsMovie({ with_keywords: MUSIC })] },
     { id: 'k_short', title: 'Короткі мультики до 15 хвилин', group: 'kids', ttl: 'genre', kids: true, specs: [kidsTv({ 'with_runtime.gte': 1, 'with_runtime.lte': 15 }, 'user')] },
-    { id: 'k_family', title: 'Для всієї родини', group: 'kids', ttl: 'genre', kids: true, specs: [familyMovie()] }
+    { id: 'k_family', title: 'Для всієї родини', group: 'kids', ttl: 'genre', kids: true, specs: [familyMovie()] },
+
+    // 18+
+    { id: 'x_popular', title: 'Популярне 18+', group: 'adult', ttl: 'popular', adult: true, specs: [adultMovie()] },
+    { id: 'x_new', title: 'Нове 18+', group: 'adult', ttl: 'new', adult: true, specs: [adultMovie({}, { sort: 'new', days: 1100 })] },
+    { id: 'x_top', title: 'Найкраще за оцінками 18+', group: 'adult', ttl: 'genre', adult: true, specs: [adultMovie({}, { sort: 'rating', votes: 10 })] },
+    { id: 'x_parody', title: 'Пародії 18+', group: 'adult', ttl: 'genre', adult: true, specs: [adultMovie({ with_keywords: '155139' })] },
+    { id: 'x_classic', title: 'Класика 18+', group: 'adult', ttl: 'genre', adult: true, specs: [adultMovie({}, { sort: 'votes', older: 25 })] },
+    { id: 'x_all', title: 'Усе 18+', group: 'adult', ttl: 'genre', adult: true, specs: [adultMovie({}, { sort: 'votes' })] }
 ]
 
-export const GROUPS = { main: 'Основні', genre: 'Жанри', theme: 'Тематичні', brand: 'Добірки платформи', kids: 'Дітям' }
+export const GROUPS = { main: 'Основні', genre: 'Жанри', theme: 'Тематичні', brand: 'Добірки платформи', kids: 'Дітям', adult: '18+' }
 
 const index = {}
 

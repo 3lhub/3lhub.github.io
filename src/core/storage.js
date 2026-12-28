@@ -19,6 +19,7 @@ export const DEFAULTS = {
     kids_age: 'preschool',
     kids_hide_unknown: true,
     kids_runtime: '0',
+    adult_menu: false,
     light: false,
     cache_time: 'normal',
     poster: 'lampa'

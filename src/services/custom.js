@@ -119,7 +119,7 @@ export function validateExport(text) {
     for (const name in DEFAULTS) {
         const value = general[name]
 
-        if (value === undefined) continue
+        if (value === undefined || name === 'adult_menu') continue
 
         if (typeof DEFAULTS[name] === 'boolean') {
             if (typeof value !== 'boolean') fail()

@@ -126,3 +126,14 @@ Conditions of the platform are added to every request: service, country and avai
 | Музичні мультфільми | Music | **series**, `with_genres=16`, `with_keywords=4344\|283297\|12990\|248301\|155467`, every title is checked: 3–6 years<br>**films**, `with_genres=16`, `certification_country=US`, `certification=G`, `with_keywords=4344\|283297\|12990\|248301\|155467`, every title is checked: 3–6 years |
 | Короткі мультики до 15 хвилин | Under 15 minutes | **series**, `with_genres=16`, `with_runtime.gte=1`, `with_runtime.lte=15`, every title is checked: age from the settings |
 | Для всієї родини | For the whole family | **films**, `with_genres=10751`, `certification_country=US`, `certification=G\|PG`, every title is checked: PG at most |
+
+## 18+
+
+| On screen | English | Rules |
+|---|---|---|
+| Популярне 18+ | Popular 18+ | **films**, `with_keywords=445\|284535\|301766\|345933\|372918\|378243\|378244\|377541\|375524\|343572\|190370\|155139\|345881\|375625`, `without_genres=16`, every title is checked: nothing about minors, violence or incest |
+| Нове 18+ | New 18+ | **films**, `with_keywords=445\|284535\|301766\|345933\|372918\|378243\|378244\|377541\|375524\|343572\|190370\|155139\|345881\|375625`, `without_genres=16`, premiered in the last 1100 days, every title is checked: nothing about minors, violence or incest, order: premiere date |
+| Найкраще за оцінками 18+ | Top rated 18+ | **films**, `with_keywords=445\|284535\|301766\|345933\|372918\|378243\|378244\|377541\|375524\|343572\|190370\|155139\|345881\|375625`, `without_genres=16`, at least 10 votes, every title is checked: nothing about minors, violence or incest, order: rating |
+| Пародії 18+ | Parodies 18+ | **films**, `with_keywords=155139`, `without_genres=16`, every title is checked: nothing about minors, violence or incest |
+| Класика 18+ | Classics 18+ | **films**, `with_keywords=445\|284535\|301766\|345933\|372918\|378243\|378244\|377541\|375524\|343572\|190370\|155139\|345881\|375625`, `without_genres=16`, older than 25 years, every title is checked: nothing about minors, violence or incest, order: number of votes |
+| Усе 18+ | Everything 18+ | **films**, `with_keywords=445\|284535\|301766\|345933\|372918\|378243\|378244\|377541\|375524\|343572\|190370\|155139\|345881\|375625`, `without_genres=16`, every title is checked: nothing about minors, violence or incest, order: number of votes |

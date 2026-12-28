@@ -3,7 +3,8 @@ import * as preferences from '../services/preferences.js'
 import { t } from '../locales/uk.js'
 import { badge, KIDS, STAR, STREAMS } from './icons.js'
 import { choose, keepFocus } from './dialogs.js'
-import { openPlatform } from './platform.js'
+import { openAdult, openPlatform } from './platform.js'
+import { isChild } from '../core/compatibility.js'
 import { openCollection } from './catalog.js'
 
 /*
@@ -28,6 +29,8 @@ export function entries() {
     })
 
     if (storage.get('kids_menu')) list.push({ id: preferences.KIDS, title: t('kids'), icon: KIDS, run: () => openPlatform(preferences.KIDS) })
+
+    if (storage.get('adult_menu') && !isChild()) list.push({ id: preferences.ADULT, title: '18+', icon: badge('18+'), run: openAdult })
 
     return list
 }
@@ -59,6 +62,25 @@ export function placeNames(saved, names, previous, anchor) {
     return rest.slice(0, at).concat(names, rest.slice(at))
 }
 
+/**
+ * The saved order consists of names, which change with Lampa's language, so every language gets its own order.
+ * state: { language, orders }. Returns the order to use and the new state, or null when the language is the same.
+ */
+export function switchLanguage(saved, state, language, native, anchor) {
+    // The first run remembers the language; a saved order without the anchor belongs to another one.
+    if (state.language ? state.language === language : saved.indexOf(anchor) >= 0) return null
+
+    const orders = storage.clone(state.orders || {})
+
+    if (state.language) orders[state.language] = saved
+
+    const known = orders[language]
+
+    delete orders[language]
+
+    return { order: known || native, known: Boolean(known), state: { language, orders } }
+}
+
 export function render() {
     const root = Lampa.Menu.render()
     const menu = root.find('.menu__list').eq(0)
@@ -71,10 +93,24 @@ export function render() {
     const names = list.map(e => e.title)
     let saved = storage.clone(Lampa.Storage.get('menu_sort', '[]') || [])
 
-    // On the first start Lampa has not saved the order yet.
-    if (!saved.length) menu.find('.menu__item').each(function () { saved.push(text(this)) })
+    const native = []
 
-    const order = placeNames(saved, names, storage.getObject('menu_names', []), text(anchor))
+    menu.find('.menu__item').each(function () { native.push(text(this)) })
+
+    // On the first start Lampa has not saved the order yet.
+    if (!saved.length) saved = native.slice()
+
+    const language = String(Lampa.Storage.get('language', 'ru'))
+    const state = storage.getObject('menu_language', { language: '', orders: {} })
+    const changed = list.length ? switchLanguage(saved, state, language, native, text(anchor)) : null
+
+    if (changed) {
+        saved = changed.order
+        storage.set('menu_language', changed.state)
+    }
+    else if (list.length && !state.language) storage.set('menu_language', { language, orders: {} })
+
+    const order = placeNames(saved, names, storage.getObject('menu_names', []), text(anchor)) || (changed && saved)
 
     let last = anchor
 

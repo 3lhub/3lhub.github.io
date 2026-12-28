@@ -17,6 +17,8 @@ import { STREAMS } from './icons.js'
 import { choose, chooseMode, chooseRegion, message } from './dialogs.js'
 import { fieldItems } from './filters.js'
 import * as menu from './menu.js'
+import * as guard from './guard.js'
+import { isChild } from '../core/compatibility.js'
 
 /* Section "StreamHub" of Lampa's settings. Lists with order are edited in Select dialogs. */
 const COMPONENT = 'streamhub'
@@ -88,6 +90,11 @@ export function register() {
     toggle('kids_hide_unknown', 's_unknown', null, 's_unknown_d')
     select('kids_runtime', 's_kids_runtime', { 0: t('no_limit'), 10: '10 ' + t('minutes'), 15: '15 ' + t('minutes'), 30: '30 ' + t('minutes') })
 
+    if (!isChild()) {
+        heading('x_title')
+        toggle('adult_menu', 'x_switch', value => switchAdult(String(value) === 'true'), 'x_switch_d')
+    }
+
     heading('s_perf')
     toggle('light', 's_light', applyPerformance, 's_light_d')
     select('cache_time', 's_cache', { short: t('cache_short'), normal: t('cache_normal'), long: t('cache_long') })
@@ -99,6 +106,25 @@ export function register() {
 
     heading('s_about')
     add('button', 'about', 'StreamHub ' + VERSION + (CHANNEL === 'beta' ? ' beta' : ''), { descr: t('about_text'), change: about })
+}
+
+// Turned on only after the age is confirmed and the PIN is entered or created; until then the value stays off.
+function switchAdult(on) {
+    const finish = ok => {
+        storage.set('adult_menu', ok)
+        menu.render()
+        Lampa.Settings.update()
+
+        if (ok) Lampa.Noty.show(t('x_ready'), { time: 6000 })
+    }
+
+    if (!on) return menu.render()
+
+    storage.set('adult_menu', false)
+    choose(t('x_confirm'), [
+        { title: t('x_no'), value: false, selected: true },
+        { title: t('x_yes'), subtitle: t('x_yes_d'), value: true }
+    ], yes => (yes ? guard.unlock(finish) : finish(false)), () => finish(false))
 }
 
 /* Generic list with order: shows items, opens actions for the chosen one, returns to the same item. */

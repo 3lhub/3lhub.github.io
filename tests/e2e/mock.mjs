@@ -17,7 +17,7 @@ function card(media, id, label, extra) {
 
     return media === 'tv'
         ? { origin_country: ['US'], ...common, name: label, original_name: label, first_air_date: '2024-02-01' }
-        : { ...common, title: label, original_title: label, release_date: '2023-02-01', adult: false }
+        : { adult: false, ...common, title: label, original_title: label, release_date: '2023-02-01' }
 }
 
 export function answer(url) {
@@ -36,6 +36,7 @@ export function answer(url) {
         // One Russian series per page, to see the setting work.
         const country = i => (media === 'tv' && i === 1 ? { origin_country: ['RU'], original_language: 'ru' } : {})
 
+        if (q.get('include_adult') === 'true') return { page, total_pages: 1, results: Array.from({ length: 12 }, (_, i) => card('movie', 700000 + i, 'Тест 18+ ' + (i + 1), { adult: true })) }
         if (q.get('with_original_language') === 'ko') return { page, results: [], total_pages: 0 }
 
         return { page, total_pages: 3, results: Array.from({ length: 20 }, (_, i) => card(media, base + (page - 1) * 20 + i, owner + ' ' + (media === 'tv' ? 'серіал' : 'фільм') + ' ' + ((page - 1) * 20 + i + 1), country(i))) }

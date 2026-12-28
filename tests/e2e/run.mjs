@@ -325,6 +325,78 @@ await step('Russian titles are hidden by default, the switch brings them back', 
     assert.deepEqual(await numbers(), [1, 2, 3, 4])
 })
 
+const pinKeys = { 1: 'ArrowUp', 2: 'ArrowRight', 3: 'ArrowDown', 4: 'ArrowLeft' }
+
+// Lampa turns the mouse off after a key press, so the PIN is entered the way a remote does it.
+async function typePin(code) {
+    const pad = await page.$('.pincode-keyboard')
+
+    for (const digit of code) {
+        if (!pad) {
+            await key(pinKeys[digit], 1, 250)
+            continue
+        }
+
+        for (let i = 0; i < 14 && await focused() !== digit; i++) {
+            const from = Number(await focused())
+            const row = n => Math.ceil(n / 3)
+
+            await key(row(digit) > row(from) ? 'ArrowDown' : row(digit) < row(from) ? 'ArrowUp' : digit > from ? 'ArrowRight' : 'ArrowLeft', 1, 120)
+        }
+
+        await key('Enter', 1, 250)
+    }
+
+    await wait(900)
+}
+
+await step('18+: off by default, asks for the age and a new PIN', async () => {
+    assert.ok(!(await menu()).includes('18+'))
+    await settingsOpen()
+    await pick('Показувати розділ «18+»')
+    assert.ok(await page.evaluate(() => /Вам виповнилося 18/.test(document.body.textContent)))
+    await key('Enter', 1, 900)
+    assert.equal(await page.evaluate(() => Lampa.Storage.get('streamhub_adult_menu', 'false')), false, '"Ні" keeps it off')
+    await pick('Показувати розділ «18+»')
+    await pick('Мені 18 років або більше')
+    await wait(500)
+    await typePin('1234')
+    await typePin('1234')
+    assert.ok((await menu()).includes('18+'), (await menu()).join())
+    await key('Escape', 2, 500)
+})
+
+await step('18+: after a restart nothing opens without the PIN', async () => {
+    await page.reload()
+    await open(page, server.url)
+    state.requests.length = 0
+    await page.evaluate(() => Lampa.Activity.push({ url: '', title: '18+', component: 'streamhub_platform', sh_platform: 'adult', page: 1 }))
+    await wait(1500)
+    assert.match(await page.evaluate(() => document.querySelector('.activity--active').textContent), /захищено PIN-кодом/)
+    await page.evaluate(() => Lampa.Activity.push({ url: '', title: '18+', component: 'streamhub_catalog', sh_platform: 'adult', sh_collection: 'x_all', page: 1 }))
+    await wait(1500)
+    assert.equal((await cards()).length, 0)
+    assert.ok(!state.requests.some(u => u.searchParams.get('include_adult') === 'true'), 'nothing is even requested')
+    await back()
+    await back()
+    await fromMenu('18+')
+    await typePin('1111')
+    assert.notEqual((await active()).platform, 'adult')
+    await fromMenu('18+')
+    await typePin('1234')
+    await wait(2000)
+    assert.equal((await active()).platform, 'adult')
+    assert.ok((await rows()).length > 0)
+    await back()
+})
+
+await step('18+: switched off, it leaves the menu', async () => {
+    await settingsOpen()
+    await pick('Показувати розділ «18+»')
+    assert.ok(!(await menu()).includes('18+'))
+    await key('Escape', 2, 500)
+})
+
 await step('Compact menu', async () => {
     await store('streamhub_compact_menu', 'true')
     await page.reload()
@@ -345,6 +417,22 @@ await step('2, 16. Everything is kept after a restart', async () => {
     assert.ok(items.includes('Мультики для доньки') && !items.includes('Prime Video') && items.includes('Netflix'))
     await fromMenu('Netflix')
     assert.equal((await rows())[0], 'Нові серіали')
+})
+
+await step('Changing the language of Lampa keeps the platforms after "Series", and the way back restores the order', async () => {
+    const before = await menu()
+
+    for (const [language, series] of [['en', 'Series'], ['ru', 'Сериалы'], ['uk', '']]) {
+        await store('language', language)
+        await page.reload()
+        await open(page, server.url)
+        await wait(1000)
+
+        const items = await menu()
+
+        if (series) assert.equal(items[items.indexOf(series) + 1], 'Netflix', items.join())
+        else assert.deepEqual(items, before)
+    }
 })
 
 await step('20. A second load of the file does not duplicate the menu', async () => {

@@ -3,7 +3,8 @@ import assert from 'node:assert/strict'
 import { createLampa } from './helpers.js'
 import * as preferences from '../src/services/preferences.js'
 import * as storage from '../src/core/storage.js'
-import { placeNames } from '../src/components/menu.js'
+import * as guard from '../src/components/guard.js'
+import { entries, placeNames, switchLanguage } from '../src/components/menu.js'
 
 let lampa
 
@@ -101,4 +102,50 @@ test('menu order: new names go after the series item and stay where the user put
     assert.equal(placeNames(['A', 'Головна', 'B'], ['A', 'B'], ['A', 'B'], 'Серіали'), null)
     assert.deepEqual(placeNames(['A', 'B', 'Головна'], ['B', 'A'], ['A', 'B'], 'Серіали'), ['B', 'A', 'Головна'])
     assert.deepEqual(placeNames(['Головна', 'A', 'B', 'C'], ['A'], ['A', 'B'], 'Серіали'), ['Головна', 'A', 'C'])
+})
+
+test('menu order: every language of Lampa has its own', () => {
+    const uk = ['Головна', 'Серіали', 'A', 'B', 'Каталог']
+    const en = ['Home', 'Series', 'Catalog']
+
+    assert.equal(switchLanguage(uk, { language: 'uk', orders: {} }, 'uk', uk, 'Серіали'), null)
+    assert.equal(switchLanguage(uk, { language: '', orders: {} }, 'uk', uk, 'Серіали'), null, 'an update keeps the order')
+
+    const toEnglish = switchLanguage(uk, { language: 'uk', orders: {} }, 'en', en, 'Series')
+
+    assert.deepEqual(placeNames(toEnglish.order, ['A', 'B'], ['A', 'B'], 'Series'), ['Home', 'Series', 'A', 'B', 'Catalog'])
+    assert.deepEqual(switchLanguage(en, toEnglish.state, 'uk', ['Головна', 'Серіали', 'Каталог'], 'Серіали').order, uk, 'the way back restores the user order')
+    assert.deepEqual(switchLanguage(uk, { language: '', orders: {} }, 'en', en, 'Series').order, en, 'an update after the language was changed')
+})
+
+test('18+: off by default, absent from platforms, never exported or imported', () => {
+    assert.equal(storage.get('adult_menu'), false)
+    assert.ok(!entries().some(e => e.id === 'adult'))
+    ;['netflix', 'kids'].forEach(id => assert.ok(!preferences.rows(id).some(r => r.collection.adult), id))
+    storage.set('adult_menu', true)
+    assert.ok(entries().some(e => e.id === 'adult'))
+    assert.equal(preferences.exportSettings().general.adult_menu, undefined)
+    storage.set('adult_menu', false)
+    preferences.importSettings(JSON.stringify({ app: 'lampa-streamhub', format: 1, general: { adult_menu: true } }))
+    assert.equal(storage.get('adult_menu'), false)
+    storage.set('adult_menu', true)
+    lampa.Account.Permit = { child: true }
+    assert.ok(!entries().some(e => e.id === 'adult'), 'hidden in a child profile')
+})
+
+test('18+: the PIN is always needed', () => {
+    const results = []
+    let pin = ''
+
+    storage.set('adult_menu', true)
+    lampa.ParentalControl = { enabled: () => Boolean(pin), install: done => done(false), query: (ok, fail) => (pin === 'right' ? ok() : fail()) }
+    guard.unlock(ok => results.push(ok, guard.allowed()))
+    pin = 'wrong'
+    guard.unlock(ok => results.push(ok, guard.allowed()))
+    pin = 'right'
+    guard.unlock(ok => results.push(ok, guard.allowed()))
+    lampa.Account.Permit = { child: true }
+    results.push(guard.allowed())
+    guard.unlock(ok => results.push(ok))
+    assert.deepEqual(results, [false, false, false, false, true, true, false, false])
 })

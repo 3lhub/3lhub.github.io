@@ -12,6 +12,7 @@ import { customToCollection, validateCustom, validateExport } from './custom.js'
  */
 const EMPTY_PLATFORMS = { order: [], enabled: {}, region: {}, mode: {} }
 export const KIDS = 'kids'
+export const ADULT = 'adult'
 
 function state() {
     const value = storage.getObject('platforms', EMPTY_PLATFORMS)
@@ -143,11 +144,11 @@ export function findCollection(id) {
 /* Rows of a platform page */
 
 function defaultRows(platformId) {
-    if (platformId === KIDS) return COLLECTIONS.filter(c => c.group === 'kids').map(c => ({ id: c.id, on: true }))
+    if (platformId === KIDS || platformId === ADULT) return COLLECTIONS.filter(c => c.group === platformId).map(c => ({ id: c.id, on: true }))
 
     const platform = platformById(platformId) || {}
     const own = platform.rows || []
-    const allowed = c => c.group !== 'kids' && (!c.only || c.only.indexOf(platformId) >= 0) && !(platform.nokids && c.kids)
+    const allowed = c => c.group !== 'kids' && !c.adult && (!c.only || c.only.indexOf(platformId) >= 0) && !(platform.nokids && c.kids)
     const common = COLLECTIONS.filter(c => allowed(c) && own.indexOf(c.id) < 0)
     const row = on => c => ({ id: c.id, on: on || Boolean(c.on) })
     const custom = customList().filter(c => c.platform === platformId).map(c => ({ id: c.id, on: c.enabled }))
@@ -235,7 +236,8 @@ export function setKidsPlatform(id, included) {
 export function exportSettings() {
     const general = {}
 
-    for (const name in storage.DEFAULTS) general[name] = storage.get(name)
+    // The 18+ section is switched on by hand on every device.
+    for (const name in storage.DEFAULTS) if (name !== 'adult_menu') general[name] = storage.get(name)
 
     return {
         app: 'lampa-streamhub',

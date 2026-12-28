@@ -20,6 +20,8 @@ export function createToolbar(buttons) {
     })
 
     function toggle() {
+        if (!html.children().length) return Lampa.Controller.toggle('head')
+
         Lampa.Controller.add('streamhub_toolbar', {
             invisible: true,
             toggle: () => {
