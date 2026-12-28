@@ -3,7 +3,7 @@ export const PREFIX = 'streamhub_'
 
 export const DEFAULTS = {
     enabled: true,
-    content_lang: 'uk',
+    content_lang: 'auto',
     region: 'ALL',
     mode: 'provider',
     monetization: 'flatrate|free|ads',

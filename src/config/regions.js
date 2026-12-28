@@ -1,3 +1,5 @@
+import { label } from '../locales/index.js'
+
 // Regions offered in every picker. The full list comes from TMDB at runtime (services/providers.js).
 export const MAIN_REGIONS = ['UA', 'US', 'GB', 'PL', 'DE', 'ES', 'FR']
 
@@ -19,7 +21,7 @@ export const REGION_NAMES = {
 }
 
 export function regionName(code) {
-    return REGION_NAMES[code] || code
+    return label('regions', code, REGION_NAMES[code] || code)
 }
 
 export const COUNTRIES = ['UA', 'US', 'GB', 'KR', 'JP', 'FR', 'DE', 'ES', 'IT', 'PL', 'CA', 'AU', 'DK', 'SE', 'NO', 'TR', 'IN', 'BR', 'MX']

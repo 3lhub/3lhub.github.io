@@ -4,6 +4,12 @@
 
 Format: [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions: [SemVer](https://semver.org/).
 
+## [1.4.0] - 2026-12-28
+
+### Added
+- The interface in English and Russian. It follows Lampa's language; with any other language it is in English.
+- Titles and posters follow the interface language by default. Ukrainian, English or the TMDB language of Lampa can be chosen in the settings.
+
 ## [1.3.0] - 2026-12-28
 
 ### Added

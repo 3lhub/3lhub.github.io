@@ -1,6 +1,6 @@
 # Lampa StreamHub
 
-Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no playback. The UI is Ukrainian. Docs are bilingual: English is the main one, Ukrainian lives in `*.uk.md` and `site/uk.html`; change both. Code, comments and commits are English.
+Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no playback. The UI follows Lampa's language: uk, en, ru, otherwise en. Docs are bilingual: English is the main one, Ukrainian lives in `*.uk.md` and `site/uk.html`; change both. Code, comments and commits are English.
 
 ## Commands
 - `npm run check`: build, unit tests, dist guard. Run before every commit.
@@ -19,6 +19,7 @@ Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no p
 - The TMDB key comes from `Lampa.TMDB.key()` at runtime. Never put a key in the repository or extract Lampa's key for scripts.
 - Output is ES5 without polyfills: no Promise, Object.assign, Array.from and the like in `src` (`scripts/check-dist.mjs` guards it). Imports need the `.js` extension.
 - CSS classes start with `streamhub-`, storage keys with `streamhub_`. The only foreign key written is Lampa's `menu_sort`, through `placeNames`.
+- No interface text outside `src/locales` and `src/config`. Config names are Ukrainian; show them through `label`, `platformName`, `collectionName`, `genreName`, `regionName`. Every string needs all three languages (tests/locales.test.js).
 - Store only differences from defaults, so updates can change defaults.
 - Activity fields start with `sh_` and must be JSON-serialisable: Lampa saves and recreates activities.
 - Region `ALL` ("Максимум країн") merges `WIDE_REGIONS` plus the platform's networks. TMDB ignores `with_watch_providers` without `watch_region` and returns its whole database, so never drop the region.
@@ -44,5 +45,5 @@ Plugin for Lampa 3.x: streaming catalogues in the side menu. Metadata only, no p
 - Rollback: set the version in `releases/stable.json` and push. Files in `releases/` are never edited after publishing.
 
 ## Known gaps
-- Not tested on physical TVs. No audio or subtitle language data in TMDB. Interface language is Ukrainian only.
+- Not tested on physical TVs. No audio or subtitle language data in TMDB. 
 - "Star Trek" relies on a sparse keyword and is off by default.

@@ -422,6 +422,8 @@ await step('2, 16. Everything is kept after a restart', async () => {
 await step('Changing the language of Lampa keeps the platforms after "Series", and the way back restores the order', async () => {
     const before = await menu()
 
+    const words = { en: ['Kids', 'Popular now', 'Show all', 'Region:Ukraine', 'Platforms and order', 'Hide Russian content'], ru: ['Детям', 'Популярное сейчас', 'Показать все', 'Регион:Украина', 'Платформы и порядок', 'Скрывать российский контент'], uk: ['Дітям', 'Популярне зараз', 'Показати всі', 'Регіон:Україна', 'Платформи та порядок', 'Приховувати російський контент'] }
+
     for (const [language, series] of [['en', 'Series'], ['ru', 'Сериалы'], ['uk', '']]) {
         await store('language', language)
         await page.reload()
@@ -429,6 +431,26 @@ await step('Changing the language of Lampa keeps the platforms after "Series", a
         await wait(1000)
 
         const items = await menu()
+
+        const [kids, popular, all, region, platforms, russian] = words[language]
+
+        assert.ok(items.includes(kids), items.join())
+        assert.equal(items.filter(i => ['Kids', 'Детям', 'Дітям'].includes(i)).length, 1)
+        state.requests.length = 0
+        await fromMenu('Netflix')
+        assert.ok((await rows()).includes(popular), (await rows()).join())
+
+        const text = await page.evaluate(() => document.querySelector('.activity--active').textContent.replace(/\s+/g, ' '))
+
+        assert.ok(text.includes(all) && text.includes(region), text.slice(0, 200))
+        await settingsOpen()
+
+        const settings = await page.evaluate(() => document.querySelector('.settings').textContent)
+
+        assert.ok(settings.includes(platforms) && settings.includes(russian))
+        await shot('language-' + language)
+        await key('Escape', 2, 500)
+        await back()
 
         if (series) assert.equal(items[items.indexOf(series) + 1], 'Netflix', items.join())
         else assert.deepEqual(items, before)

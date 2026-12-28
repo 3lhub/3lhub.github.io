@@ -27,7 +27,7 @@ Add an entry to `src/config/platforms.js`:
 
 - `providers`, `networks` and `companies` are different TMDB entities, and their ids are not interchangeable.
 - Check network and studio ids against the TMDB daily exports: `https://files.tmdb.org/p/exports/tv_network_ids_MM_DD_YYYY.json.gz` and `production_company_ids_…`.
-- The id of a service is shown in Settings → StreamHub → «Діагностика» once the platform is on.
+- The id of a service is shown in Settings → StreamHub → “Diagnostics” once the platform is on.
 - No title may be a part of another one: Lampa finds menu items by containing text. A test checks this.
 - If there is little data, set `limited: true` and leave the platform off by default.
 
@@ -41,6 +41,8 @@ Add an entry to `src/config/collections.js` and, if needed, its `id` to `rows` o
 
 In TMDB parameters a comma means "and", a vertical bar means "or"; one parameter cannot mix them. Kids collections need `verify: 'age:…'`. Do not use `certification.lte`: it lets unrated films through.
 
-Add the English name to `scripts/collections-doc.mjs`, then run `npm run docs` and `npm run check`.
+Add the English and Russian names to `collections` in `src/locales/en.js` and `ru.js`, then run `npm run docs` and `npm run check`.
+
+Texts of the interface live in `src/locales`; a test checks that every string exists in all three languages. Names in `src/config` are Ukrainian.
 
 The documentation is kept in two languages: English is the main one, Ukrainian lives in `*.uk.md`. Change both.

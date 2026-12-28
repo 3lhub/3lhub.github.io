@@ -6,7 +6,7 @@ import { isChild } from '../core/compatibility.js'
 import { platformById } from '../config/platforms.js'
 import { AGE_GROUPS } from '../config/ratings.js'
 import { regionName, WIDE } from '../config/regions.js'
-import { t } from '../locales/uk.js'
+import { collectionName, label, platformName, t } from '../locales/index.js'
 import { createToolbar, fitEmpty } from './toolbar.js'
 import { bindCard, applyVotes } from './cards.js'
 import * as guard from './guard.js'
@@ -27,7 +27,9 @@ export function openAdult() {
 }
 
 function titleOf(id) {
-    return id === preferences.ADULT ? '18+' : (platformById(id) || { title: t('kids') }).title
+    if (id === preferences.ADULT) return '18+'
+
+    return platformById(id) ? platformName(platformById(id)) : t('kids')
 }
 
 // What to read from: one platform, or all kids platforms at once.
@@ -76,8 +78,8 @@ export default function component(object) {
         if (adult) return createToolbar([])
 
         if (kids) return createToolbar([
-            { label: t('platform'), value: object.sh_only ? platformById(object.sh_only).title : t('all_platforms'), run: choosePlatform },
-            { label: t('age'), value: AGE_GROUPS[storage.get('kids_age')].title, run: chooseAge }
+            { label: t('platform'), value: object.sh_only ? titleOf(object.sh_only) : t('all_platforms'), run: choosePlatform },
+            { label: t('age'), value: label('ages', storage.get('kids_age'), AGE_GROUPS[storage.get('kids_age')].title), run: chooseAge }
         ])
 
         return createToolbar([
@@ -88,13 +90,13 @@ export default function component(object) {
 
     function choosePlatform(back) {
         const items = [{ title: t('all_platforms'), value: '', selected: !object.sh_only }]
-            .concat(preferences.kidsPlatforms().map(p => ({ title: p.title, value: p.id, selected: p.id === object.sh_only })))
+            .concat(preferences.kidsPlatforms().map(p => ({ title: platformName(p), value: p.id, selected: p.id === object.sh_only })))
 
         choose(t('platform'), items, value => reload({ sh_only: value }), back)
     }
 
     function chooseAge(back) {
-        const items = Object.keys(AGE_GROUPS).map(key => ({ title: AGE_GROUPS[key].title, value: key, selected: key === storage.get('kids_age') }))
+        const items = Object.keys(AGE_GROUPS).map(key => ({ title: label('ages', key, AGE_GROUPS[key].title), value: key, selected: key === storage.get('kids_age') }))
 
         choose(t('age'), items, value => {
             storage.set('kids_age', value)
@@ -105,7 +107,7 @@ export default function component(object) {
     function pickRegion(back) {
         // "Netflix Україна" is a fixed regional view of the same service.
         if (target.platform.region) {
-            Lampa.Noty.show(target.platform.title + ': ' + t('region_locked'))
+            Lampa.Noty.show(platformName(target.platform) + ': ' + t('region_locked'))
 
             return back()
         }
@@ -152,7 +154,7 @@ export default function component(object) {
 
         buttons.push({ title: t('open_origin'), onEnter: () => { preferences.setPlatformOption(id, 'mode', 'origin'); reload() } })
 
-        const values = { platform: target.platform.title, region: regionName(target.region) }
+        const values = { platform: platformName(target.platform), region: regionName(target.region) }
 
         if (regions.length) showEmpty(t('no_region_title', values), t('no_region_descr'), buttons)
         else showEmpty(t('no_provider_title', values), t('no_provider_descr'), buttons)
@@ -205,7 +207,7 @@ export default function component(object) {
         const limit = storage.get('light') ? 10 : parseInt(storage.get('cards'), 10)
 
         return {
-            title: collection.title,
+            title: collectionName(collection),
             results: data.results.slice(0, limit),
             total_pages: reader.ended && data.results.length <= limit ? 1 : 2,
             sh_collection: collection.id
@@ -214,7 +216,7 @@ export default function component(object) {
 
     function more(collection) {
         Lampa.Activity.push({
-            url: '', title: collection.title + ' · ' + titleOf(object.sh_only || id),
+            url: '', title: collectionName(collection) + ' · ' + titleOf(object.sh_only || id),
             component: 'streamhub_catalog', sh_platform: id, sh_only: object.sh_only || '', sh_collection: collection.id, page: 1
         })
     }

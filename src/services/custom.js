@@ -4,7 +4,7 @@ import { collectionById } from '../config/collections.js'
 import { WIDE } from '../config/regions.js'
 import { DEFAULTS } from '../core/storage.js'
 import { applyFilters, SORTS } from './query.js'
-import { t } from '../locales/uk.js'
+import { t } from '../locales/index.js'
 
 /*
  * User collections and settings import. Everything that comes from outside is rebuilt field by field,
@@ -15,7 +15,7 @@ const MAX_IMPORT = 200000
 const CODE = /^[A-Za-z]{2}$/
 
 const CHOICES = {
-    content_lang: ['uk', 'lampa'],
+    content_lang: ['auto', 'uk', 'en', 'lampa'],
     mode: ['provider', 'origin'],
     monetization: ['flatrate', 'flatrate|free|ads'],
     cards: ['10', '15', '20'],

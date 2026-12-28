@@ -31,7 +31,7 @@ export const uk = {
 
     s_general: 'Загальні', s_platforms: 'Платформи', s_rows: 'Добірки', s_kids: 'Дитячий контент', s_perf: 'Продуктивність', s_about: 'Про плагін',
     s_enabled: 'Увімкнути плагін', s_enabled_d: 'Показувати пункти StreamHub у боковому меню',
-    s_lang: 'Мова назв і постерів', s_lang_d: 'Інтерфейс StreamHub завжди український', lang_uk: 'Українська', lang_lampa: 'Як у Lampa (мова TMDB)',
+    s_lang: 'Мова назв і постерів', s_lang_d: 'Інтерфейс перемикається разом із мовою Lampa', lang_auto: 'Як інтерфейс', lang_uk: 'Українська', lang_en: 'Англійська', lang_lampa: 'Як у Lampa (мова TMDB)',
     s_region: 'Основний регіон', s_region_d: '«Максимум країн» об’єднує каталоги: {list}. Доступність в Україні не враховується', s_mode: 'Тип каталогу',
     s_money: 'Тип доступності', money_flat: 'За підпискою', money_free: 'За підпискою, безкоштовно або з рекламою',
     s_compact: 'Компактне меню', s_compact_d: 'Один пункт «Стрімінги» замість окремих платформ',
@@ -51,19 +51,13 @@ export const uk = {
     s_clear: 'Очистити кеш StreamHub', s_clear_d: 'Налаштування та дані інших плагінів залишаться', cleared: 'Кеш StreamHub очищено',
     s_diag: 'Діагностика', s_export: 'Експорт налаштувань', s_import: 'Імпорт налаштувань', s_import_d: 'Вставте текст JSON, отриманий під час експорту',
     copied: 'Скопійовано в буфер обміну', imported: 'Налаштування імпортовано', import_invalid: 'Некоректний файл налаштувань StreamHub',
-    about_text: 'Каталоги стрімінгових платформ у меню Lampa', about_changes: 'Журнал змін',
+    about_text: 'Каталоги стрімінгових платформ у меню Lampa', about_changes: 'Журнал змін', about_version: 'Версія {version} від {date}', about_beta: 'Тестова версія {version} від {date}',
     tmdb_credit: 'This product uses the TMDB API but is not endorsed or certified by TMDB.', tmdb_uk: 'Метадані та зображення: TMDB (themoviedb.org).',
     justwatch: 'Дані про доступність на платформах: JustWatch.',
+
+    g_ok: 'доступний', g_fail: 'не відповідає', g_tmdb: 'TMDB: {state}, {ms} мс; проксі Lampa: {proxy}', g_cache: 'Записів у кеші: {count}', g_none: 'немає каталогу', g_regions: 'регіонів: {count}',
 
     c_new: 'Створити добірку', c_name: 'Назва', c_platform: 'Платформа', c_menu: 'Показувати в боковому меню', c_enabled: 'Показувати на сторінці платформи',
     c_need_name: 'Вкажіть назву добірки', c_saved: 'Добірку збережено', c_edit: 'Змінити', c_genres: 'Жанри', r_all: 'Увімкнути всі добірки', r_reset: 'Відновити стандартні добірки', r_reset_done: 'Стандартний набір відновлено',
     region_locked: 'завжди Україна', only_origin: 'лише мережа та студії', limited: 'дані в TMDB обмежені', d_yes: 'так', d_no: 'ні'
-}
-
-export function t(key, values) {
-    let text = uk[key] === undefined ? key : uk[key]
-
-    for (const name in values || {}) text = text.replace('{' + name + '}', values[name])
-
-    return text
 }

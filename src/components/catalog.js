@@ -4,7 +4,7 @@ import { createReader } from '../services/collections.js'
 import { SORTS } from '../services/query.js'
 import { regionName } from '../config/regions.js'
 import { platformById } from '../config/platforms.js'
-import { t } from '../locales/uk.js'
+import { label, platformName, t } from '../locales/index.js'
 import { createToolbar, fitEmpty } from './toolbar.js'
 import { bindCard, applyVotes } from './cards.js'
 import { choose, chooseRegion } from './dialogs.js'
@@ -40,7 +40,7 @@ export default function component(object) {
         const sort = filters.sort || (collection.specs[0] && collection.specs[0].sort) || 'popular'
 
         return createToolbar([
-            { label: t('sort'), value: SORTS[sort].title, run: back => choose(t('sort'), Object.keys(SORTS).map(key => ({ title: SORTS[key].title, value: key, selected: key === sort })), value => {
+            { label: t('sort'), value: label('sorts', sort, SORTS[sort].title), run: back => choose(t('sort'), Object.keys(SORTS).map(key => ({ title: label('sorts', key, SORTS[key].title), value: key, selected: key === sort })), value => {
                 const next = {}
 
                 for (const key in filters) next[key] = filters[key]
@@ -172,7 +172,7 @@ export function openCollection(id) {
     if (!custom) return
 
     Lampa.Activity.push({
-        url: '', title: custom.title + ' · ' + platformById(custom.platform).title,
+        url: '', title: custom.title + ' · ' + platformName(platformById(custom.platform)),
         component: COMPONENT, sh_platform: custom.platform, sh_only: '', sh_collection: id, page: 1
     })
 }

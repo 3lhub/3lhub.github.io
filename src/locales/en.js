@@ -1,0 +1,98 @@
+export const en = {
+    streams: 'Streaming', kids: 'Kids', choose_platform: 'Choose a platform',
+    show_all: 'Show all', settings: 'Settings', save: 'Save', remove: 'Delete', yes: 'Yes', no: 'No', any: 'Any', any_f: 'Any', close: 'Close',
+    enabled: 'On', disabled: 'Off', up: 'Move up', down: 'Move down', turn_on: 'Turn on', turn_off: 'Turn off',
+    as_general: 'Same as in general settings', other_regions: 'Other regions…',
+
+    region: 'Region', mode: 'Catalogue', sort: 'Sort', filter: 'Filters', platform: 'Platform', age: 'Age', all_platforms: 'All',
+    mode_provider: 'Available on the platform', mode_origin: 'Originals and networks',
+    mode_provider_descr: 'Films and series available in the chosen country according to JustWatch',
+    mode_origin_descr: 'Titles linked to a TV network or a studio; availability in the country is not checked',
+    origin_short: 'Network and studios',
+
+    f_type: 'Content type', f_genre: 'Genre', f_year: 'Year', f_year_from: 'Year from', f_year_to: 'Year to', f_rating: 'Minimum rating',
+    f_country: 'Country', f_lang: 'Original language', f_runtime: 'Length', f_reset: 'Reset filters', f_apply: 'Apply',
+    movies: 'Films', series: 'Series', both: 'Films and series', minutes: 'min', upto: 'up to', from: 'from',
+
+    no_region_title: '{platform}: no catalogue in {region}',
+    no_region_descr: 'According to TMDB and JustWatch the platform does not work here. Choose another region or browse the titles of its network and studios.',
+    no_provider_title: '{platform}: no catalogue data',
+    no_provider_descr: 'TMDB has no list of titles for this platform in any region.',
+    open_region: 'Catalogue: {region}', change_region: 'Change region', open_origin: 'Network and studios', open_provider: 'Platform catalogue',
+    empty_title: 'Nothing found', empty_descr: 'TMDB has no results for these conditions. Change the filters, the region or the catalogue type.',
+    error_title: 'Could not get data from TMDB', error_descr: 'Check the connection or the TMDB proxy in Lampa settings and try again.',
+    kids_empty: 'No active platforms for the kids section. Turn them on in the StreamHub settings.',
+    stale: 'TMDB is unavailable: saved data is shown', old_lampa: 'StreamHub needs Lampa 3.0 or newer',
+
+    x_title: '18+ content', x_switch: 'Show the 18+ section', x_switch_d: 'Only cards of films for adults from TMDB. Lampa’s PIN is required',
+    x_confirm: 'Are you 18 or older?', x_yes: 'I am 18 or older', x_yes_d: 'Next, enter or create a PIN', x_no: 'No',
+    x_ready: 'The 18+ section is in the menu. To be asked for the PIN every time, change it in Lampa’s parental control settings',
+    x_locked: 'The section is protected by a PIN.', x_pin: 'Enter PIN', x_off: 'The section is off.',
+
+    s_general: 'General', s_platforms: 'Platforms', s_rows: 'Collections', s_kids: 'Kids content', s_perf: 'Performance', s_about: 'About',
+    s_enabled: 'Turn the plugin on', s_enabled_d: 'Show StreamHub items in the side menu',
+    s_lang: 'Language of titles and posters', s_lang_d: 'The interface follows the language of Lampa', lang_auto: 'Same as the interface', lang_uk: 'Ukrainian', lang_en: 'English', lang_lampa: 'Same as in Lampa (TMDB language)',
+    s_region: 'Main region', s_region_d: '“Most countries” merges the catalogues of: {list}. Availability in Ukraine is not taken into account', s_mode: 'Catalogue type',
+    s_money: 'Availability type', money_flat: 'By subscription', money_free: 'By subscription, free or with ads',
+    s_compact: 'Compact menu', s_compact_d: 'One “Streaming” item instead of separate platforms',
+    s_icons: 'Show platform icons', s_votes: 'Show ratings',
+    s_watched: 'Hide watched', s_watched_d: 'Titles marked as viewed in Lampa and films watched to 90% or more',
+    s_russian: 'Hide Russian content', s_russian_d: 'Titles made in Russia or the USSR and Russian-language ones, except Ukrainian',
+    s_cards: 'Cards in a row', s_first: 'Rows loaded at first', s_votes_min: 'Minimum votes for rating collections',
+    s_platforms_btn: 'Platforms and order', s_platforms_d: 'On or off, order, own region and catalogue type',
+    s_rows_btn: 'Platform collections', s_rows_d: 'On or off, order, back to the standard set',
+    s_custom_btn: 'My collections', s_custom_d: 'Create, change, move or add to the menu',
+    s_kids_menu: 'Show the Kids section', s_kids_platforms: 'Platforms of the Kids section', s_age: 'Age group',
+    s_unknown: 'Hide titles without a known age rating', s_unknown_d: 'Collections for toddlers and preschoolers never show them',
+    s_kids_runtime: 'Maximum episode length', no_limit: 'No limit',
+    s_light: 'Mode for weak TVs', s_light_d: 'Fewer cards and requests, low quality posters',
+    s_cache: 'Cache time', cache_short: 'Shorter', cache_normal: 'Normal', cache_long: 'Longer',
+    s_poster: 'Poster quality', poster_lampa: 'Same as in Lampa', poster_low: 'Low', poster_mid: 'Medium', poster_high: 'High',
+    s_clear: 'Clear StreamHub cache', s_clear_d: 'Settings and data of other plugins stay', cleared: 'StreamHub cache is cleared',
+    s_diag: 'Diagnostics', s_export: 'Export settings', s_import: 'Import settings', s_import_d: 'Paste the JSON text you got from the export',
+    copied: 'Copied to the clipboard', imported: 'Settings are imported', import_invalid: 'Invalid StreamHub settings file',
+    about_text: 'Streaming catalogues in the menu of Lampa', about_changes: 'Changelog', about_version: 'Version {version} of {date}', about_beta: 'Test version {version} of {date}',
+    tmdb_credit: 'This product uses the TMDB API but is not endorsed or certified by TMDB.', tmdb_uk: 'Metadata and images: TMDB (themoviedb.org).',
+    justwatch: 'Availability data: JustWatch.',
+    g_ok: 'available', g_fail: 'not responding', g_tmdb: 'TMDB: {state}, {ms} ms; Lampa proxy: {proxy}', g_cache: 'Records in cache: {count}', g_none: 'no catalogue', g_regions: 'regions: {count}',
+
+    c_new: 'Create a collection', c_name: 'Name', c_platform: 'Platform', c_menu: 'Show in the side menu', c_enabled: 'Show on the platform page',
+    c_need_name: 'Enter a name for the collection', c_saved: 'The collection is saved', c_edit: 'Change', c_genres: 'Genres', r_all: 'Turn on all collections', r_reset: 'Restore standard collections', r_reset_done: 'The standard set is restored',
+    region_locked: 'always Ukraine', only_origin: 'network and studios only', limited: 'little data in TMDB', d_yes: 'yes', d_no: 'no',
+
+    platforms: { kyivstar: 'Kyivstar TV', netflix_ua: 'NETFLIX Ukraine', hbo: 'HBO (network)', showtime: 'Showtime (network)' },
+    groups: { main: 'Main', genre: 'Genres', theme: 'Themes', brand: 'Platform rows', kids: 'Kids', adult: '18+' },
+    ages: { toddler: 'Under 3', preschool: 'Ages 3–6', school: 'Ages 7–12' },
+    sorts: { popular: 'By popularity', rating: 'By rating', new: 'Newest first', old: 'Oldest first', votes: 'By number of votes', title: 'By title' },
+    genres: {
+        animation: 'Animation', kids: 'Kids', family: 'Family', scifi: 'Sci-fi', fantasy: 'Fantasy', adventure: 'Adventure', action: 'Action', comedy: 'Comedy', drama: 'Drama', thriller: 'Thriller',
+        mystery: 'Mystery', crime: 'Crime', horror: 'Horror', romance: 'Romance', history: 'History', war: 'War', documentary: 'Documentary', music: 'Music', western: 'Western', reality: 'Reality'
+    },
+    regions: {
+        ALL: 'Most countries', UA: 'Ukraine', US: 'USA', GB: 'United Kingdom', PL: 'Poland', DE: 'Germany', ES: 'Spain', FR: 'France', AR: 'Argentina', AT: 'Austria', AU: 'Australia', BE: 'Belgium', BG: 'Bulgaria',
+        BR: 'Brazil', CA: 'Canada', CH: 'Switzerland', CZ: 'Czechia', DK: 'Denmark', EE: 'Estonia', FI: 'Finland', GR: 'Greece', HR: 'Croatia', HU: 'Hungary', IE: 'Ireland', IN: 'India', IT: 'Italy', JP: 'Japan',
+        KR: 'South Korea', LT: 'Lithuania', LV: 'Latvia', MD: 'Moldova', MX: 'Mexico', NL: 'Netherlands', NO: 'Norway', NZ: 'New Zealand', PT: 'Portugal', RO: 'Romania', RS: 'Serbia', SE: 'Sweden', SI: 'Slovenia',
+        SK: 'Slovakia', TR: 'Türkiye'
+    },
+    languages: {
+        uk: 'Ukrainian', en: 'English', ko: 'Korean', ja: 'Japanese', fr: 'French', de: 'German', es: 'Spanish', it: 'Italian', pl: 'Polish', da: 'Danish', sv: 'Swedish', no: 'Norwegian', tr: 'Turkish',
+        pt: 'Portuguese', hi: 'Hindi', zh: 'Chinese'
+    },
+    collections: {
+        popular: 'Popular now', popular_tv: 'Popular series', popular_movie: 'Popular films', new_tv: 'New series', new_movie: 'New films', top_tv: 'Top series', top_movie: 'Top films',
+        cartoon_tv: 'Animated series', kids_tv: 'Kids animated series', cartoon_movie: 'Animated films', family: 'Family', all_tv: 'All series', all_movie: 'All films',
+        scifi: 'Sci-fi', fantasy: 'Fantasy', adventure: 'Adventure', action: 'Action', comedy: 'Comedy', drama: 'Drama', thriller: 'Thriller', mystery: 'Mystery', crime: 'Crime', horror: 'Horror',
+        romance: 'Romance', history: 'History', war: 'War', doc_movie: 'Documentary films', doc_tv: 'Documentary series', reality: 'Reality', anime: 'Anime', adult_animation: 'Adult animation', miniseries: 'Miniseries',
+        one_season: 'Series with one season', ended: 'Ended series', movie_8: 'Films rated 8 and above', tv_8: 'Series rated 8 and above', movie_90: 'Films under 90 minutes', tv_short: 'Series with short episodes',
+        korean: 'Korean series', british: 'British series', european: 'European cinema', ukrainian: 'Ukrainian films and series', christmas: 'Christmas and New Year films', nature: 'Nature and animals', space: 'Space',
+        dinosaurs: 'Dinosaurs', science: 'Technology and science', superheroes: 'Superheroes', hidden_gems: 'Hidden gems', classics: 'Classics of the platform',
+        netflix_originals: 'Netflix network series', crime_docs: 'True crime series', standup: 'Stand-up', disney_animation: 'Disney Animation', pixar: 'Pixar', marvel: 'Marvel', lucasfilm: 'Star Wars and Lucasfilm',
+        natgeo: 'National Geographic', disney_junior: 'Disney Junior', disney_classic: 'Classic Disney animated films', hbo_series: 'HBO series', dc: 'DC', warner: 'Warner Bros.', cartoon_network: 'Cartoon Network',
+        adult_swim: 'Adult Swim', crime_drama: 'Crime dramas', apple_series: 'Apple TV+ series', apple_movies: 'Apple Studios films', amazon_originals: 'Prime Video series', nickelodeon: 'Nickelodeon', nick_jr: 'Nick Jr.',
+        star_trek: 'Star Trek', showtime: 'Showtime',
+        k_series: 'Kids animated series', k_age3: 'Series for age 3', k_age4: 'Series for age 4', k_age5: 'Series for age 5', k_age6: 'Series for age 6', k_new: 'New animated series', k_top: 'Top animated series',
+        k_classic: 'Classic animated series', k_disney_junior: 'Disney Junior series', k_nick_jr: 'Nick Jr. series', k_pbs: 'PBS Kids series', k_cbeebies: 'CBeebies series', k_movies: 'Animated films', k_toddler: 'For toddlers',
+        k_preschool: 'For preschoolers', k_education: 'Learning', k_animals: 'Animals', k_cars: 'Cars', k_trains: 'Trains', k_dinosaurs: 'Dinosaurs', k_music: 'Music', k_short: 'Under 15 minutes', k_family: 'For the whole family',
+        x_popular: 'Popular 18+', x_new: 'New 18+', x_top: 'Top rated 18+', x_parody: 'Parodies 18+', x_classic: 'Classics 18+', x_all: 'Everything 18+'
+    }
+}

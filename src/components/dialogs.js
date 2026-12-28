@@ -1,6 +1,6 @@
 import { MAIN_REGIONS, WIDE, WIDE_REGIONS, regionName } from '../config/regions.js'
 import { allRegions } from '../services/providers.js'
-import { t } from '../locales/uk.js'
+import { t } from '../locales/index.js'
 
 /**
  * A list to pick from. items: { title, subtitle, value, selected, run }.

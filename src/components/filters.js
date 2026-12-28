@@ -1,6 +1,6 @@
 import { GENRES, genreByKey } from '../config/genres.js'
 import { COUNTRIES, LANGUAGES, regionName } from '../config/regions.js'
-import { t } from '../locales/uk.js'
+import { genreName, label, t } from '../locales/index.js'
 import { choose } from './dialogs.js'
 
 /*
@@ -28,12 +28,12 @@ export const FIELDS = {
         title: 'f_type', show: v => (v === 'tv' ? t('series') : t('movies')), empty: 'both',
         items: v => options(['tv', 'movie'], v, x => FIELDS.type.show(x), t('both'))
     },
-    genre: { title: 'f_genre', show: v => genreByKey(v).title, items: v => options(GENRES.map(g => g.key), v, x => FIELDS.genre.show(x)) },
+    genre: { title: 'f_genre', show: v => genreName(genreByKey(v)), items: v => options(GENRES.map(g => g.key), v, x => FIELDS.genre.show(x)) },
     year_from: { title: 'f_year_from', show: String, items: v => options(years(), v) },
     year_to: { title: 'f_year_to', show: String, items: v => options(years(), v) },
     min_rating: { title: 'f_rating', show: v => t('from') + ' ' + v, items: v => options(RATINGS, v, x => FIELDS.min_rating.show(x)) },
     country: { title: 'f_country', empty: 'any_f', show: regionName, items: v => options(COUNTRIES, v, regionName, t('any_f')) },
-    lang: { title: 'f_lang', empty: 'any_f', show: v => LANGUAGES[v] || v, items: v => options(Object.keys(LANGUAGES), v, x => FIELDS.lang.show(x), t('any_f')) },
+    lang: { title: 'f_lang', empty: 'any_f', show: v => label('languages', v, LANGUAGES[v] || v), items: v => options(Object.keys(LANGUAGES), v, x => FIELDS.lang.show(x), t('any_f')) },
     max_runtime: { title: 'f_runtime', empty: 'any_f', show: v => t('upto') + ' ' + v + ' ' + t('minutes'), items: v => options(RUNTIMES, v, x => FIELDS.max_runtime.show(x), t('any_f')) }
 }
 

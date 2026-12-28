@@ -12,7 +12,7 @@ import { AGE_GROUPS } from '../config/ratings.js'
 import { regionName, MAIN_REGIONS, REGION_NAMES, WIDE, WIDE_REGIONS } from '../config/regions.js'
 import { platformById, PLATFORMS } from '../config/platforms.js'
 import { VERSION, CHANNEL, DATE, REPO } from '../version.js'
-import { t } from '../locales/uk.js'
+import { collectionName, genreName, label, platformName, t } from '../locales/index.js'
 import { STREAMS } from './icons.js'
 import { choose, chooseMode, chooseRegion, message } from './dialogs.js'
 import { fieldItems } from './filters.js'
@@ -57,13 +57,13 @@ export function register() {
     const first = [WIDE].concat(MAIN_REGIONS)
 
     first.concat(Object.keys(REGION_NAMES).filter(c => first.indexOf(c) < 0)).forEach(code => { regions[code] = regionName(code) })
-    Object.keys(AGE_GROUPS).forEach(key => { ages[key] = AGE_GROUPS[key].title })
+    Object.keys(AGE_GROUPS).forEach(key => { ages[key] = label('ages', key, AGE_GROUPS[key].title) })
 
     Lampa.SettingsApi.addComponent({ component: COMPONENT, name: 'StreamHub', icon: STREAMS })
 
     heading('s_general')
     toggle('enabled', 's_enabled', redraw, 's_enabled_d')
-    select('content_lang', 's_lang', { uk: t('lang_uk'), lampa: t('lang_lampa') }, null, 's_lang_d')
+    select('content_lang', 's_lang', { auto: t('lang_auto'), uk: t('lang_uk'), en: t('lang_en'), lampa: t('lang_lampa') }, null, 's_lang_d')
     add('select', 'region', t('s_region'), { values: regions, descr: t('s_region_d', { list: WIDE_REGIONS.map(regionName).join(', ') }) })
     select('mode', 's_mode', { provider: t('mode_provider'), origin: t('mode_origin') })
     select('monetization', 's_money', { flatrate: t('money_flat'), 'flatrate|free|ads': t('money_free') })
@@ -163,7 +163,7 @@ function moves(change) {
 function managePlatforms() {
     const read = () => preferences.platforms().map(({ platform: p, enabled }) => ({
         id: p.id,
-        title: p.title,
+        title: platformName(p),
         off: !enabled,
         enabled,
         platform: p,
@@ -200,16 +200,16 @@ function managePlatforms() {
 }
 
 function chooseRowsPlatform() {
-    const items = preferences.platforms().filter(p => p.enabled).map(p => ({ title: p.platform.title, value: p.platform.id }))
+    const items = preferences.platforms().filter(p => p.enabled).map(p => ({ title: platformName(p.platform), value: p.platform.id }))
         .concat({ title: t('kids'), value: preferences.KIDS })
 
     choose(t('s_rows_btn'), items, manageRows, back)
 }
 
 function manageRows(platformId) {
-    const title = (platformById(platformId) || { title: t('kids') }).title
+    const title = platformById(platformId) ? platformName(platformById(platformId)) : t('kids')
     const read = () => preferences.rows(platformId).map(({ collection: c, enabled }) => ({
-        id: c.id, title: c.title, off: !enabled, enabled, subtitle: t(enabled ? 'enabled' : 'disabled') + ' · ' + (GROUPS[c.group] || t('s_custom_btn'))
+        id: c.id, title: collectionName(c), off: !enabled, enabled, subtitle: t(enabled ? 'enabled' : 'disabled') + ' · ' + (GROUPS[c.group] ? label('groups', c.group, GROUPS[c.group]) : t('s_custom_btn'))
     }))
     const actions = row => [{ title: t(row.enabled ? 'turn_off' : 'turn_on'), run: () => preferences.setRowEnabled(platformId, row.id, !row.enabled) }]
         .concat(moves(step => preferences.moveRow(platformId, row.id, step)))
@@ -237,7 +237,7 @@ function manageKids() {
 
         Lampa.Select.show({
             title: t('s_kids_platforms'),
-            items: list.map(p => ({ title: p.title, checkbox: true, checked: included.indexOf(p.id) >= 0, id: p.id })),
+            items: list.map(p => ({ title: platformName(p), checkbox: true, checked: included.indexOf(p.id) >= 0, id: p.id })),
             onCheck: item => preferences.setKidsPlatform(item.id, item.checked),
             onBack: back
         })
@@ -251,7 +251,7 @@ function manageKids() {
 function manageCustom() {
     const read = () => preferences.customList().map(c => ({
         id: c.id, title: c.title, off: !c.enabled, item: c,
-        subtitle: platformById(c.platform).title + ' · ' + t(c.enabled ? 'enabled' : 'disabled') + (c.menu ? ' · ' + t('c_menu') : '')
+        subtitle: platformName(platformById(c.platform)) + ' · ' + t(c.enabled ? 'enabled' : 'disabled') + (c.menu ? ' · ' + t('c_menu') : '')
     }))
     const actions = row => [
         { title: t('c_edit'), stay: true, run: () => editCustom(row.item) },
@@ -270,11 +270,11 @@ function editCustom(source) {
         const medias = { tv: t('series'), movie: t('movies'), both: t('both') }
         const items = [
             { title: t('c_name'), subtitle: item.title || '—', run: () => Lampa.Input.edit({ title: t('c_name'), value: item.title, free: true, nosave: true, nomic: true }, value => { item.title = value; show() }) },
-            { title: t('c_platform'), subtitle: platformById(item.platform).title, run: () => choose(t('c_platform'), PLATFORMS.map(p => ({ title: p.title, value: p.id, selected: p.id === item.platform })), value => { item.platform = value; show() }, show) },
+            { title: t('c_platform'), subtitle: platformName(platformById(item.platform)), run: () => choose(t('c_platform'), PLATFORMS.map(p => ({ title: platformName(p), value: p.id, selected: p.id === item.platform })), value => { item.platform = value; show() }, show) },
             { title: t('f_type'), subtitle: medias[item.media], run: () => choose(t('f_type'), Object.keys(medias).map(key => ({ title: medias[key], value: key, selected: key === item.media })), value => { item.media = value; show() }, show) },
-            { title: t('c_genres'), subtitle: item.genres.map(key => genreByKey(key).title).join(', ') || t('any'), run: chooseGenres }
+            { title: t('c_genres'), subtitle: item.genres.map(key => genreName(genreByKey(key))).join(', ') || t('any'), run: chooseGenres }
         ].concat(fieldItems(item, ['max_runtime', 'min_rating', 'year_from', 'year_to', 'country', 'lang'], show), [
-            { title: t('sort'), subtitle: SORTS[item.sort].title, run: () => choose(t('sort'), Object.keys(SORTS).map(key => ({ title: SORTS[key].title, value: key, selected: key === item.sort })), value => { item.sort = value; show() }, show) },
+            { title: t('sort'), subtitle: label('sorts', item.sort, SORTS[item.sort].title), run: () => choose(t('sort'), Object.keys(SORTS).map(key => ({ title: label('sorts', key, SORTS[key].title), value: key, selected: key === item.sort })), value => { item.sort = value; show() }, show) },
             { title: t('c_enabled'), subtitle: t(item.enabled ? 'yes' : 'no'), run: () => { item.enabled = !item.enabled; show() } },
             { title: t('c_menu'), subtitle: t(item.menu ? 'yes' : 'no'), run: () => { item.menu = !item.menu; show() } },
             { title: t('save'), run: save }
@@ -286,7 +286,7 @@ function editCustom(source) {
     function chooseGenres() {
         Lampa.Select.show({
             title: t('c_genres'),
-            items: GENRES.map(g => ({ title: g.title, checkbox: true, checked: item.genres.indexOf(g.key) >= 0, key: g.key })),
+            items: GENRES.map(g => ({ title: genreName(g), checkbox: true, checked: item.genres.indexOf(g.key) >= 0, key: g.key })),
             onCheck: genre => {
                 item.genres = item.genres.filter(key => key !== genre.key)
 
@@ -348,7 +348,7 @@ function about() {
 
     ;[
         t('about_text'),
-        'Версія ' + VERSION + (CHANNEL === 'beta' ? ' (тестова)' : '') + ' від ' + DATE,
+        t(CHANNEL === 'beta' ? 'about_beta' : 'about_version', { version: VERSION, date: DATE }),
         'GitHub: ' + REPO,
         t('about_changes') + ': ' + REPO + '/releases',
         t('tmdb_uk'),
@@ -366,15 +366,15 @@ function diagnostics() {
         const body = $('<div></div>')
         const lines = [
             'StreamHub ' + VERSION + ' (' + CHANNEL + '), Lampa ' + Lampa.Manifest.app_version,
-            'TMDB: ' + (ok ? 'доступний' : 'не відповідає') + ', ' + (Date.now() - started) + ' мс; проксі Lampa: ' + t(Lampa.Storage.field('proxy_tmdb') ? 'd_yes' : 'd_no'),
-            'Записів у кеші: ' + count
+            t('g_tmdb', { state: t(ok ? 'g_ok' : 'g_fail'), ms: Date.now() - started, proxy: t(Lampa.Storage.field('proxy_tmdb') ? 'd_yes' : 'd_no') }),
+            t('g_cache', { count })
         ]
 
         preferences.enabledPlatforms().filter(p => p.kind === 'service').forEach(p => {
             const region = preferences.platformRegion(p.id)
             const here = providers.resolve(p, region)
 
-            lines.push(p.title + ': ' + regionName(region) + ' — ' + (here.length ? 'ID ' + here.join(', ') : 'немає каталогу') + '; регіонів: ' + providers.regionsOf(p).length)
+            lines.push(platformName(p) + ': ' + regionName(region) + ' — ' + (here.length ? 'ID ' + here.join(', ') : t('g_none')) + '; ' + t('g_regions', { count: providers.regionsOf(p).length }))
         })
 
         logger.entries().slice(-6).forEach(e => lines.push(new Date(e.time).toLocaleTimeString() + ' ' + e.text))

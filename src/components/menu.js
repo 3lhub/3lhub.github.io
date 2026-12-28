@@ -1,6 +1,6 @@
 import * as storage from '../core/storage.js'
 import * as preferences from '../services/preferences.js'
-import { t } from '../locales/uk.js'
+import { platformName, t } from '../locales/index.js'
 import { badge, KIDS, STAR, STREAMS } from './icons.js'
 import { choose, keepFocus } from './dialogs.js'
 import { openAdult, openPlatform } from './platform.js'
@@ -21,7 +21,7 @@ export function entries() {
 
     if (storage.get('compact_menu')) list.push({ id: 'streams', title: t('streams'), icon: STREAMS, run: showPlatforms })
     else preferences.enabledPlatforms().forEach(p => {
-        list.push({ id: p.id, title: p.title, icon: storage.get('menu_icons') ? badge(p.badge) : STREAMS, run: () => openPlatform(p.id) })
+        list.push({ id: p.id, title: platformName(p), icon: storage.get('menu_icons') ? badge(p.badge) : STREAMS, run: () => openPlatform(p.id) })
     })
 
     preferences.customList().filter(c => c.menu).forEach(c => {
@@ -38,7 +38,7 @@ export function entries() {
 function showPlatforms() {
     const back = keepFocus()
 
-    choose(t('streams'), preferences.enabledPlatforms().map(p => ({ title: p.title, value: p.id })), openPlatform, back)
+    choose(t('streams'), preferences.enabledPlatforms().map(p => ({ title: platformName(p), value: p.id })), openPlatform, back)
 }
 
 // Puts `names` as one block into the saved order. Returns null when nothing has to change.
@@ -100,7 +100,7 @@ export function render() {
     // On the first start Lampa has not saved the order yet.
     if (!saved.length) saved = native.slice()
 
-    const language = String(Lampa.Storage.get('language', 'ru'))
+    const language = String(Lampa.Storage.get('language', 'uk'))
     const state = storage.getObject('menu_language', { language: '', orders: {} })
     const changed = list.length ? switchLanguage(saved, state, language, native, text(anchor)) : null
 
@@ -110,7 +110,9 @@ export function render() {
     }
     else if (list.length && !state.language) storage.set('menu_language', { language, orders: {} })
 
-    const order = placeNames(saved, names, storage.getObject('menu_names', []), text(anchor)) || (changed && saved)
+    // StreamHub's own names are translated too, so names saved in another language say nothing about this order.
+    const previous = changed ? names : storage.getObject('menu_names', [])
+    const order = placeNames(saved, names, previous, text(anchor)) || (changed && saved)
 
     let last = anchor
 

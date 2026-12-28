@@ -16,16 +16,16 @@ https://3lhub.github.io/s.js
 
 The plugin shows metadata only. It has no video, player or playback sources: Lampa opens the cards, and the extensions you already use do the rest.
 
-The plugin's interface is in Ukrainian. The names below are given as you will see them on screen.
+The interface follows Lampa's language: Ukrainian, English or Russian. With any other language it is in English.
 
 ## Features
 
-- A menu item for every platform, or a single compact one, «Стрімінги».
-- A platform page with rows of collections and a «Показати всі» (show all) button next to each row.
+- A menu item for every platform, or a single compact one, “Streaming”.
+- A platform page with rows of collections and a “Show all” button next to each row.
 - The full catalogue of a collection with paging, sorting and filters.
 - Coming back from a card returns you to the same place.
 - A catalogue per country, set separately for each platform.
-- A kids section, «Дітям», with age ratings checked.
+- A Kids section with age ratings checked.
 - Your own collections, plus export and import of settings.
 - Russian content is hidden until you turn that filter off.
 - Saved data is shown when TMDB is temporarily unavailable.
@@ -35,21 +35,21 @@ The plugin's interface is in Ukrainian. The names below are given as you will se
 | ![Catalogue](docs/screenshots/catalog.png) | ![Kids](docs/screenshots/kids.png) |
 | ![Filters](docs/screenshots/filters.png) | ![Settings](docs/screenshots/settings.png) |
 
-The screenshots were taken in Lampa 3.5.7 with test data, so coloured placeholders stand in for posters.
+The screenshots were taken in Lampa 3.5.7 in Ukrainian with test data, so coloured placeholders stand in for posters.
 
 ## Installation
 
 Lampa 3.0 or newer is required.
 
-1. Open Settings → Extensions → Add plugin («Налаштування» → «Розширення» → «Додати плагін»).
+1. Open Settings → Extensions → Add plugin.
 2. Confirm the warning about third-party plugins (Lampa shows it once) and paste `https://3lhub.github.io/s.js`.
 3. Restart Lampa.
 
-New items appear after "Series" («Серіали»). You can move them both in StreamHub and in Lampa's own menu editor.
+New items appear after “Series”. You can move them both in StreamHub and in Lampa's own menu editor.
 
 **Updates.** Lampa loads the plugin again on every start, so restarting is enough. Without a connection it uses a saved copy.
 
-**Previous versions.** Replace the link with `https://3lhub.github.io/releases/1.3.0/streamhub.js` and the version you need. Beta: `https://3lhub.github.io/beta/streamhub.js`. Keep only one of them installed.
+**Previous versions.** Replace the link with `https://3lhub.github.io/releases/1.4.0/streamhub.js` and the version you need. Beta: `https://3lhub.github.io/beta/streamhub.js`. Keep only one of them installed.
 
 **Removal.** Settings → Extensions → StreamHub → Remove, then restart.
 
@@ -59,17 +59,17 @@ New items appear after "Series" («Серіали»). You can move them both in 
 |---|---|
 | Up, down | Between rows; up from the first row leads to the region and catalogue buttons |
 | Left, right | Between cards |
-| Left from the first card | The «Показати всі» button; left again opens the menu |
+| Left from the first card | The “Show all” button; left again opens the menu |
 | OK | Lampa's standard card |
 | Back | Previous screen |
 
 ## Two catalogue modes
 
-**Available on the platform** («Доступно на платформі»). Films and series that TMDB and JustWatch list on the service in the chosen country: by subscription, free or with ads. Settings let you keep subscription titles only.
+**Available on the platform.** Films and series that TMDB and JustWatch list on the service in the chosen country: by subscription, free or with ads. Settings let you keep subscription titles only.
 
-**Originals and networks** («Оригінальні проєкти та мережі»). Titles linked to a TV network (series) or a studio (films). Availability in a country is not checked here, and a listing does not mean the title is exclusive.
+**Originals and networks.** Titles linked to a TV network (series) or a studio (films). Availability in a country is not checked here, and a listing does not mean the title is exclusive.
 
-The default region is **«Максимум країн»** (widest catalogue): StreamHub merges the catalogues of the USA, the United Kingdom, Germany, Poland, Ukraine, France and Japan, adds series of the platform's own networks and removes duplicates. Whether a title is available in Ukraine is not taken into account.
+The default region is **“Most countries”**: StreamHub merges the catalogues of the USA, the United Kingdom, Germany, Poland, Ukraine, France and Japan, adds series of the platform's own networks and removes duplicates. Whether a title is available in Ukraine is not taken into account.
 
 You can also choose one country. If the platform does not work there, StreamHub says so and offers another region, but never switches by itself. As of December 2026, TMDB has no Ukrainian catalogue for Disney+, Prime Video and Paramount+.
 
@@ -79,14 +79,14 @@ On from the start: Netflix, Disney+, HBO Max, Apple TV+, Prime Video, Paramount+
 
 | Type | Platforms | Data source |
 |---|---|---|
-| Services | Netflix, Disney+, HBO Max, Apple TV+, Prime Video, Paramount+, Hulu, Peacock, SkyShowtime, Discovery+, Crunchyroll, MUBI, NETFLIX Україна | Watch providers; networks and studios in the second mode |
-| Ukrainian services | MEGOGO, SWEET.TV, Київстар ТБ (Kyivstar TV), Takflix | Their own productions, see limitations |
+| Services | Netflix, Disney+, HBO Max, Apple TV+, Prime Video, Paramount+, Hulu, Peacock, SkyShowtime, Discovery+, Crunchyroll, MUBI, NETFLIX Ukraine | Watch providers; networks and studios in the second mode |
+| Ukrainian services | MEGOGO, SWEET.TV, Kyivstar TV, Takflix | Their own productions, see limitations |
 | TV networks | BBC, National Geographic, Cartoon Network, Nickelodeon, Adult Swim, HBO, AMC, FX, Showtime | TV networks and their studios |
 | Studios | DreamWorks, Pixar, Marvel, DC | Production companies |
 
 ## Collections
 
-The most useful rows are shown at once. The rest are turned on in Settings → StreamHub → «Добірки платформ».
+The most useful rows are shown at once. The rest are turned on in Settings → StreamHub → “Platform collections”.
 
 - **Main (13):** popular, new and top films and series, animated series, kids animated series, animated films, family, all films, all series.
 - **Genres (19):** sci-fi, fantasy, adventure, action, comedy, drama, thriller, mystery, crime, horror, romance, history, war, documentary films and series, reality, anime, adult animation, miniseries.
@@ -98,13 +98,13 @@ The exact rules of every collection are in [docs/collections.md](docs/collection
 
 ## Russian content
 
-It is hidden by default. The switch is Settings → StreamHub → «Приховувати російський контент».
+It is hidden by default. The switch is Settings → StreamHub → “Hide Russian content”.
 
 Hidden are titles whose country in TMDB is Russia or the USSR, and Russian-language titles except Ukrainian ones. Ukrainian productions shot in Russian therefore stay, while Soviet films by Ukrainian studios disappear when TMDB assigns them to the USSR. A film made in Russia in another language may remain, because TMDB film lists carry no country.
 
 ## 18+ section
 
-Off by default. Turn it on in Settings → StreamHub → «Показувати розділ «18+»»: confirm your age, then enter Lampa's PIN or create one. An «18+» item appears in the side menu, and it opens only after the PIN.
+Off by default. Turn it on in Settings → StreamHub → “Show the 18+ section”: confirm your age, then enter Lampa's PIN or create one. An “18+” item appears in the side menu, and it opens only after the PIN.
 
 - The section lists TMDB records of films made for adults: title, poster and description. There is no video, as everywhere else in StreamHub.
 - Films with any hint of minors, incest, violence or animals in the title, description or keywords are left out, and so is animation. A film whose keywords cannot be checked is not shown.
@@ -133,12 +133,12 @@ Settings → StreamHub:
 - **18+:** the section is off by default and protected by a PIN.
 - **Performance:** mode for weak TVs, cache, poster quality, diagnostics, export and import.
 
-**Your own collection:** «Власні добірки» → «Створити добірку». Set a name, platform, genres and other conditions, then save. It can have its own menu item.
+**Your own collection:** “My collections” → “Create a collection”. Set a name, platform, genres and other conditions, then save. It can have its own menu item.
 
 ## Limitations
 
 - **Completeness.** Availability comes from JustWatch through TMDB and can lag behind the service or have gaps.
-- **The widest catalogue is not every country.** TMDB cannot search by platform without a country, so seven catalogues are merged. The mode for weak TVs uses three.
+- **“Most countries” is not every country.** TMDB cannot search by platform without a country, so seven catalogues are merged. The mode for weak TVs uses three.
 - **Ukrainian services.** TMDB has no catalogues for MEGOGO and Kyivstar TV, and does not list SWEET.TV and Takflix as available in Ukraine. Only a few of their own productions are known, so these platforms are off by default.
 - **"New" means the premiere date,** not the date a title appeared on the platform. TMDB does not have the latter.
 - **"Popular" is popularity on TMDB,** not the platform's own chart.
@@ -146,7 +146,7 @@ Settings → StreamHub:
 - **Star Trek** is off by default, because very few titles carry the TMDB keyword.
 - **"One season"** and the kids rows load more slowly the first time, because every title needs its own request.
 - **Hiding watched titles** relies on Lampa's "Viewed" mark and on films watched to 90%. For series Lampa only keeps the progress of single episodes.
-- **The interface is Ukrainian only.** The language setting affects titles and posters.
+- **Titles.** They follow the interface language, and another one can be chosen in the settings. When TMDB has no translation, the original or English title is shown.
 - **Tested** in Lampa 3.5.7 in Chrome on a computer. Physical Android TV, Tizen and webOS sets have not been tested; the code is built as ES5 for old engines.
 
 ## Privacy

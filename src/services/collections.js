@@ -11,6 +11,7 @@ import * as providers from './providers.js'
  * Turns a collection and one or more platforms into pages of cards.
  */
 const PORTION = 20
+const TITLES = { uk: 'uk-UA', en: 'en-US', ru: 'ru-RU' }
 
 const KEEP = ['id', 'title', 'name', 'original_title', 'original_name', 'poster_path', 'backdrop_path', 'overview', 'vote_average',
     'vote_count', 'release_date', 'first_air_date', 'genre_ids', 'origin_country', 'original_language', 'popularity', 'adult']
@@ -33,9 +34,13 @@ export function settings() {
 }
 
 function contentLanguage() {
-    if (storage.get('content_lang') === 'lampa') return Lampa.Storage.field('tmdb_lang') || 'uk'
+    const choice = storage.get('content_lang')
+    const own = Lampa.Storage.field('tmdb_lang') || 'en'
 
-    return 'uk-UA'
+    if (choice === 'lampa') return own
+
+    // Lampa in Polish, say: the interface is English, but the titles can still be Polish.
+    return TITLES[choice === 'auto' ? Lampa.Storage.get('language', 'uk') : choice] || own
 }
 
 /**
