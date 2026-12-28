@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StreamHub для Lampa</title>
+<meta name="description" content="Плагін для Lampa: каталоги Netflix, Disney+, HBO Max та інших платформ у боковому меню.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+<section class="hero">
+  <div>
+    <h1>StreamHub</h1>
+    <p class="lead">Плагін для Lampa, який додає каталоги Netflix, HBO Max, Disney+ та інших платформ просто в ліве меню.</p>
+    <div class="install"><code id="url">{{URL}}</code><button id="copy" type="button">Копіювати посилання</button></div>
+    <p class="version">Версія {{VERSION}}. Потрібна Lampa 3.0 або новіша.</p>
+  </div>
+  <figure class="qr">{{QR}}<figcaption>Посилання на плагін</figcaption></figure>
+</section>
+
+<section class="shots" aria-label="Скриншоти" tabindex="0">
+  <figure><img src="screenshots/netflix.png" alt="Сторінка Netflix із рядами добірок" width="1280" height="720"><figcaption>Сторінка платформи</figcaption></figure>
+  <figure><img src="screenshots/catalog.png" alt="Повний каталог мультсеріалів" width="1280" height="720" loading="lazy"><figcaption>«Показати всі»</figcaption></figure>
+  <figure><img src="screenshots/kids.png" alt="Розділ Дітям" width="1280" height="720" loading="lazy"><figcaption>Розділ «Дітям»</figcaption></figure>
+  <figure><img src="screenshots/filters.png" alt="Фільтри каталогу" width="1280" height="720" loading="lazy"><figcaption>Фільтри</figcaption></figure>
+</section>
+<p class="note">Скриншоти зроблено в Lampa з тестовими даними, тому замість постерів кольорові заглушки.</p>
+
+<h2>Встановлення</h2>
+<ol>
+  <li>У Lampa відкрийте «Налаштування» → «Розширення».</li>
+  <li>Натисніть «Додати плагін», підтвердьте попередження й вставте посилання <code>{{URL}}</code>.</li>
+  <li>Перезапустіть Lampa. Платформи з’являться в лівому меню після пункту «Серіали».</li>
+</ol>
+<p>Оновлення приходять самі після перезапуску, нове посилання не потрібне.</p>
+
+<h2>Можливості</h2>
+<ul class="features">
+  <li>Окремий пункт меню для кожної платформи або один компактний «Стрімінги».</li>
+  <li>50 загальних добірок і власні ряди платформ: Pixar, Marvel, HBO, DC та інші.</li>
+  <li>Каталог за країною: Україна, США, Польща та інші регіони, окремо для кожної платформи.</li>
+  <li>Розділ «Дітям», де кожну назву перевірено за віковим рейтингом.</li>
+  <li>Сортування та фільтри за роком, жанром, рейтингом, країною, мовою й тривалістю.</li>
+  <li>Власні добірки, які можна винести в меню, та перенесення налаштувань через JSON.</li>
+</ul>
+
+<h2>Платформи</h2>
+<h3>Стрімінгові сервіси</h3>
+<ul class="names">{{SERVICES}}</ul>
+<h3>Телемережі та студії</h3>
+<ul class="names">{{BRANDS}}</ul>
+<p class="note">Виділені увімкнено одразу, решту можна ввімкнути в налаштуваннях StreamHub.</p>
+
+<h2>Журнал оновлень</h2>
+{{CHANGES}}
+<p class="note">Архів версій: {{ARCHIVE}}. Тестова версія: <a href="beta/streamhub.js">beta</a>.</p>
+</main>
+<footer>
+  <p><a href="{{REPO}}">Код на GitHub</a>, ліцензія MIT.</p>
+  <p>This product uses the TMDB API but is not endorsed or certified by TMDB. Дані про доступність на платформах: JustWatch. Плагін показує лише метадані й не містить відео. Назви платформ належать їхнім власникам, проєкт із ними не пов’язаний.</p>
+</footer>
+<script>
+document.getElementById('copy').addEventListener('click', function () {
+  var button = this, node = document.getElementById('url')
+  function done() { button.textContent = 'Скопійовано'; setTimeout(function () { button.textContent = 'Копіювати посилання' }, 2000) }
+  function select() { var range = document.createRange(); range.selectNodeContents(node); var s = getSelection(); s.removeAllRanges(); s.addRange(range) }
+  if (navigator.clipboard) navigator.clipboard.writeText(node.textContent).then(done, select)
+  else select()
+})
+</script>
+</body>
+</html>

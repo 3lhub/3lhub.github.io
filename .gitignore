@@ -1,0 +1,12 @@
+node_modules/
+.env
+.env.*
+!.env.example
+.DS_Store
+*.log
+_site/
+tests/e2e/.lampa/
+tests/e2e/output/
+.ai/
+dist/
+/beta.js
